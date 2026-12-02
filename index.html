@@ -1804,17 +1804,19 @@ function applyLoud(){
 // ระดับเสียงอังกะลุง 3 ระดับ · เครื่องประกอบจังหวะปรับตามและเบากว่าอังกะลุงเสมอ
 // ระดับเสียง 3 ระดับ ห่างกันระดับละ 6 dB (ได้ยินต่างกันชัด) ปรับที่ปลายสายหลังลิมิตเตอร์ จึงไม่ถูกบีบจนดังเท่ากัน
 // เครื่องประกอบจังหวะเบากว่าอังกะลุงเสมอทุกระดับ
-const AK_LV=[0.25,0.5,1], DRUM_REL=0.7;
-let akBus=null, akLv=Math.max(0,Math.min(2,+store.get('akLv2',matchMedia('(pointer:coarse)').matches?2:1)));
+const AK_LV=[0.3,0.55,1], DRUM_REL=0.7, SAT_K=1.8;
+let akBus=null, akLv=Math.max(0,Math.min(2,+store.get('akLv3',2)));   // ค่าเริ่มต้น = ดัง ทุกอุปกรณ์
 const drumEff=()=>Math.min(1,+drumVol.value)*DRUM_REL;
 function syncAkLv(){ document.querySelectorAll('.akLv button').forEach(b=>b.classList.toggle('on',+b.dataset.lv===akLv)); }
-function setAkLv(v){ akLv=Math.max(0,Math.min(2,+v)); store.set('akLv2',akLv);
+function setAkLv(v){ akLv=Math.max(0,Math.min(2,+v)); store.set('akLv3',akLv);
   try{ if(AUD.out) AUD.out.gain.setTargetAtTime(AK_LV[akLv],ctx.currentTime,0.02); }catch(e){}
   syncAkLv(); }
 document.addEventListener('click',e=>{ const b=e.target.closest('.akLv button'); if(b){ e.preventDefault(); setAkLv(b.dataset.lv); } });
 document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.akLv button'); if(b){ e.preventDefault(); e.stopPropagation(); setAkLv(b.dataset.lv); } },true);   // กดได้ทันทีแม้อีกนิ้วกำลังกดอังกะลุงอยู่
 function initAudio(){
   if(ctx) return;
+  // iPhone/iPad (iOS 16.4+): ให้เสียงออกแบบเล่นเพลง ดังตามปุ่มเสียงสื่อ และไม่เงียบเมื่อเปิดสวิตช์โหมดเงียบ
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
   ctx = new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value=-16; comp.knee.value=14; comp.ratio.value=3; comp.attack.value=0.012; comp.release.value=0.3;
@@ -1837,7 +1839,9 @@ function initAudio(){
   const lim=ctx.createDynamicsCompressor(); lim.threshold.value=-1.5; lim.knee.value=0; lim.ratio.value=20; lim.attack.value=0.001; lim.release.value=0.1;
   const trim=ctx.createGain(); trim.gain.value=1.9;   // ดังขึ้นราว 7 dB · ลิมิตเตอร์กันเสียงแตก
   const out=ctx.createGain(); out.gain.value=AK_LV[akLv]; AUD.out=out;
-  comp.connect(trim); trim.connect(lim); lim.connect(out); out.connect(ctx.destination); AUD.trim=trim; AUD.lim=lim;
+  // ตัวอิ่มตัวนุ่ม (soft clip): ยกความดังเฉลี่ยขึ้นราว 4–5 dB ให้ใกล้เคียงเพลงทั่วไป โดยยอดเสียงไม่เกินลิมิตเตอร์
+  const sat=ctx.createWaveShaper(); { const n=2048,c=new Float32Array(n),k=SAT_K,nk=Math.tanh(k); for(let i=0;i<n;i++){ const x=i/(n-1)*2-1; c[i]=Math.tanh(k*x)/nk; } sat.curve=c; sat.oversample='2x'; }
+  comp.connect(trim); trim.connect(sat); sat.connect(lim); lim.connect(out); out.connect(ctx.destination); AUD.trim=trim; AUD.lim=lim; AUD.sat=sat;
   applyFx(fx); applyLoud();
   setTimeout(()=>{ loadAngklung(); loadSamples(); },0);
 }
@@ -1947,9 +1951,9 @@ function stopShake(id){
   if(s.v){ const t=ctx.currentTime; s.v.g.gain.cancelScheduledValues(t); s.v.g.gain.setValueAtTime(s.v.g.gain.value,t); s.v.g.gain.setTargetAtTime(0.0001,t,0.06); s.v.src.stop(t+0.5); }
 }
 // เสียงกระซิบ: จับกระบอกใหญ่ไว้ ให้ดังเฉพาะกระบอกเล็ก (เสียงสูงขึ้นหนึ่งช่วงทบ) เบาและใส
-const WHISPER_AMP=0.95;   // เบากว่าเสียงเขย่าราว 9 dB
+const WHISPER_AMP=1.7;   // เบากว่าเสียงเขย่าราว 9 dB
 // เสียงกระซิบไม่ผ่านตัวบีบเสียง (ไม่ถูกดันให้ดังเท่าเสียงเขย่า) จึงเบากว่าเสียงปกติชัดเจนทุกระดับเสียง
-function whisperBus(){ if(!AUD.wb){ const g=ctx.createGain(); g.gain.value=1; const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=7000; g.connect(lp); lp.connect(AUD.out||ctx.destination); AUD.wb=g; } return AUD.wb; }
+function whisperBus(){ if(!AUD.wb){ const g=ctx.createGain(); g.gain.value=1; const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=7000; g.connect(lp); lp.connect(AUD.lim||AUD.out||ctx.destination); AUD.wb=g; } return AUD.wb; }
 function whisperVoice(a,t,amp=1){ return akVoice({...a,step:a.step+7},t,true,amp*WHISPER_AMP,whisperBus()); }
 // ปล่อยนิ้วแล้วหยุดเขย่า · แตะสั้นยังได้เสียงเขย่าสั้นอย่างน้อย SHORT_S วินาที (เขย่าเสียงสั้น)
 const SHORT_S=0.15;   // ความยาวเสียงตามเวลาที่กดแช่ (แตะเร็วที่สุดยังได้ยินเสียงรัวสั้น ๆ)
@@ -4254,8 +4258,10 @@ document.querySelectorAll('.langSw button').forEach(b=>b.addEventListener('click
 
 // ---------- มีอะไรใหม่ (แจ้งเตือนเมื่อแอปอัปเดต) ----------
 // เพิ่มรายการใหม่ไว้บนสุดทุกครั้งที่อัปเดตแอป และเปลี่ยน APP_VER ให้ตรงกับรายการบนสุด
-const APP_VER='2026.11.26g';
+const APP_VER='2026.12.02';
 const CHANGELOG=[
+  {v:'2026.12.02',d:['2 ธ.ค. 2569','2 Dec 2026'],th:['เสียงอังกะลุงดังขึ้นราว 3–5 dB ใกล้เคียงการเปิดเพลงทั่วไป (ระดับ “ดัง” เป็นค่าเริ่มต้นทุกเครื่อง)','iPhone/iPad (iOS 16.4 ขึ้นไป): เสียงออกแบบเล่นเพลง ไม่เงียบเมื่อเปิดสวิตช์โหมดเงียบ','เสียงกระซิบปรับตามให้ยังเบากว่าเสียงเขย่าอย่างชัดเจน'],
+   en:['Angklung sound is about 3–5 dB louder, close to normal music playback (“Loud” is now the default on every device)','iPhone/iPad (iOS 16.4+): sound plays like music and is no longer muted by the silent switch','Whisper adjusted to stay clearly softer than shaking']},
   {v:'2026.11.26g',d:['26 พ.ย. 2569','26 Nov 2026'],th:['แก้หน้าจอมือถือแนวตั้งที่ถูกย่อจนตัวเล็กและเลื่อนซ้าย–ขวาได้ (แถบจังหวะกับแถบระดับเสียงขึ้นบรรทัดใหม่เองเมื่อจอแคบ)'],
    en:['Fixed portrait phones being zoomed out and scrolling sideways (the rhythm bar and volume bar now wrap on narrow screens)']},
   {v:'2026.11.26f',d:['26 พ.ย. 2569','26 Nov 2026'],th:['<b>เสียงกระซิบเบากว่าเสียงเขย่าชัดเจน</b> (ราว 1 ใน 3 ของความดัง) ทุกระดับเสียง'],
