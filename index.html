@@ -1026,6 +1026,8 @@ h1,h2,h3,.wtitle,.popHead b,.wbtn b{text-wrap:balance}
 .whoami .roleTag{display:inline-block;background:#0d3b66;color:#fff;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:700;margin-right:2px}
 .whoami .roleTag.tc{background:#d63e22}
 body:not(.teacher) .fabMenu .tOnly{display:none !important}
+body.homeMenu .welcome{padding-bottom:88px}
+body.homeMenu #fab .scrollF,body.homeMenu #fab .stopF{display:none !important}
 body.teacher .fabMenu .sOnlyRoom{display:none !important}
 body.public .rmSt,body:not(.public) .rmPb{display:none !important}
 .fabMenu .tHead{font-size:.72rem;font-weight:800;color:#d63e22;letter-spacing:.04em;padding:6px 12px 2px;text-transform:uppercase}
@@ -1443,8 +1445,8 @@ body.lang-en .lbP.me .lbN::after,body.lang-en .lbRow.me .lbN::after{content:' (y
       </div>
       <div class="wbtns tcGrid forTc">
         <a class="wbtn" data-mode="troom" target="_blank" rel="noopener"><span class="wi" data-i="room"></span><b><span class="th">เปิดห้องวง</span><span class="en">Open a band room</span></b><small class="th">นักเรียนสแกน QR เข้ามาเลือกเสียง</small><small class="en">Students scan in and choose their notes</small></a>
-        <a class="wbtn" data-mode="tread" target="_blank" rel="noopener"><span class="wi" data-i="read"></span><b><span class="th">ทบทวนสัญลักษณ์ · อ่านโน้ต</span><span class="en">Symbols &amp; reading</span></b><small class="th">ทบทวนเครื่องหมาย เปิดโน้ตให้ฝึกอ่าน</small><small class="en">Review signs, read the score together</small></a>
-        <a class="wbtn" data-mode="tphr" target="_blank" rel="noopener"><span class="wi" data-i="phr"></span><b><span class="th">ฝึกซ้อมทีละวรรค</span><span class="en">Phrase drill</span></b><small class="th">กำหนดรอบ เปิด/ปิดเสียงและแถบโน้ต</small><small class="en">Set rounds, sound &amp; note strip</small></a>
+        <a class="wbtn" data-mode="tread" target="_blank" rel="noopener"><span class="wi" data-i="read"></span><b><span class="th"><span class="nw">ทบทวน</span><wbr><span class="nw">สัญลักษณ์&nbsp;·</span> <span class="nw">อ่านโน้ต</span></span><span class="en">Symbols &amp; reading</span></b><small class="th">ทบทวนเครื่องหมาย เปิดโน้ตให้ฝึกอ่าน</small><small class="en">Review signs, read the score together</small></a>
+        <a class="wbtn" data-mode="tphr" target="_blank" rel="noopener"><span class="wi" data-i="phr"></span><b><span class="th"><span class="nw">ฝึกซ้อม</span><wbr><span class="nw">ทีละวรรค</span></span><span class="en">Phrase drill</span></b><small class="th">กำหนดรอบ เปิด/ปิดเสียงและแถบโน้ต</small><small class="en">Set rounds, sound &amp; note strip</small></a>
         <a class="wbtn" data-mode="solo" target="_blank" rel="noopener"><span class="wi" data-i="ak"></span><b><span class="th">อังกะลุง</span><span class="en">Angklung</span></b><small class="th">เล่นสาธิต · ฝึกเพลง · ฟังเพลง</small><small class="en">Demonstrate, practise &amp; listen</small></a>
       </div>
       <div class="wbtns tcGrid forPb">
@@ -2578,6 +2580,7 @@ function showModes(){
     ? (tc?` · ${trEN(user.pos)||L('ครู','Teacher')}${user.dept&&user.dept!==user.pos?' · '+trEN(user.dept):''}`:` · ${L(user.cls,String(user.cls||'').replace(/^ม\./,'M.').replace(/^ป\./,'P.'))} ${L('เลขที่','No.')} ${user.no}`)
     : ` · ${tc?(user.pos||''):L('นักเรียน','Student')+' '+(user.cls||'')} · ${user.school} · ${user.prov}`);
   modeStep.className=tc?'role-tc':pb?'role-pb':'role-st';
+  document.body.classList.toggle('teacher',tc); document.body.classList.toggle('public',pb);   // เมนู ☰ หน้าแรกแสดงตามประเภทผู้ใช้
   { const jw=document.getElementById('joinNowW'), pr=(()=>{ try{ return new URLSearchParams(location.search).get('room'); }catch(e){ return null; } })();
     if(jw){ jw.hidden=!(pr&&/^\d{4}$/.test(pr)&&STANDALONE); jw.querySelectorAll('.jnCode').forEach(x=>x.textContent=pr||''); } }
   modeQ.innerHTML=tc?L('เลือกเครื่องมือของครู','Choose a teacher tool'):pb?L('อยากทำอะไรดี?','What would you like to do?'):L('เลือกโหมดการเล่น','Choose a play mode');
@@ -3997,10 +4000,11 @@ if(document.body.classList.contains('desktop')){ scoreBox.open=true; }
   popX.onclick=closePop;
   pop.addEventListener('pointerdown',e=>{ if(e.target===pop) closePop(); });
   menuFab.onclick=()=>{ const open=fabMenu.hidden; fabMenu.hidden=!open; menuFab.textContent=open?'✕':'☰'; fab.classList.toggle('menuOpen',open);
-    if(open) fmMode.textContent=(document.body.classList.contains('teacher')?L('👩‍🏫 โหมดครู','👩‍🏫 Teacher mode'):document.body.classList.contains('public')?L('🌏 บุคคลทั่วไป','🌏 General public'):L('🎒 โหมดนักเรียน','🎒 Student mode'))+' · '+modeLabel.textContent; };
+    if(open) fmMode.textContent=(document.body.classList.contains('teacher')?L('👩‍🏫 โหมดครู','👩‍🏫 Teacher mode'):document.body.classList.contains('public')?L('🌏 บุคคลทั่วไป','🌏 General public'):L('🎒 โหมดนักเรียน','🎒 Student mode'))+(startOv.classList.contains('hide')?' · '+modeLabel.textContent:' · '+L('หน้าแรก','Home')); };
   fabMenu.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
-    if(b.dataset.pop) openPop(b.dataset.pop);
-    else { fabMenu.hidden=true; menuFab.textContent='☰'; fab.classList.remove('menuOpen'); if(b.dataset.act==='bgm'){ bgmSet(!bgmOn.checked); return; } if(b.dataset.act==='rate') rateBtn.click(); if(b.dataset.act==='news') showNews(true); if(b.dataset.act==='install') doInstall(); if(b.dataset.act==='home') homeBtn.click(); } });
+    const onHome=!startOv.classList.contains('hide');
+    if(b.dataset.pop){ const k=b.dataset.pop; if(onHome){ fabMenu.hidden=true; menuFab.textContent='☰'; fab.classList.remove('menuOpen'); homeGo(()=>{ openPop(k); if(k==='room'&&document.body.classList.contains('teacher')&&!ROOM.role&&STANDALONE&&b.dataset.troom) roomCreate(); }); } else openPop(k); }
+    else { fabMenu.hidden=true; menuFab.textContent='☰'; fab.classList.remove('menuOpen'); if(b.dataset.act==='bgm'){ bgmSet(!bgmOn.checked); return; } if(b.dataset.act==='rate') rateBtn.click(); if(b.dataset.act==='news') showNews(true); if(b.dataset.act==='install') doInstall(); if(b.dataset.act==='home'){ if(!onHome) homeBtn.click(); } } });
   document.addEventListener('pointerdown',e=>{ if(!fabMenu.hidden && !e.target.closest('.fab')){ fabMenu.hidden=true; menuFab.textContent='☰'; fab.classList.remove('menuOpen'); } },true);
   // กดเริ่มเพลง/กลองแล้วปิดป็อบอัพ เพื่อให้เห็นอังกะลุงและไฟนำ
   playScore.addEventListener('click',()=>setTimeout(closePop,120));
@@ -4019,8 +4023,11 @@ if(document.body.classList.contains('desktop')){ scoreBox.open=true; }
   const updScroll=()=>{ const max=document.documentElement.scrollHeight-innerHeight; scrollFab.hidden = max<20 || !startOv.classList.contains('hide');
     const [u,d]=scrollFab.children; u.style.opacity=scrollY>4?1:.3; d.style.opacity=scrollY<max-4?1:.3; };
   addEventListener('scroll',updScroll,{passive:true}); addEventListener('resize',updScroll); setInterval(updScroll,600);
-  const updFab=()=>{ fab.hidden=!startOv.classList.contains('hide'); };
-  new MutationObserver(updFab).observe(startOv,{attributes:true,attributeFilter:['class']}); updFab();
+  const updFab=()=>{ const land=!startOv.classList.contains('hide'); document.body.classList.toggle('homeMenu',land); fab.hidden= land && modeStep.hidden; };
+  new MutationObserver(updFab).observe(startOv,{attributes:true,attributeFilter:['class']}); new MutationObserver(updFab).observe(modeStep,{attributes:true,attributeFilter:['hidden']}); updFab();
+  // หน้าแรก: เลือกจากเมนูได้เลย = เข้าแอปก่อน แล้วเปิดฟังก์ชันที่เลือก
+  const homeEnter=()=>{ const b=[...document.querySelectorAll('#modeStep .wbtn[data-mode="solo"]')].find(x=>x.offsetParent); if(b) b.click(); };
+  window.homeGo=fn=>{ if(startOv.classList.contains('hide')){ fn(); return; } homeEnter(); setTimeout(fn,450); };
 })();
 
 // ---------- ปรับขนาดอังกะลุงให้เต็มพื้นที่จอของแต่ละเครื่อง ----------
@@ -4809,8 +4816,9 @@ document.querySelectorAll('.langSw button').forEach(b=>b.addEventListener('click
 
 // ---------- มีอะไรใหม่ (แจ้งเตือนเมื่อแอปอัปเดต) ----------
 // เพิ่มรายการใหม่ไว้บนสุดทุกครั้งที่อัปเดตแอป และเปลี่ยน APP_VER ให้ตรงกับรายการบนสุด
-const APP_VER='2026.12.04e';
+const APP_VER='2026.12.04f';
 const CHANGELOG=[
+  {v:'2026.12.04f',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['หน้าแรกมีปุ่มเมนู ☰ ทุกประเภทผู้ใช้ เลือกเกม ฟังเพลง หรือฟังก์ชันอื่นได้ทันทีโดยไม่ต้องเลือกเครื่องมือก่อน','ชื่อการ์ดเครื่องมือครูขึ้นบรรทัดตรงคำ ไม่ตัดกลางคำ'],en:['Home page now has the ☰ menu for every user — jump straight to the game, Listen or any function','Teacher tool card titles wrap between words']},
   {v:'2026.12.04e',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['ปุ่มเลือกระดับเกมบนมือถือจัดใหม่ ดาวอยู่บรรทัดบน ชื่อระดับไม่ตัดคำ'],en:['Game level buttons tidied on phones — stars on top, level names no longer wrap']},
   {v:'2026.12.04d',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['🏆 หน้าอันดับคะแนนออกแบบใหม่: แท่นรางวัล 3 อันดับแรก มีมงกุฎและรูปประจำตัว อันดับถัดไปเป็นการ์ดพร้อมแถบคะแนน และไฮไลต์ชื่อของคุณ (ทั้งเกมและห้องวง)'],
    en:['🏆 New leaderboard look: a podium for the top 3 with crown and avatars, cards with score bars for the rest, and your own name highlighted (game and band room)']},
