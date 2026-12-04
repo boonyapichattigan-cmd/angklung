@@ -1261,7 +1261,10 @@ body.phone.land .ghPts{font-size:1.35rem}
 .gmHero b{font-size:1.3rem}.gmHero small{opacity:.85}
 .gmLv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .gmLv button{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #e6dcb8;background:#fffdf6;border-radius:14px;padding:10px 4px;cursor:pointer;font:inherit}
-.gmLv button small{font-size:.78rem;opacity:.75}
+.gmLv button small{font-size:.74rem;opacity:.75;line-height:1.25}
+.gmLv .gmSt{font-style:normal;font-size:.9rem;letter-spacing:-2px;white-space:nowrap}
+.gmLv button b{white-space:nowrap;font-size:1.05rem}
+.gmLv button{color:#0d3b66}
 .gmLv button.on{border-color:#7048e8;background:#f3f0ff;box-shadow:0 0 0 3px #7048e833}
 .gmMine{font-size:.92rem;margin:4px 0 8px;text-align:center}
 .gmGo{width:100%;font-size:1.2rem;background:linear-gradient(135deg,#7048e8,#d6336c)}
@@ -1820,9 +1823,9 @@ body.lang-en .lbP.me .lbN::after,body.lang-en .lbRow.me .lbN::after{content:' (y
     <div class="songPick"><label for="gmSong"><span class="th">เพลง</span><span class="en i">Song</span></label><select id="gmSong"></select></div>
     <div class="songPick"><label for="gmLenSel"><span class="th">ความยาว</span><span class="en i">Length</span></label><select id="gmLenSel"><option value="8">8 ห้องแรก · first 8 bars</option><option value="16">16 ห้องแรก · first 16 bars</option><option value="32">32 ห้องแรก · first 32 bars</option><option value="all">ทั้งเพลง · whole song</option></select></div>
     <div class="gmLv" id="gmLvBox">
-      <button type="button" data-lv="easy"><b>⭐ <span class="th">ง่าย</span><span class="en">Easy</span></b><small><span class="th">ช้า · โน้ตน้อย · ช่วงกดกว้าง</span><span class="en">Slow · fewer notes · wide timing</span></small></button>
-      <button type="button" data-lv="normal"><b>⭐⭐ <span class="th">ปานกลาง</span><span class="en">Normal</span></b><small><span class="th">ทุกโน้ต · ความเร็วปกติ</span><span class="en">Every note · normal speed</span></small></button>
-      <button type="button" data-lv="hard"><b>⭐⭐⭐ <span class="th">ยาก</span><span class="en">Hard</span></b><small><span class="th">เร็ว · ต้องแม่นจังหวะ</span><span class="en">Fast · tight timing</span></small></button>
+      <button type="button" data-lv="easy"><i class="gmSt">⭐</i><b><span class="th">ง่าย</span><span class="en">Easy</span></b><small><span class="th">ช้า · โน้ตน้อย · ช่วงกดกว้าง</span><span class="en">Slow · fewer notes · wide timing</span></small></button>
+      <button type="button" data-lv="normal"><i class="gmSt">⭐⭐</i><b><span class="th">ปานกลาง</span><span class="en">Normal</span></b><small><span class="th">ทุกโน้ต · ความเร็วปกติ</span><span class="en">Every note · normal speed</span></small></button>
+      <button type="button" data-lv="hard"><i class="gmSt">⭐⭐⭐</i><b><span class="th">ยาก</span><span class="en">Hard</span></b><small><span class="th">เร็ว · ต้องแม่นจังหวะ</span><span class="en">Fast · tight timing</span></small></button>
     </div>
     <div class="gmMine" id="gmMine"></div>
     <button class="btn gmGo" id="gmGo">▶ <span class="th">เริ่มเกม</span><span class="en i">Start</span></button>
@@ -4806,8 +4809,9 @@ document.querySelectorAll('.langSw button').forEach(b=>b.addEventListener('click
 
 // ---------- มีอะไรใหม่ (แจ้งเตือนเมื่อแอปอัปเดต) ----------
 // เพิ่มรายการใหม่ไว้บนสุดทุกครั้งที่อัปเดตแอป และเปลี่ยน APP_VER ให้ตรงกับรายการบนสุด
-const APP_VER='2026.12.04d';
+const APP_VER='2026.12.04e';
 const CHANGELOG=[
+  {v:'2026.12.04e',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['ปุ่มเลือกระดับเกมบนมือถือจัดใหม่ ดาวอยู่บรรทัดบน ชื่อระดับไม่ตัดคำ'],en:['Game level buttons tidied on phones — stars on top, level names no longer wrap']},
   {v:'2026.12.04d',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['🏆 หน้าอันดับคะแนนออกแบบใหม่: แท่นรางวัล 3 อันดับแรก มีมงกุฎและรูปประจำตัว อันดับถัดไปเป็นการ์ดพร้อมแถบคะแนน และไฮไลต์ชื่อของคุณ (ทั้งเกมและห้องวง)'],
    en:['🏆 New leaderboard look: a podium for the top 3 with crown and avatars, cards with score bars for the rest, and your own name highlighted (game and band room)']},
   {v:'2026.12.04c',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['🏆 จบเกมแล้วแสดง<b>อันดับของคุณ</b> (อันดับที่เท่าไรจากกี่คน) และชื่อ 3 อันดับแรกของเพลงและระดับนั้นทันที','อันดับรวมแสดงทุกบัญชี รวมบัญชีที่ใช้ทดสอบ'],
