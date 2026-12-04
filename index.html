@@ -4513,6 +4513,7 @@ function ghEndShow(){
     <button type="button" class="btn ghRv" id="ghERv">📝 ${L('ดูแผ่นโน้ต · จุดที่เล่นผิด','See the notes · what went wrong')}</button>
     <div class="ghEbtn">${ROOM.role?'':`<button type="button" class="btn" id="ghEAgain">↻ ${L('เล่นอีกครั้ง','Play again')}</button>${isGame?`<button type="button" class="btn sec" id="ghERank">🏆 ${L('ดูอันดับ','Leaderboard')}</button>`:''}<button type="button" class="btn sec" id="ghEPick">🎵 ${L('เลือกเพลงอื่น','Choose a song')}</button>`}<button type="button" class="btn sec" id="ghEX">✕ ${L('ปิด','Close')}</button></div></div>`;
   ghEnd.hidden=false;
+  if(isGame && SCRIPT_URL && user){ const el=document.getElementById('ghRank'); if(el) el.innerHTML='⏳ '+L('กำลังส่งคะแนนและดูอันดับ…','Sending your score and checking your rank…'); setTimeout(()=>gmRankMine(0),2500); }
   document.getElementById('ghERv').onclick=rvOpen;
   const a=document.getElementById('ghEAgain'); if(a) a.onclick=()=>{ if(isGame){ ghEnd.hidden=true; gameStart(); } else pAgain.onclick(); };
   const rk=document.getElementById('ghERank'); if(rk) rk.onclick=()=>{ pracStop(); openPop('game'); gmBoard(true); };
@@ -4570,10 +4571,25 @@ function gmBoard(force){
   if(!SCRIPT_URL){ gmTop.innerHTML=''; return; }
   const cb='__aklTop'+Date.now();
   window[cb]=j=>{ delete window[cb]; gmTopShow(j,tab); };
-  const sc=document.createElement('script'); sc.src=SCRIPT_URL+'?k=top&song='+encodeURIComponent(song)+'&lv='+encodeURIComponent(lv)+'&callback='+cb+(force||GM.dirty?'&fresh=1':'')+'&t='+Date.now();
+  const sc=document.createElement('script'); sc.src=SCRIPT_URL+'?k=top&song='+encodeURIComponent(song)+'&lv='+encodeURIComponent(lv)+'&callback='+cb+(force||GM.dirty?'&fresh=1':'')+gmMeQ()+'&t='+Date.now();
   sc.onerror=()=>{ gmTop.innerHTML=`<div class="gmLoad">${L('โหลดอันดับรวมไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต','Could not load the leaderboard — check the internet')}</div>`; };
   sc.onload=()=>{ sc.remove(); setTimeout(()=>{ if(window[cb]){ delete window[cb]; gmTop.innerHTML=`<div class="gmLoad">${L('อันดับรวมยังไม่เปิดใช้ (ผู้ดูแลต้องอัปเดต Apps Script)','The shared leaderboard is not set up yet (the Apps Script needs updating)')}</div>`; } },300); };
   document.head.appendChild(sc); GM.dirty=false;
+}
+function gmMeQ(){ return user?'&me='+encodeURIComponent(String(user.name||'').trim()+'|'+String(user.school||'').trim()):''; }
+// หลังจบเกม: ดึงอันดับของตัวเองในเพลงและระดับนี้มาแสดงบนหน้าสรุปผล
+function gmRankMine(tries){
+  if(!SCRIPT_URL||!user) return; const el=document.getElementById('ghRank'); if(!el) return;
+  const cb='__aklMine'+Date.now(), lv=LEVELS[GM.lv];
+  window[cb]=j=>{ delete window[cb]; const e2=document.getElementById('ghRank'); if(!e2) return;
+    if(!j||!j.me){ if((tries||0)<2) setTimeout(()=>gmRankMine((tries||0)+1),2500); else e2.innerHTML='☁️ '+L('ส่งคะแนนแล้ว · กด 🏆 ดูอันดับ','Score sent · tap 🏆 Leaderboard'); return; }
+    const md=i=>['🥇','🥈','🥉'][i]||(i+1)+'.', fmt=n=>Math.round(+n||0).toLocaleString('en-US');
+    e2.innerHTML=`<div class="ghRk">🏆 ${L('อันดับที่','Rank')} <b>${j.me.rank}</b> ${L('จาก','of')} ${j.n} ${L('คน','players')} · ${esc(gmKey())} · ${L(lv.th,lv.en)}</div>`+
+      `<ol class="ghTop">${(j.top||[]).slice(0,3).map((x,i)=>`<li>${md(i)} ${esc(x.n)}${x.c?' ('+esc(x.c)+')':''} · <b>${fmt(x.pts)}</b></li>`).join('')}</ol>`; };
+  const sc=document.createElement('script'); sc.src=SCRIPT_URL+'?k=top&song='+encodeURIComponent(gmKey())+'&lv='+encodeURIComponent(GM.lv)+'&fresh=1&callback='+cb+gmMeQ()+'&t='+Date.now();
+  sc.onload=()=>{ sc.remove(); setTimeout(()=>{ if(window[cb]){ delete window[cb]; const e2=document.getElementById('ghRank'); if(e2) e2.innerHTML='☁️ '+L('ส่งคะแนนแล้ว (อันดับรวมยังไม่เปิดใช้)','Score sent (leaderboard not set up yet)'); } },400); };
+  sc.onerror=()=>{ sc.remove(); };
+  document.head.appendChild(sc);
 }
 function gmTopShow(j,tab){
   const list=(j&&j.top)||[], md=i=>['🥇','🥈','🥉'][i]||(i+1), fmt=n=>Math.round(+n||0).toLocaleString('en-US'), me=user?(dispName(user)||'')+'|'+(user.cls||''):'';
@@ -4755,8 +4771,10 @@ document.querySelectorAll('.langSw button').forEach(b=>b.addEventListener('click
 
 // ---------- มีอะไรใหม่ (แจ้งเตือนเมื่อแอปอัปเดต) ----------
 // เพิ่มรายการใหม่ไว้บนสุดทุกครั้งที่อัปเดตแอป และเปลี่ยน APP_VER ให้ตรงกับรายการบนสุด
-const APP_VER='2026.12.04b';
+const APP_VER='2026.12.04c';
 const CHANGELOG=[
+  {v:'2026.12.04c',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['🏆 จบเกมแล้วแสดง<b>อันดับของคุณ</b> (อันดับที่เท่าไรจากกี่คน) และชื่อ 3 อันดับแรกของเพลงและระดับนั้นทันที','อันดับรวมแสดงทุกบัญชี รวมบัญชีที่ใช้ทดสอบ'],
+   en:['🏆 After a game you now see <b>your rank</b> (place out of how many players) and the top 3 for that song and level','The leaderboard now lists every account, including test accounts']},
   {v:'2026.12.04b',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['📝 <b>ทบทวนหลังเล่นจบ</b> (ฝึกซ้อมและเกม): แสดงแผ่นโน้ตของช่วงที่เล่น ทำสีบนทุกตัวโน้ต เขียว = ถูก · เหลือง = กดเร็วไป · ส้ม = กดช้าไป · แดง = ไม่ได้กด · ม่วง = กดผิดตัว (บอกเสียงที่กดผิด) พร้อมรายการห้องที่ควรฝึก คำแนะนำ และปุ่ม 🎯 ฝึกเฉพาะห้องที่ผิด'],
    en:['📝 <b>Review after playing</b> (practice & game): the notation of what you played with every note coloured — green = good · yellow = early · orange = late · red = missed · purple = wrong note (shows what you pressed) — plus the bars to practise, tips and a 🎯 drill-those-bars button']},
   {v:'2026.12.04',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['🎮 <b>เมนูเกมอังกะลุง</b> แยกจากฝึกซ้อม: เลือกเพลง ความยาว และ<b>ระดับ ง่าย · ปานกลาง · ยาก</b> · <b>🏆 อันดับคะแนนสูงสุดของทุกคนที่เล่น</b> (เพลงนี้ระดับนี้ และรวมทุกเพลง)','เกม: ตัวโน้ตเป็น<b>วงกลมอัญมณี</b> · <b>เสียงยาวเป็นแถบสียาวให้กดค้าง</b> ได้โบนัส · กดแล้วดังพร้อมกันทั้งตัวใหญ่และตัวกลางแบบวง 28 ตับ · ช่องโน้ต 7 เสียง ด ร ม ฟ ซ ล ท','🎧 ฟังเพลง: โน้ตห่าง<b>เขย่าค้างจนถึงโน้ตตัวถัดไป</b> · เสียงชื่อเดียวกันดังพร้อมกันทั้งวง 28 ตับ (ยกเว้นวรรคล้อ-รับ)','โน้ตเพลง<b>ไม่ใส่จุดสูง–ต่ำ</b> ยกเว้นวรรคล้อ-รับ · เรียกอังกะลุงว่า <b>ตัวใหญ่ · ตัวกลาง · ตัวเล็ก</b> ทุกเสียง · โหมดเล่นคนเดียวใช้อังกะลุง 1 ชุด 14 ตับ','📘 คู่มือเพิ่มหัวข้อ <b>นิยามศัพท์และสัญลักษณ์</b> · 🎬 <b>คลิปแนะนำการใช้งาน</b> และ 🧭 ทัวร์แนะนำบนหน้าจอ','📥 นำเข้าโน้ตเสถียรขึ้น: ระบบอ่านไฟล์อยู่ในแอปเอง (ไม่ต้องพึ่งเว็บอื่น) อ่านรูป PDF Word Excel CSV ข้อความ ได้จริง · เพิ่ม <b>📋 วางโน้ต</b> คัดลอกข้อความมาวางได้เลย'],
