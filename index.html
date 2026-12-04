@@ -543,6 +543,7 @@ body.phone.land .prac{--laneh:44px}
 .impInfo{font-size:.85rem;color:#4f6a85;margin-top:4px}
 .impInfo.err{color:#b02a2a}
 .impItem .rRow .rBtn{font-size:.95rem;padding:9px 6px}
+.impPasteBox textarea{width:100%;box-sizing:border-box;font:1.05rem/1.5 inherit;border:1px solid #d9cfa8;border-radius:12px;padding:8px;margin-top:6px}
 .impLib{margin-top:14px}
 .impLib .li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid #ebe3c4}
 .impLib .li span{flex:1}
@@ -1247,6 +1248,49 @@ body.phone.land .ghPts{font-size:1.35rem}
 .rkT td{padding:5px 4px;border-top:1px solid #ffffff1f}
 .rkT tr.t1 td{background:#ffd43b22}
 .rkT .nt{color:#fff}
+
+/* โน้ตเพลง: ไม่แสดงจุดเสียงสูง-ต่ำ เพราะอังกะลุงบรรเลงพร้อมกันทุกช่วงเสียง · ยกเว้นวรรคล้อ-รับ */
+.mel8 .sb:not(.g-a):not(.g-b) .dot,#pStrip .c:not(.g-a):not(.g-b) .dot,#flow .fn:not(.g-a):not(.g-b) .dot,.flTrack .fn:not(.g-a):not(.g-b) .dot{display:none !important}
+.nm .sz{font-size:.4em;font-weight:700;opacity:.7;margin-left:.3em;vertical-align:middle;white-space:nowrap}
+.ghK .nm .sz,.rack .nm .sz{display:none}
+.gloss{display:grid;grid-template-columns:minmax(6.5em,max-content) 1fr;gap:4px 12px;margin:4px 0 10px}
+.gloss dt{font-weight:800;color:#0d3b66}
+.gloss dd{margin:0}
+.glH{margin:10px 0 2px;color:#c05621;font-size:1rem}
+.gmHero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px;border-radius:16px;background:radial-gradient(120% 120% at 50% 100%,#3b1d6e,#1a1240);color:#fff;margin-bottom:10px}
+.gmHero b{font-size:1.3rem}.gmHero small{opacity:.85}
+.gmLv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.gmLv button{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #e6dcb8;background:#fffdf6;border-radius:14px;padding:10px 4px;cursor:pointer;font:inherit}
+.gmLv button small{font-size:.78rem;opacity:.75}
+.gmLv button.on{border-color:#7048e8;background:#f3f0ff;box-shadow:0 0 0 3px #7048e833}
+.gmMine{font-size:.92rem;margin:4px 0 8px;text-align:center}
+.gmGo{width:100%;font-size:1.2rem;background:linear-gradient(135deg,#7048e8,#d6336c)}
+.gmShow{width:100%;margin-top:8px}
+.gmBoard{margin-top:10px}
+.gmTabs{display:flex;gap:6px;margin-bottom:6px}
+.gmTabs button{flex:1;border:1px solid #d9cfa8;background:#fff;border-radius:10px;padding:6px;font:inherit;cursor:pointer}
+.gmTabs button.on{background:#0d3b66;color:#fff;border-color:#0d3b66}
+.gmT{width:100%;border-collapse:collapse;font-size:.92rem}
+.gmT th{text-align:left;opacity:.7;font-weight:600;padding:4px}
+.gmT td{padding:5px 4px;border-top:1px solid #eee3c4}
+.gmT tr.t1 td{background:#fff3bf}.gmT tr.t2 td{background:#f1f3f5}.gmT tr.t3 td{background:#fff0e6}
+.gmT tr.me td{outline:2px solid #7048e8;outline-offset:-2px}
+.gmLoad,.gmMe{text-align:center;padding:8px;opacity:.85}
+.ghLvl{font-size:.85rem;color:#ffd43b;margin-left:4px}
+.btn.sec{background:#eef2f7;color:#0d3b66}
+.helpVid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.helpVid .btn{flex:1 1 200px}
+.tourOv{position:fixed;inset:0;z-index:95}
+.tourHole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(10,10,30,.68),0 0 0 3px #ffd43b inset;transition:all .25s;pointer-events:none}
+.tourTip{position:fixed;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #0006;font-size:1rem;line-height:1.45}
+.tourBt{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tourN{flex:1;opacity:.6;font-size:.85rem}
+.tourBt button{border:0;border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer}
+.tourSkip{background:#eef2f7;color:#0d3b66}.tourNext{background:#0d3b66;color:#fff;font-weight:700}
+.vidOv{position:fixed;inset:0;z-index:96;background:#000c;display:flex;align-items:center;justify-content:center;padding:12px}
+.vidBox{background:#111;border-radius:16px;padding:10px;max-width:960px;width:100%;text-align:center;color:#fff}
+.vidBox video{width:100%;max-height:78vh;border-radius:10px;background:#000}
+.vidBox .btn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1389,7 +1433,7 @@ body.phone.land .ghPts{font-size:1.35rem}
         <div class="lane" id="pLane"><div class="strip" id="pStrip"></div><div class="phead"></div><div class="pCnt" id="pCnt"></div></div>
       </div>
       <div class="gh" id="gh" hidden>
-        <div class="ghTop"><div class="ghTtl" id="ghTtl"></div>
+        <div class="ghTop"><div class="ghTtl"><span id="ghTtl"></span> <b class="ghLvl" id="ghLvl"></b></div>
           <div class="ghScore"><div class="ghPts" id="ghPts">0</div><div class="ghMul" id="ghMul">x1</div><div><div class="ghCombo" id="ghCombo">&nbsp;</div><div class="ghAcc" id="ghAcc"></div></div></div>
           <div class="ghBtns"><span class="akLv mini" role="group" aria-label="ระดับเสียง / Volume"><span class="akLvT">🔊</span><button type="button" data-lv="0"><span class="th">เบา</span><span class="en">Soft</span></button><button type="button" data-lv="1"><span class="th">กลาง</span><span class="en">Med</span></button><button type="button" data-lv="2"><span class="th">ดัง</span><span class="en">Loud</span></button></span><button type="button" id="ghAgain" title="เริ่มใหม่ · Restart">↻</button><button type="button" id="ghX" title="ปิด · Close">✕</button></div></div>
         <div class="ghProg"><i id="ghProgI"></i></div>
@@ -1465,7 +1509,7 @@ body.phone.land .ghPts{font-size:1.35rem}
           <p class="hint" style="margin:2px 0 0;width:100%"><span class="th">เพลงพื้นหลังบรรเลงด้วยเสียงอังกะลุงในแอป ดังเฉพาะหน้าแรก เมนู คู่มือ และหน้าตั้งค่า และหยุดเองเมื่อเริ่มบรรเลง</span><span class="en">Background music is played on the app's angklung. It plays only on the home screen, menu, guide and settings, and stops when you start playing.</span></p>
         </div>
         <p class="hint keyhint bandOnly" style="margin-top:8px">⌨️ <span class="th">ปุ่ม <b>F</b> = มือซ้าย · ปุ่ม <b>J</b> = มือขวา</span><span class="en">Keys <b>F</b> = left hand · <b>J</b> = right hand</span></p>
-        <p class="hint keyhint soloOnly" style="margin-top:8px">⌨️ <span class="th">แถวบน Q W E R T Y U = อังกะลุงตัวที่ 1–7 · แถวกลาง A S D F G H J = ตัวที่ 8–14</span><span class="en">Keys Q–U = notes 1–7 · A–J = notes 8–14</span></p>
+        <p class="hint keyhint soloOnly" style="margin-top:8px">⌨️ <span class="th">แถวบน Q–I = ด ตัวใหญ่ ถึง ด ตัวกลาง · แถวกลาง A–K = ด ตัวกลาง ถึง ด ตัวเล็ก · Shift + แป้น = เสียงกระซิบ</span><span class="en">Keys Q–I = large C to middle C · A–K = middle C to small C · Shift + key = whisper</span></p>
       </div>
 
       <div class="card drumCard">
@@ -1530,7 +1574,7 @@ body.phone.land .ghPts{font-size:1.35rem}
           </div>
           <details class="own" id="ownBox">
             <summary>✏️ <span class="th">พิมพ์โน้ตเพลงเอง</span><span class="en i">Write your own notation</span></summary>
-            <p class="hint"><span class="th">บรรทัดละ 8 ห้อง ห้องละ 4 จังหวะ แตะช่องห้องแล้วกดปุ่มโน้ตด้านล่าง (หรือพิมพ์เอง) · <b>-</b> = เว้นจังหวะ · ดฺ = เสียงต่ำ (จุดล่าง) · ดํ = เสียงสูง (จุดบน) · <b>⌒</b> หน้ากลุ่มโน้ตท้ายห้อง = เส้นโค้ง: ต่างเสียง = สะบัด, เสียงเดียวกัน (เช่น <b>---⌒ซซซ</b>) = สะเดาะ · <b>( ล้อ )</b> = วรรคล้อของเครื่องนำ (เสียงสูง) แล้วบันทึกวรรครับของเครื่องตาม (เสียงต่ำ) ในห้องถัดไปตามปกติ จำนวนห้องเท่ากัน · <b>กลับต้น</b> = บรรเลงซ้ำตั้งแต่ต้นท่อน · หัวข้อท่อนที่มีคำว่า เลื่อม = บรรเลงเลื่อม</span><span class="en">8 bars per line, 4 beats per bar. Tap a bar, then use the note buttons (or type). - = rest · ⌒ before the last note group of a bar = sabat (different notes) / sado (same note) · ( lo ) = the leading group's phrase (high); write the answering rap phrase (low) normally in the same number of bars right after · Klap Ton = repeat from the start of the thon · a thon heading containing เลื่อม = lueam.</span></p>
+            <p class="hint"><span class="th">บรรทัดละ 8 ห้อง ห้องละ 4 จังหวะ แตะช่องห้องแล้วกดปุ่มโน้ตด้านล่าง (หรือพิมพ์เอง) · <b>-</b> = เว้นจังหวะ · ดฺ = ตัวใหญ่ (จุดล่าง) · ดํ = ตัวเล็ก (จุดบน) ใช้เฉพาะวรรคล้อ-รับ · <b>⌒</b> หน้ากลุ่มโน้ตท้ายห้อง = เส้นโค้ง: ต่างเสียง = สะบัด, เสียงเดียวกัน (เช่น <b>---⌒ซซซ</b>) = สะเดาะ · <b>( ล้อ )</b> = วรรคล้อของเครื่องนำ (อังกะลุงตัวเล็กกว่า) แล้วบันทึกวรรครับของเครื่องตาม (อังกะลุงตัวใหญ่กว่า) ในห้องถัดไปตามปกติ จำนวนห้องเท่ากัน · <b>กลับต้น</b> = บรรเลงซ้ำตั้งแต่ต้นท่อน · หัวข้อท่อนที่มีคำว่า เลื่อม = บรรเลงเลื่อม</span><span class="en">8 bars per line, 4 beats per bar. Tap a bar, then use the note buttons (or type). - = rest · ⌒ before the last note group of a bar = sabat (different notes) / sado (same note) · ( lo ) = the leading group's phrase (high); write the answering rap phrase (low) normally in the same number of bars right after · Klap Ton = repeat from the start of the thon · a thon heading containing เลื่อม = lueam.</span></p>
             <div id="ownGrid"></div>
             <textarea id="score" hidden></textarea>
             <button class="btn alt" id="useOwn" style="margin-top:6px"><span class="th">ใช้โน้ตนี้</span><span class="en i">Use</span></button>
@@ -1554,8 +1598,10 @@ body.phone.land .ghPts{font-size:1.35rem}
     <button type="button" data-pop="phr" class="tOnly">🧩 <span class="th">ฝึกซ้อมทีละวรรค</span><span class="en">Phrase drill</span></button>
     <button type="button" data-pop="set">⚙️ <span class="th">ตั้งค่าเสียง</span><span class="en">Sound settings</span></button>
     <button type="button" data-pop="drum">🥁 <span class="th">เครื่องประกอบจังหวะ</span><span class="en">Rhythm</span></button>
+    <button type="button" data-pop="game" class="gmMenuBtn">🎮 <span class="th">เกมอังกะลุง · อันดับคะแนน</span><span class="en">Angklung game · leaderboard</span></button>
     <button type="button" data-pop="prac">🎯 <span class="th">ฝึกซ้อม (ตามจังหวะ)</span><span class="en">Practice (play along)</span></button>
     <button type="button" data-pop="room" class="sOnlyRoom">👥 <span class="th"><span class="rmSt">ห้องวง · เปิดวงหรือเข้าร่วมวง</span><span class="rmPb">ห้องวง · เปิดวงหรือเข้าร่วมวงกับเพื่อน</span></span><span class="en"><span class="rmSt">Band room · open or join a band</span><span class="rmPb">Band room · open or join a band with friends</span></span></button>
+    <button type="button" data-act="video">🎬 <span class="th">คลิปแนะนำการใช้งาน</span><span class="en">Intro video</span></button>
     <button type="button" data-pop="help">📖 <span class="th">คู่มือการใช้งาน</span><span class="en">User guide</span></button>
     <button type="button" data-pop="hist">📜 <span class="th">ประวัติอังกะลุง</span><span class="en">Angklung history</span></button>
     <button type="button" data-pop="imp">📥 <span class="th">นำเข้าโน้ต (ถ่ายรูป / ไฟล์)</span><span class="en">Import notation (photo / file)</span></button>
@@ -1590,7 +1636,7 @@ body.phone.land .ghPts{font-size:1.35rem}
 </div></div>
 <div id="popStore" hidden>
   <div class="card" id="lisCard">
-    <p class="lisInfo"><span class="th">ฟังเพลงจากคลังด้วยวงอังกะลุง 3 ช่วงเสียง พร้อมเครื่องประกอบจังหวะ · ล้อ = เสียงสูง รับ = เสียงต่ำ · เลื่อม = เครื่องนำเสียงสูง เครื่องตามเสียงต่ำ</span><span class="en">Listen to any song played by an angklung ensemble in 3 octaves with rhythm instruments · lo = high, rap = low · lueam = leader high, follower low</span></p>
+    <p class="lisInfo"><span class="th">ฟังเพลงจากคลังด้วยวงอังกะลุง 28 ตับ เสียงชื่อเดียวกันดังพร้อมกันทั้งตัวใหญ่และตัวกลาง โน้ตห่างเขย่าค้างจนถึงโน้ตตัวถัดไป พร้อมเครื่องประกอบจังหวะ · ล้อ = เครื่องนำ (ตัวเล็ก) รับ = เครื่องตาม (ตัวใหญ่) · เลื่อม = เครื่องนำตัวเล็ก เครื่องตามตัวใหญ่</span><span class="en">Listen to any song played by an angklung ensemble in 3 octaves with rhythm instruments · lo = high, rap = low · lueam = leader high, follower low</span></p>
     <div class="songPick"><label for="lisSong"><span class="th">เลือกเพลง</span><span class="en i">Song</span></label><select id="lisSong"></select></div>
     <div class="lisRow">
       <label class="sl"><span class="th">หน้าทับ</span><span class="en i">Na Thap</span> <select id="lisPat"></select></label>
@@ -1634,16 +1680,17 @@ body.phone.land .ghPts{font-size:1.35rem}
     <h4 class="hsH"><span class="th">ส่วนประกอบของอังกะลุง</span><span class="en">Parts of an angklung</span></h4>
     <p class="hint hpTip"><span class="th">แตะตัวเลขบนภาพหรือชื่อในรายการ เพื่อดูว่าแต่ละส่วนอยู่ตรงไหน</span><span class="en">Tap a number on the picture or a name in the list to see where each part is.</span></p>
     <div class="hpWrap"><div class="hpFig"><img id="hpImg" alt="ภาพอังกะลุงจริง แสดงส่วนประกอบ" draggable="false"><button type="button" class="hpM" data-n="1" style="left:72.5%;top:63%" aria-label="กระบอกเสียงใหญ่">1</button><button type="button" class="hpM" data-n="2" style="left:17.5%;top:80%" aria-label="กระบอกเสียงเล็ก">2</button><button type="button" class="hpM" data-n="3" style="left:78%;top:33%" aria-label="ปากกระบอก">3</button><button type="button" class="hpM" data-n="4" style="left:71.7%;top:91.5%" aria-label="ขากระบอก">4</button><button type="button" class="hpM" data-n="5" style="left:50%;top:96.5%" aria-label="ราง (ฐาน)">5</button><button type="button" class="hpM" data-n="6" style="left:88.8%;top:44%" aria-label="เสา">6</button><button type="button" class="hpM" data-n="7" style="left:43%;top:27.6%" aria-label="ราวขวาง">7</button><button type="button" class="hpM" data-n="8" style="left:29.7%;top:56.2%" aria-label="จุดผูกยึด">8</button></div>
-    <ol class="hpList"><li data-n="1"><i>1</i><div><b class="th">กระบอกเสียงใหญ่</b><b class="en">Large tube</b><span class="th">กระบอกยาวและกว้าง ให้เสียงต่ำ</span><span class="en">Long, wide tube that gives the low pitch</span></div></li><li data-n="2"><i>2</i><div><b class="th">กระบอกเสียงเล็ก</b><b class="en">Small tube</b><span class="th">กระบอกสั้น ให้เสียงสูง กระบอกในชุดเดียวกันตั้งเสียงเดียวกันแต่ต่างช่วงทบเสียง (อ็อกเทฟ)</span><span class="en">Short tube with a higher pitch; tubes in one frame play the same note in different octaves</span></div></li><li data-n="3"><i>3</i><div><b class="th">ปากกระบอก</b><b class="en">Cut-away top</b><span class="th">ปลายบนที่ปาดออกครึ่งลำ ช่างจะเหลาส่วนนี้เพื่อปรับเสียงให้ตรง</span><span class="en">The top half cut away; makers shave this part to tune the note</span></div></li><li data-n="4"><i>4</i><div><b class="th">ขากระบอก</b><b class="en">Tube legs</b><span class="th">ปลายล่างบากเป็นขาสองขา สอดอยู่ในร่องของราง</span><span class="en">The bottom is carved into two legs that sit in the rail slot</span></div></li><li data-n="5"><i>5</i><div><b class="th">ราง (ฐาน)</b><b class="en">Base rail</b><span class="th">ไม้ที่มีร่องให้ขากระบอกขยับได้ เมื่อเขย่า ขากระบอกจะกระทบรางจนเกิดเสียง</span><span class="en">A slotted rail; when shaken, the legs knock against it to make the sound</span></div></li><li data-n="6"><i>6</i><div><b class="th">เสา</b><b class="en">Posts</b><span class="th">ไม้ไผ่แนวตั้งที่ยึดโครงทั้งหมดไว้</span><span class="en">Upright bamboo posts that hold the frame together</span></div></li><li data-n="7"><i>7</i><div><b class="th">ราวขวาง</b><b class="en">Cross rails</b><span class="th">ราวแนวนอนที่ยึดกระบอกเสียงไว้ ผู้เล่นจับโครงตรงส่วนบนเวลาบรรเลง</span><span class="en">Horizontal rails that hold the tubes; players grip the top of the frame</span></div></li><li data-n="8"><i>8</i><div><b class="th">จุดผูกยึด</b><b class="en">Lashings</b><span class="th">ผูกด้วยหวายหรือเชือกให้โครงแข็งแรง</span><span class="en">Rattan or cord ties that keep the frame firm</span></div></li></ol></div>
-    <p class="hint hsApp"><span class="th">ในแอปนี้ แต่ละปุ่มเท่ากับอังกะลุง 1 ชุด โหมดเล่นคนเดียวมีครบทุกเสียง ตั้งแต่ ด ต่ำ ถึง ด สูง ส่วนโหมดเล่นเป็นวงจะให้แต่ละคนถือ 2 เสียงเหมือนการบรรเลงจริง</span><span class="en">In this app each key is one angklung. Solo mode gives you every note from low C to high C; band mode gives each player two notes, just like a real ensemble.</span></p>
+    <ol class="hpList"><li data-n="1"><i>1</i><div><b class="th">กระบอกเสียงใหญ่</b><b class="en">Large tube</b><span class="th">กระบอกยาวและกว้าง ให้เสียงทุ้ม</span><span class="en">Long, wide tube that gives the low pitch</span></div></li><li data-n="2"><i>2</i><div><b class="th">กระบอกเสียงเล็ก</b><b class="en">Small tube</b><span class="th">กระบอกสั้น ให้เสียงแหลม กระบอกในชุดเดียวกันตั้งเสียงเดียวกันแต่ต่างช่วงทบเสียง (อ็อกเทฟ)</span><span class="en">Short tube with a higher pitch; tubes in one frame play the same note in different octaves</span></div></li><li data-n="3"><i>3</i><div><b class="th">ปากกระบอก</b><b class="en">Cut-away top</b><span class="th">ปลายบนที่ปาดออกครึ่งลำ ช่างจะเหลาส่วนนี้เพื่อปรับเสียงให้ตรง</span><span class="en">The top half cut away; makers shave this part to tune the note</span></div></li><li data-n="4"><i>4</i><div><b class="th">ขากระบอก</b><b class="en">Tube legs</b><span class="th">ปลายล่างบากเป็นขาสองขา สอดอยู่ในร่องของราง</span><span class="en">The bottom is carved into two legs that sit in the rail slot</span></div></li><li data-n="5"><i>5</i><div><b class="th">ราง (ฐาน)</b><b class="en">Base rail</b><span class="th">ไม้ที่มีร่องให้ขากระบอกขยับได้ เมื่อเขย่า ขากระบอกจะกระทบรางจนเกิดเสียง</span><span class="en">A slotted rail; when shaken, the legs knock against it to make the sound</span></div></li><li data-n="6"><i>6</i><div><b class="th">เสา</b><b class="en">Posts</b><span class="th">ไม้ไผ่แนวตั้งที่ยึดโครงทั้งหมดไว้</span><span class="en">Upright bamboo posts that hold the frame together</span></div></li><li data-n="7"><i>7</i><div><b class="th">ราวขวาง</b><b class="en">Cross rails</b><span class="th">ราวแนวนอนที่ยึดกระบอกเสียงไว้ ผู้เล่นจับโครงตรงส่วนบนเวลาบรรเลง</span><span class="en">Horizontal rails that hold the tubes; players grip the top of the frame</span></div></li><li data-n="8"><i>8</i><div><b class="th">จุดผูกยึด</b><b class="en">Lashings</b><span class="th">ผูกด้วยหวายหรือเชือกให้โครงแข็งแรง</span><span class="en">Rattan or cord ties that keep the frame firm</span></div></li></ol></div>
+    <p class="hint hsApp"><span class="th">อังกะลุงไทยใช้บันไดเสียงไทย 7 เสียง ด ร ม ฟ ซ ล ท เรียกขนาดตามช่วงเสียงว่า ตัวใหญ่ ตัวกลาง และตัวเล็ก ในแอปนี้แต่ละปุ่มเท่ากับอังกะลุง 1 ตับ โหมดเล่นคนเดียวใช้อังกะลุง 1 ชุด 14 ตับ (ตัวใหญ่และตัวกลาง เสียงละ 2 ตับ) และ ด ตัวเล็ก ส่วนโหมดเล่นเป็นวงจะให้แต่ละคนถือ 2 เสียงเหมือนการบรรเลงจริง</span><span class="en">In this app each key is one angklung. Solo mode gives you every note from low C to high C; band mode gives each player two notes, just like a real ensemble.</span></p>
     <p class="hsSrc"><span class="th">แหล่งข้อมูล:</span><span class="en">Sources:</span> นิตยสารศิลปวัฒนธรรม (อัษฎาวุธ สาคริก และอานันท์ นาคคง, ก.ค. 2544) · UNESCO Intangible Cultural Heritage (Indonesian Angklung, 2010)</p>
     <p class="lic"><span class="th"><span class="nw">© 2569 นายเจษฎา บุญญาภิชาติกาล</span> · <span class="nw">ใช้ได้ฟรีเพื่อการศึกษา</span> <span class="nw">โดยต้องระบุชื่อผู้พัฒนา</span> <span class="nw">และห้ามนำไปใช้เชิงพาณิชย์</span> <span class="nw">(CC BY-NC 4.0)</span></span><span class="en">© 2026 Mr. Jedsada Boonyapichattigan · Free for education with credit to the developer; no commercial use (CC BY-NC 4.0)</span></p>
     <p class="lic"><span class="th"><span class="nw">ขอขอบคุณเสียงเครื่องดนตรีจาก</span> <span class="nw">นายกฤติเดช อารมย์อุ่น</span></span><span class="en">Instrument sounds courtesy of Mr. Krittidet Aromun</span></p>
   </div>
   <div class="card" id="helpCard">
+    <div class="helpVid"><button type="button" class="btn" id="hVid">🎬 <span class="th">ดูคลิปแนะนำการใช้งาน</span><span class="en">Watch the intro video</span></button><button type="button" class="btn sec" id="hTour">🧭 <span class="th">ทัวร์แนะนำบนหน้าจอ</span><span class="en">On-screen tour</span></button></div>
     <p class="hint hIntro"><span class="th">แตะหัวข้อเพื่อเปิดอ่านวิธีใช้แต่ละฟังก์ชัน</span><span class="en">Tap a topic to read how each function works.</span></p>
-    <details open><summary>🚀 <span class="th">เริ่มต้นใช้งาน</span><span class="en">Getting started</span></summary><div class="hb"><div class="th"><ul><li>เลือก <b>โหมดนักเรียน</b> หรือ <b>โหมดครู</b> แล้วเลือกสังกัด <b>ในโรงเรียน</b> หรือ <b>บุคคลภายนอก</b> · ผู้สนใจทั่วไปเลือก <b>บุคคลทั่วไป</b> (ฟังเพลง ลองบรรเลง เล่นกับเพื่อน รู้จักอังกะลุง) จากนั้นลงชื่อครั้งแรกครั้งเดียว แอปจะจำไว้ (กด “เปลี่ยนผู้ใช้” ที่หน้าแรกถ้าต้องการเปลี่ยน)</li><li>เลือกภาษา <b>ไทย / EN</b> มุมบนขวา</li><li>เลือกโหมด <b>เล่นคนเดียว</b> (อังกะลุงครบทุกเสียง) หรือ <b>เล่นเป็นวง</b> (ถือ 2 เสียง)</li><li>ปุ่ม <b>☰</b> มุมล่างขวา = เมนูฟังก์ชันทั้งหมด · ปุ่ม <b>▲▼</b> = เลื่อนหน้าจอ</li><li>ทุกครั้งที่แอปอัปเดต จะมีป็อปอัพ <b>มีอะไรใหม่</b> แจ้งให้ทราบ (เปิดดูย้อนหลังได้จากเมนู ☰ หรือหน้าแรก)</li><li>ติดตั้งลงเครื่องได้จากเมนู “ติดตั้งแอปลงเครื่อง” ใช้งานได้แม้ไม่มีอินเทอร์เน็ต</li></ul></div><div class="en"><ul><li>Choose <b>Student mode</b> or <b>Teacher mode</b>, then <b>Our school</b> or <b>Guest</b> — everyone else picks <b>General public</b> (listen, try playing, play with friends, learn about the angklung) — and sign in once — the app remembers you (use “Switch user” on the home screen to change).</li><li>Choose <b>ไทย / EN</b> at the top right.</li><li>Pick <b>Solo</b> (every note) or <b>Band</b> (hold 2 notes).</li><li><b>☰</b> at the bottom right opens every function · <b>▲▼</b> scrolls the page.</li><li>After every update a <b>What’s new</b> pop-up lists the changes (reopen it from ☰ or the home screen).</li><li>Install it from “Install the app” in the menu — it then works offline.</li></ul></div></div></details>
-<details><summary>👩‍🏫 <span class="th">โหมดครู</span><span class="en">Teacher mode</span></summary><div class="hb"><div class="th"><ul><li><b>เปิดห้องวง</b>: แอปสร้างรหัส 4 หลักและ QR ให้นักเรียนสแกนเข้าห้อง นักเรียนเลือกอังกะลุง 2 ตัวที่จะถือเอง (เห็นจำนวนเพื่อนที่ถือแต่ละเสียง) ครูปรับเสียงและกลุ่มล้อ–รับได้ หรือกด “ครูแจกเสียงให้” ซึ่งแจกเป็นคู่เสียงติดกัน ดฺรฺ รฺมฺ … ลท ทดํ เมื่อแจกแล้วนักเรียนเปลี่ยนหรือแลกเสียงเองไม่ได้ · กำหนดจำนวนรอบ นำเข้าโน้ตเพลง ทุกเครื่องนับ 4–3–2–1 ก่อนบรรเลง และเสียงที่นักเรียนกดจะดังรวมที่เครื่องครูด้วย (ปิดได้) · นักเรียนเข้าห้องด้วยปุ่ม “สแกน QR” ในแอป กรอกรหัส หรือสแกน QR ด้วยกล้องโทรศัพท์/LINE</li><li><b>พร้อมบรรเลง</b>: เมื่อนักเรียนเข้าครบ กด “พร้อมบรรเลง” จะเข้าหน้าที่มีอังกะลุงครบทุกเสียง พร้อมแถบเลือกเพลง หน้าทับ เครื่องจังหวะ ความเร็ว จำนวนรอบ เปลี่ยนเพลงต่อได้เลยโดยไม่ต้องออกจากห้อง · ปุ่ม <b>🔒 ล็อกการกด</b> หยุดเสียงนักเรียนชั่วคราว · <b>🔇 ปิดเสียงเครื่องนักเรียน</b> ให้เสียงที่นักเรียนกดดังรวมที่เครื่องครูเครื่องเดียว · ปุ่ม <b>⚙️ ห้อง · QR</b> กลับไปหน้ารหัส · เรียนจบกด <b>🚪 ปิดห้อง</b> (กด 2 ครั้งเพื่อยืนยัน)</li><li><b>ทบทวนสัญลักษณ์</b>: บัตรอธิบายเครื่องหมายในโน้ตไทย พร้อมปุ่ม ▶ ฟังตัวอย่าง · <b>บัตรคำ</b> ฉายขึ้นจอให้นักเรียนทาย แล้วแตะเพื่อเฉลย</li><li><b>ฝึกอ่านโน้ต</b>: เปิดโน้ตทั้งเพลงหรือทีละท่อน ขยายตัวโน้ต (A+) และขยายเต็มจอได้ กด “นำอ่าน” แถบสีจะเลื่อนทีละห้องตามจังหวะ เปิด/ปิดเสียงทำนองและเสียงฉิ่งได้</li><li><b>ฝึกซ้อมทีละวรรค</b>: เลือกวรรคละ 2, 4 หรือ 8 ห้อง แล้วกำหนด <b>จากวรรค–ถึงวรรค</b> (ฝึกวรรคเดียวหรือหลายวรรคต่อกันก็ได้) กำหนดจำนวนรอบ เปิด/ปิดเสียงอังกะลุงบรรเลงนำ กลองแขก–ฉิ่ง แถบโน้ตเลื่อนด้านบน และไฟนำบนปุ่ม ครบรอบแล้วไปวรรคถัดไปอัตโนมัติได้ ถ้าเปิดห้องวงอยู่ ให้ทั้งห้องบรรเลงวรรคนั้นพร้อมกันได้</li><li><b>แถบผู้นำวง</b> (หน้าบรรเลง): เลือกเพลง · ช่วงที่เล่น (ทั้งเพลง ท่อน กำหนดห้อง หรือทีละวรรคพร้อมไปวรรคถัดไปอัตโนมัติ) · หน้าทับ ความเร็ว รอบ · ระดับเสียงอังกะลุง · 📱 QR เต็มจอ · รายชื่อสมาชิก เสียงที่ถือ คะแนน · แจกเสียง / ให้เลือกใหม่ / ดาวน์โหลดคะแนน</li><li><b>ถ้าสมาชิกเข้าห้องไม่ได้</b>: เปิดจอเครื่องผู้นำวงค้างไว้ที่แอป (จอดับหรือสลับแอป ห้องจะหายชั่วคราว) · ใช้ Wi-Fi เดียวกัน หรือให้ทุกเครื่องต่อฮอตสปอตจากมือถือผู้นำวง (Wi-Fi บางแห่งกั้นเครื่องไม่ให้เชื่อมกัน) · เปิดด้วย Chrome หรือ Safari ไม่ใช่ในแอป LINE / Facebook · ปิดแล้วเปิดแอปใหม่ให้เป็นรุ่นล่าสุด</li></ul></div><div class="en"><ul><li><b>Open a band room</b>: the app makes a 4-digit code and QR; students scan in and choose the 2 angklungs they will hold (seeing how many classmates hold each note). The teacher can change notes and lo/rap groups, or tap “Teacher deals notes”, which deals adjacent pairs ดฺรฺ รฺมฺ … ลท ทดํ that students cannot change or swap · set rounds, import notation; every device counts in 4–3–2–1 and students’ taps also sound on the teacher’s device (can be turned off) · students join with “Scan QR” in the app, the code, or the phone camera/LINE.</li><li><b>Ready</b>: once everyone is in, tap “Ready” to open the playing page with every angklung and a bar for the song, na thap, rhythm instruments, tempo and rounds — switch songs without leaving the room · <b>🔒 Lock keys</b> silences students for a moment · <b>🔇 Silence students’ devices</b> makes every tap sound on the teacher’s device only · <b>⚙️ Room · QR</b> returns to the code page · when the lesson ends tap <b>🚪 Close room</b> (twice to confirm).</li><li><b>Symbols</b>: cards explaining each sign in Thai notation with ▶ sound examples · <b>Flash cards</b> to project and quiz the class.</li><li><b>Reading</b>: open a whole song or one section, enlarge it (A+) or go full screen; “Guide” moves the highlight box by box in time, with optional melody and ching.</li><li><b>Phrase drill</b>: choose phrases of 2, 4 or 8 boxes, then set <b>from phrase – to phrase</b> (one phrase or several in a row), set the number of rounds, and switch the guide melody, Klong Khaek &amp; Ching, scrolling note strip and key lights on or off; it can move on to the next phrase automatically, and with a band room open the whole class plays the phrase together.</li><li><b>Leader bar</b> (playing page): song · section (whole song, part, bars, or phrase by phrase with auto-advance) · na thap, tempo, rounds · angklung volume · 📱 Big QR · members with notes and scores · deal notes / pick again / download scores</li><li><b>If a member cannot join</b>: keep the leader’s screen on in the app (a sleeping screen or switching apps hides the room for a while) · use the same Wi-Fi, or have everyone join a hotspot from the leader’s phone (some Wi-Fi blocks devices from reaching each other) · open in Chrome or Safari, not inside LINE / Facebook · close and reopen the app so it is the latest version</li></ul></div></div></details><details><summary>🎵 <span class="th">โหมดเล่นคนเดียว</span><span class="en">Solo mode</span></summary><div class="hb"><div class="th"><ul><li>อังกะลุง 2 แถว แถวละ 8 ตัว · แถวบน ด ต่ำ → ด กลาง · แถวล่าง ด กลาง → ด สูง (ด กลาง มีทั้ง 2 แถว กดตัวไหนก็ได้)</li><li>วิธีบรรเลงตามหลักการเขย่าอังกะลุง: <b>กดส่วนรูปอังกะลุง = เขย่า</b> เสียงสั้นหรือยาวตามเวลาที่กดแช่ (แตะเร็ว = เขย่าเสียงสั้น · กดแช่ = เขย่าเสียงยาวจนกว่าจะปล่อยนิ้ว) · <b>กดส่วนแถบสีและชื่อโน้ต (มีเครื่องหมาย 🤫) = เสียงกระซิบ</b> (จับกระบอกใหญ่ไว้ ดังเฉพาะกระบอกเล็ก เสียงสูงขึ้นและเบากว่าเสียงเขย่าชัดเจน) สั้นหรือยาวตามเวลาที่กดแช่เช่นกัน</li><li>กดหลายนิ้วพร้อมกันได้</li><li>คอมพิวเตอร์: แถวบน <kbd>Q</kbd>–<kbd>I</kbd> = ด ต่ำ ถึง ด กลาง · แถวกลาง <kbd>A</kbd>–<kbd>K</kbd> = ด กลาง ถึง ด สูง</li><li><b>แถบจังหวะ</b> เหนือปุ่มอังกะลุง: เลือกหน้าทับ · ▶/■ เริ่ม/หยุด · 🐢 ทอดจบ · − + ความเร็ว · ⋯ ตั้งค่าเพิ่ม กดได้แม้อีกนิ้วกำลังกดโน้ตอยู่</li><li><b>ดัง-เบา</b>: กดบริเวณรูปอังกะลุง = ดังปกติ · กดค่อนลงมาทางชื่อโน้ต = เบาลง (ล่างสุดเบาที่สุด)</li><li>คอมพิวเตอร์: กดแล้วปล่อย = เขย่าเสียงสั้น · กดค้าง = เขย่าเสียงยาว · <kbd>Shift</kbd>+แป้น = เสียงกระซิบ</li><li>คอมพิวเตอร์: <kbd>Space</kbd> = เริ่ม/หยุดกลอง · <kbd>Enter</kbd> = ทอดจบ</li></ul></div><div class="en"><ul><li>Two rows of 8 angklungs · top row low C → middle C · bottom row middle C → high C (middle C is on both rows — use either).</li><li>Angklung shaking technique: <b>press the angklung picture = shake</b>, short or long as long as you hold (quick tap = short shake · hold = long shake until you lift) · <b>press the colour bar / note name (marked 🤫) = whisper</b> (the large tube is held so only the small tube sounds — higher and clearly softer than the shake), also as long as you hold.</li><li>Several fingers can play at once.</li><li>Computer: top row <kbd>Q</kbd>–<kbd>I</kbd> = low C to middle C · middle row <kbd>A</kbd>–<kbd>K</kbd> = middle C to high C.</li><li><b>Rhythm bar</b> above the keys: Na Thap · ▶/■ start/stop · 🐢 thot (slow-down ending) · − + tempo · ⋯ more. It works even while another finger is holding a note.</li><li><b>Loud / soft</b>: press on the angklung picture = normal · press lower toward the note name = softer (softest at the bottom).</li><li>Computer: press = short shake · hold = long shake · <kbd>Shift</kbd>+key = whisper.</li><li>Computer: <kbd>Space</kbd> = start/stop Klong Khaek · <kbd>Enter</kbd> = thot (slow-down ending).</li></ul></div></div></details><details><summary>👥 <span class="th">โหมดเล่นเป็นวง</span><span class="en">Band mode</span></summary><div class="hb"><div class="th"><ul><li>เลือกอังกะลุง 2 ตัวที่ถือ (มือซ้าย / มือขวา) จากรายการหมายเลข 1–28 หรือแตะชิปสี แล้วกด “บรรเลง”</li><li>คอมพิวเตอร์: <kbd>F</kbd> = มือซ้าย · <kbd>J</kbd> = มือขวา</li><li>ใช้คู่กับ “ห้องวง” เพื่อเล่นพร้อมกันหลายเครื่อง</li></ul></div><div class="en"><ul><li>Choose the 2 angklungs you hold (left / right hand) from the list 1–28 or tap a colour chip, then press “Play”.</li><li>Computer: <kbd>F</kbd> = left hand · <kbd>J</kbd> = right hand.</li><li>Use it with the Band room to play together on many devices.</li></ul></div></div></details><details><summary>⚙️ <span class="th">ตั้งค่าเสียง</span><span class="en">Sound settings</span></summary><div class="hb"><div class="th"><ul><li><b>เสียงไทย</b> (บันไดเสียงไทย 7 เสียงเท่า) หรือ <b>เสียงสากล</b> พร้อมเลือกคีย์</li><li>วิธีกด: ส่วนรูปอังกะลุง = เขย่า (สั้นหรือยาวตามเวลาที่กดแช่) · ส่วนชื่อโน้ต = เสียงกระซิบ</li><li>เสียงห้อง: เสียงตรง · ห้องเรียน · หอประชุม</li><li>ระดับเสียง 3 ระดับ <b>เบา · กลาง · ดัง</b> (ห่างกันระดับละประมาณ 2 เท่า) กดเปลี่ยนได้ทันทีบนแถบเหนือปุ่มอังกะลุงทุกโหมด แม้อีกนิ้วกำลังกดบรรเลงอยู่ · เครื่องประกอบจังหวะเบากว่าอังกะลุงเสมอ · 🔊 รวม = ความดังโดยรวม</li></ul></div><div class="en"><ul><li><b>Thai tuning</b> (7 equal steps) or <b>Western tuning</b> with a key.</li><li>Playing: angklung picture = shake (short or long as you hold) · note name = whisper.</li><li>Room sound: Dry · Room · Hall.</li><li>Three volume levels <b>soft · medium · loud</b> (each about twice as loud as the last), on the bar above the keys in every mode — tap it even while another finger is playing · rhythm instruments always stay quieter than the angklung · 🔊 Master = overall level.</li></ul></div></div></details><details><summary>🥁 <span class="th">เครื่องประกอบจังหวะ</span><span class="en">Rhythm (Klong Khaek & Ching)</span></summary><div class="hb"><div class="th"><ul><li>เลือกหน้าทับ (ปรบไก่ สองไม้ ลูกหมด ลาว เขมร แขก ฯลฯ) แอปแสดงโน้ตหน้าทับและไฟวิ่งตามห้อง</li><li>เปิด/ปิด กลองแขก ฉิ่ง ฉาบเล็ก ฉาบใหญ่ โหม่ง และกรับ แยกกันได้ ปรับความเร็วและระดับเสียง</li><li><b>🐢 ทอดจบ</b> จบให้ครบหน้าทับเสมอ: หน้าทับ 8 ห้อง เล่นจากห้องที่ 1 แล้วทอดห้องที่ 5–8 · หน้าทับ 4 ห้อง เล่นอีก 1 รอบแล้วทอดทั้งรอบถัดไป จบด้วยฉับ + ทั่ม</li><li>ถ้ากดทอดหลังผ่านห้องที่ 1 ไปแล้ว แอปจะเล่นต่อจนครบรอบ แล้วเริ่มทอดในรอบถัดไป</li><li><b>จำนวนรอบหน้าทับ</b> (1 รอบ = หน้าทับ 1 จบ): ใช้เมื่อเพลงไม่มีโน้ตในแอป กลองจะตีครบตามจำนวนรอบแล้วจบพร้อมเพลง (เลือกได้ว่าจะทอดในรอบสุดท้ายหรือไม่) · 0 = ตีต่อเนื่อง</li><li><b>การขึ้น</b>: <b>ขึ้นพร้อมเพลง</b> = กลองเริ่มพร้อมกัน · <b>ขึ้นท้ายหน้าทับ</b> = เครื่องดนตรีขึ้นก่อน 2 ห้อง (แถบจังหวะนับห้องและจังหวะให้ดู) แล้วกลองรับ -โจ๊ะ-ติง | -ติง-ทั่ม ก่อนเข้าหน้าทับเต็ม 2 ห้องที่กลองรับนับเป็นรอบที่ 1</li></ul></div><div class="en"><ul><li>Pick a <i>na thap</i> (หน้าทับ): Prop Kai, Song Mai, Luk Mot, Lao, Chawa, Khmer, Khaek… The Na Thap sheet lights up bar by bar.</li><li>Turn Klong Khaek, Ching, Chap Lek, Chap Yai, Mong and Krap on/off separately; set tempo and volume.</li><li><b>🐢 Thot (slow-down ending)</b> always completes the Na Thap: an 8-bar Na Thap plays from bar 1 and slows over bars 5–8; a 4-bar Na Thap plays one more round and slows over the next round, ending on chap + tham.</li><li>If you press it after bar 1 has passed, the app finishes the current round first.</li><li><b>Rounds</b> (1 round = one full Na Thap): for songs without notation in the app — the Klong Khaek play that many rounds and end with the song (optionally slowing on the last round) · 0 = play until stopped.</li><li><b>Entry</b>: <b>Start with the song</b>, or <b>Khuen Thai Na Thap</b> (pickup entry) — the melody leads for 2 bars (counted on the rhythm bar), then the Klong Khaek answer -cho-ting | -ting-tham before the full Na Thap. The pickup counts as round 1.</li></ul></div></div></details><details><summary>🎼 <span class="th">ฝึกบรรเลงเพลง</span><span class="en">Song practice</span></summary><div class="hb"><div class="th"><ul><li>เลือกเพลง แอปแสดงโน้ตบรรทัดละ 8 ห้อง ห้องละ 4 จังหวะ แล้วกด ▶ เล่น</li><li>กด ▶ แล้วแอปจะนับ 4–3–2–1 พร้อมเสียงฉิ่งก่อนเริ่มทุกครั้ง</li><li>เลือก <b>จำนวนรอบ</b> 1–10 รอบ หรือ <b>วนซ้ำจนกว่าจะกดหยุด</b> ได้ที่หน้าเลือกเพลงหรือบนแถบตัวโน้ต (🔁) แต่ละรอบนับ 4–3–2–1 ก่อนเริ่มใหม่</li><li>เลือก <b>ให้ฉันเล่นเอง</b> (แอปแสดงไฟนำ ไม่เล่นเสียงให้) หรือ <b>มีเสียงนำด้วย</b> (แอปเล่นเสียงนำเบา ๆ เบากว่าเสียงที่กดเอง) เปลี่ยนได้ทั้งก่อนเล่นและบนแถบตัวโน้ตด้านบนระหว่างเล่น</li><li><b>พิมพ์โน้ตเอง</b>: แตะช่องห้อง แล้วกดปุ่มโน้ตด้านล่าง ครบ 4 จังหวะจะข้ามไปห้องถัดไปเอง · <b>–</b> = จังหวะว่าง · <b>( ล้อ )</b> = วรรคล้อ (เครื่องนำ เสียงสูง) วรรครับบันทึกในห้องถัดไปตามปกติ · <b>กลับต้น</b> = บรรเลงซ้ำตั้งแต่ต้นท่อน · ปุ่ม ⌒ = สะบัด/สะเดาะ</li></ul></div><div class="en"><ul><li>Choose a song — notation shows 8 bars per line, 4 beats per bar — then press ▶.</li><li>After ▶ the app always counts in 4–3–2–1 with the ching.</li><li>Choose <b>1–10 rounds</b> or <b>loop until stopped</b> on the song page or the note strip (🔁); each round counts in 4–3–2–1.</li><li>Choose <b>I’ll play myself</b> (guide lights only) or <b>With a soft guide sound</b> (the app plays softly, quieter than your own taps) — switch before playing or on the note strip while playing.</li><li><b>Write your own</b>: tap a bar, then tap note buttons; after 4 beats it moves to the next bar · <b>–</b> = rest · <b>( )</b> = lo phrase. You can also type C D E F G A B.</li></ul></div></div></details><details><summary>🎯 <span class="th">ฝึกซ้อมตามจังหวะ</span><span class="en">Practice (play along)</span></summary><div class="hb"><div class="th"><ul><li>เลือกเพลงและความเร็ว แอปนับ 1–2–3–4 แล้วตัวโน้ตเลื่อนผ่านเส้นเหนือปุ่มกด ให้กดตอนโน้ตถึงเส้น</li><li>🎮 <b>แบบเกม</b> (ค่าเริ่มต้น): ตัวโน้ตสีสดใสไหลลงตามช่อง ปุ่มอังกะลุงด้านล่างมีเฉพาะเสียงในเพลง · เยี่ยม 100 · ดีมาก 80 · ดี 50 แต้ม · กดถูกต่อเนื่องทุก 5 ตัว ตัวคูณเพิ่ม x2 x3 … ถึง x8 · พลาดหรือกดผิด ตัวคูณกลับเป็น x1 · ปุ่ม 🎮 เลือกเพลงบรรเลง อยู่บนหน้าเล่นคนเดียวและเล่นเป็นวง</li><li>เลือกได้ว่าจะแสดงตัวโน้ตหรือไม่ · ไฟนำบนปุ่ม · กลองแขก–ฉิ่งประกอบ · ทอดตอนจบเพลง</li><li>จบแล้วแอปแสดงคะแนนความแม่นยำ</li><li><b>ช่วงที่ฝึก</b>: เลือกฝึกทั้งเพลง ทีละท่อน หรือกำหนดห้องเอง ติ๊ก <b>🔁 วนซ้ำ</b> เพื่อเล่นช่วงนั้นซ้ำจนกว่าจะกดหยุด</li></ul></div><div class="en"><ul><li>Pick a song and tempo; after a 1–2–3–4 count-in, notes scroll across the line above the keys — press as each reaches the line.</li><li>🎮 <b>Game style</b> (default): colourful notes fall down their lanes; the keys at the bottom are the notes in the song · Perfect 100 · Great 80 · Good 50 · every 5 hits in a row raise the multiplier x2 x3 … up to x8 · a miss or wrong key resets it to x1 · the 🎮 Play a song button is on the solo and band screens.</li><li>Options: show notes, guide lights, Klong Khaek & Ching, thot (slow-down ending).</li><li>Your accuracy score is shown at the end.</li><li><b>Section</b>: practise the whole song, one <i>thon</i> (section), or chosen bars. Tick <b>🔁 Loop</b> to repeat it until you stop.</li></ul></div></div></details><details><summary>📡 <span class="th">ห้องวง · เล่นพร้อมกันหลายเครื่อง</span><span class="en">Band room · play together</span></summary><div class="hb"><div class="th"><ul><li><b>ครู</b>: กด “สร้างห้อง” ได้รหัส 4 หลักและ QR ให้นักเรียนสแกน แล้วแจกเสียงให้แต่ละคน</li><li><b>นักเรียน</b>: สแกน QR หรือ “เข้าร่วมห้อง” ด้วยรหัส แล้วรอครูเริ่ม ทุกเครื่องนับ 4–3–2–1 พร้อมกัน</li><li>เสียงที่ไม่มีคนถือ เครื่องครูเล่นแทนได้</li><li><b>ล้อ-รับ</b>: ครูเลือกกลุ่ม ก / ข ให้นักเรียนแต่ละคนได้ในรายชื่อ (แอปแบ่งให้อัตโนมัติ: คนที่ถือเสียงเดียวกันสลับกลุ่มกัน) นักเรียนจะเล่นเฉพาะห้องของกลุ่มตัวเองและห้องทั้งวง ถ้ากลุ่มไหนไม่มีคนถือเสียงนั้น เครื่องครูเล่นแทน</li><li><b>เฉพาะจังหวะ</b>: เครื่องครูตีกลองแขก–ฉิ่ง นักเรียนเล่นเพลงอื่นตามโน้ตของตนเอง กด 🐢 เพื่อทอดจบ</li><li>ครูเลือกช่วงที่ฝึก (ท่อน / ห้อง) ในหน้าฝึกซ้อมก่อนกดเริ่ม ทุกเครื่องจะเล่นช่วงเดียวกัน</li><li>คะแนนห้องวงใช้ตัวคูณคอมโบแบบเกม จบเพลงแล้วเครื่องผู้นำวงแสดง <b>🏆 อันดับคะแนน</b> และสมาชิกเห็นอันดับของตัวเอง</li><li>หลังเล่นจบ กด <b>⬇️ ดาวน์โหลดคะแนน (Excel)</b> เพื่อเก็บคะแนนนักเรียนทุกคนทุกรอบเป็นไฟล์</li><li>ทุกเครื่องต้องต่ออินเทอร์เน็ต</li></ul></div><div class="en"><ul><li><b>Teacher</b>: “Create room” gives a 4-digit code and QR; assign notes to each student.</li><li><b>Students</b>: scan the QR or “Join a room” with the code and wait — everyone counts in together.</li><li>The teacher device can play notes nobody holds.</li><li><b>Lo/rap</b> (call and answer): set group A / B for each student in the member list (auto: students on the same note alternate). Students play only their group's bars and the tutti bars; if a group has nobody on a note, the teacher device plays it.</li><li><b>Rhythm only</b>: the teacher device plays Klong Khaek & Ching while students play any song; press 🐢 to end.</li><li>The teacher's practice section (part / bars) is used for everyone.</li><li>After playing, tap <b>⬇️ Download scores (Excel)</b> to save every student's scores.</li><li>All devices need internet.</li></ul></div></div></details><details><summary>📥 <span class="th">นำเข้าโน้ต (ถ่ายรูป / ไฟล์)</span><span class="en">Import notation (photo / file)</span></summary><div class="hb"><div class="th"><ul><li>ถ่ายรูปโน้ต หรือเลือกไฟล์ รูปภาพ PDF Word Excel หรือข้อความ</li><li>เลือกว่าเป็น <b>โน้ตเพลง</b> หรือ <b>หน้าทับ</b> แอปอ่านแล้วแสดงให้ตรวจแก้ ห้องที่ผิดจะเป็นสีแดง</li><li>กดบันทึก เพลง/หน้าทับจะอยู่ในรายการเพลง ฝึกซ้อม และห้องวง (เก็บในเครื่องนี้)</li></ul></div><div class="en"><ul><li>Take a photo or pick an image, PDF, Word, Excel or text file.</li><li>Choose <b>melody</b> or <b>Na Thap</b>; check and fix the result — red bars need fixing.</li><li>Save it and it appears in the song, practice and band-room lists (on this device).</li></ul></div></div></details><details><summary>🔤 <span class="th">การอ่านโน้ตในแอป</span><span class="en">Reading the notation</span></summary><div class="hb"><div class="th"><ul><li>ด ร ม ฟ ซ ล ท (ภาษาอังกฤษแสดงเป็น C D E F G A B)</li><li><b>จุดใต้ตัวโน้ต</b> = เสียงต่ำ · <b>จุดบนตัวโน้ต</b> = เสียงสูง</li><li><b>–</b> = จังหวะว่าง · หนึ่งห้องมี 4 จังหวะ · จังหวะตกที่ตัวท้ายของห้อง</li><li><b>ฟังเพลง</b>: เมนู ☰ → ฟังเพลง เลือกเพลงในคลัง แอปบรรเลงด้วยอังกะลุง 3 ช่วงเสียง พร้อมกลองแขก ฉิ่ง ฉาบเล็ก ฉาบใหญ่ โหม่ง กรับ (เลือกเปิด-ปิดได้) หน้าทับตั้งตามประเภทเพลงให้ก่อน และเปลี่ยนเองได้ · เพลงเถาเปลี่ยนหน้าทับตามท่อนเอง · ติ๊ก 🔁 เล่นวนซ้ำ เพื่อบรรเลงต่อเนื่อง (ขึ้นหน้าทับเฉพาะรอบแรก)</li><li><b>แถบโน้ตไหล</b>: เมื่อกดเล่นในฝึกบรรเลงเพลง จะมีแถบด้านบนจอแสดงโน้ตที่กำลังจะมาถึง กดให้ตรงตอนโน้ตถึงเส้นสีแดง</li><li><b>ล้อ-รับ และเลื่อม</b>: ล้อ (เครื่องนำ) ใช้เสียงสูง รับ (เครื่องตาม) ใช้เสียงต่ำ · เลื่อม: เครื่องนำเสียงสูงตรงจังหวะ เครื่องตามเสียงต่ำตามหลัง 1 จังหวะ (ใส่คำว่า เลื่อม ในหัวข้อท่อน)</li><li><b>สะบัด / สะเดาะ</b>: เส้นโค้งคร่อมโน้ต 3 เสียงที่ต่างกัน = <b>สะบัด</b> (เส้นสีส้ม) เส้นโค้งคร่อมโน้ตเสียงเดียวกัน = <b>สะเดาะ</b> (เส้นสีน้ำเงิน) เล่นเร็ว ๆ ให้ตัวสุดท้ายตกจังหวะ ตอนฝึกซ้อมแอปเล่นตัวนำให้ ผู้เล่นกดตัวสุดท้าย · ห้องที่มีโน้ตเกิน 4 ตัวจะแสดงเรียงแถวเดียว · บันทึกเองได้ด้วยปุ่ม ⌒ สะบัด/สะเดาะ (หรือพิมพ์ ~) หน้ากลุ่มโน้ตท้ายห้อง เช่น -⌒ฟซล หรือ ---⌒ซซซ</li><li><b>ล้อ-รับ</b>: คำว่า <b>ล้อ</b> และ <b>รับ</b> ตัวเล็กบนห้องแรกของวรรคที่บรรเลง · ล้อ = เครื่องนำ เสียงสูง · รับ = เครื่องตาม เสียงต่ำ · ห้องที่ไม่มีคำกำกับ = ทั้งวง</li><li>หน้าทับ: ติง · ทั่ม · โจ๊ะ · จ๊ะ · ฉิ่ง ● · ฉับ ✕</li></ul></div><div class="en"><ul><li>Notes ด ร ม ฟ ซ ล ท are shown as C D E F G A B in English.</li><li><b>Dot below</b> = low · <b>dot above</b> = high.</li><li><b>–</b> = rest · 4 beats per bar · the strong beat is the last beat of each bar.</li><li><b>Sabat / Sado</b>: an arc over three different notes = <b>sabat</b> (orange arc); an arc over the same note repeated = <b>sado</b> (blue arc). Play them quickly so the last note lands on the beat; in practice the app plays the lead-in notes and you play the last one. Bars with more than 4 notes are shown in one line. To write one, tap ⌒ Sabat/Sado (or type ~) before the last note group of the bar, e.g. -⌒ฟซล or ---⌒ซซซ.</li><li><b>Lo/rap</b>: the small words <b>ล้อ</b> (lo) and <b>รับ</b> (rap) mark the first bar of each phrase · lo = leading group, high · rap = answering group, low · unmarked bars = everyone.</li><li>Klong Khaek strokes: ting · tham · cho · cha · Ching: ching ● · chap ✕</li></ul></div></div></details><details><summary>⭐ <span class="th">อื่น ๆ</span><span class="en">Other</span></summary><div class="hb"><div class="th"><ul><li><b>เพลงพื้นหลัง</b>: เปิด/ปิดได้ที่ปุ่ม ♪ มุมซ้ายบนของหน้าแรก หรือเมนู ☰ → “เพลงพื้นหลัง” เลือกเพลงและความดังได้ใน “ตั้งค่าเสียง” เพลงดังเฉพาะหน้าแรก เมนู คู่มือ และหน้าตั้งค่า และหยุดเองเมื่อเริ่มบรรเลง</li><li><b>เสียงกดปุ่ม</b>: เปิด/ปิด และเลือกแบบเสียงได้ 7 แบบใน “ตั้งค่าเสียง” (เคาะไม้ ฉิ่งเบา อังกะลุงสั้น ป๊อป หยดน้ำ คลิกนุ่ม กลองแขกเบา) เลือกแล้วได้ยินตัวอย่างทันที</li><li><b>ประเมินความพึงพอใจ</b>: ช่วยบอกความเห็นเพื่อพัฒนาแอป</li><li><b>หน้าแรก / เปลี่ยนโหมด</b>: กลับไปเลือกโหมดหรือเปลี่ยนผู้ใช้</li><li>แอปที่ติดตั้งแล้วอัปเดตเองเมื่อเปิดขณะต่ออินเทอร์เน็ต (อาจต้องเปิดใหม่ 1–2 ครั้ง)</li></ul></div><div class="en"><ul><li><b>Background music</b>: turn it on/off with the ♪ button at the top left of the home screen or ☰ → “Background music”; pick the song and volume in Sound settings. It plays only on the home screen, menu, guide and settings, and stops when you start playing.</li><li><b>Button sounds</b>: on/off and 7 styles in Sound settings (you hear a preview when you pick one).</li><li><b>Rate the app</b>: share feedback to improve it.</li><li><b>Home / switch mode</b>: go back to choose a mode or switch user.</li><li>An installed app updates itself when opened online (may need 1–2 restarts).</li></ul></div></div></details>
+    <details open><summary>🚀 <span class="th">เริ่มต้นใช้งาน</span><span class="en">Getting started</span></summary><div class="hb"><div class="th"><ul><li>เลือก <b>โหมดนักเรียน</b> หรือ <b>โหมดครู</b> แล้วเลือกสังกัด <b>ในโรงเรียน</b> หรือ <b>บุคคลภายนอก</b> · ผู้สนใจทั่วไปเลือก <b>บุคคลทั่วไป</b> (ฟังเพลง ลองบรรเลง เล่นกับเพื่อน รู้จักอังกะลุง) จากนั้นลงชื่อครั้งแรกครั้งเดียว แอปจะจำไว้ (กด “เปลี่ยนผู้ใช้” ที่หน้าแรกถ้าต้องการเปลี่ยน)</li><li>เลือกภาษา <b>ไทย / EN</b> มุมบนขวา</li><li>เลือกโหมด <b>เล่นคนเดียว</b> (อังกะลุง 1 ชุด 14 ตับ ครบ 7 เสียง) หรือ <b>เล่นเป็นวง</b> (ถือ 2 เสียง)</li><li>ปุ่ม <b>☰</b> มุมล่างขวา = เมนูฟังก์ชันทั้งหมด · ปุ่ม <b>▲▼</b> = เลื่อนหน้าจอ</li><li>ทุกครั้งที่แอปอัปเดต จะมีป็อปอัพ <b>มีอะไรใหม่</b> แจ้งให้ทราบ (เปิดดูย้อนหลังได้จากเมนู ☰ หรือหน้าแรก)</li><li>ติดตั้งลงเครื่องได้จากเมนู “ติดตั้งแอปลงเครื่อง” ใช้งานได้แม้ไม่มีอินเทอร์เน็ต</li></ul></div><div class="en"><ul><li>Choose <b>Student mode</b> or <b>Teacher mode</b>, then <b>Our school</b> or <b>Guest</b> — everyone else picks <b>General public</b> (listen, try playing, play with friends, learn about the angklung) — and sign in once — the app remembers you (use “Switch user” on the home screen to change).</li><li>Choose <b>ไทย / EN</b> at the top right.</li><li>Pick <b>Solo</b> (every note) or <b>Band</b> (hold 2 notes).</li><li><b>☰</b> at the bottom right opens every function · <b>▲▼</b> scrolls the page.</li><li>After every update a <b>What’s new</b> pop-up lists the changes (reopen it from ☰ or the home screen).</li><li>Install it from “Install the app” in the menu — it then works offline.</li></ul></div></div></details>
+<details><summary>📘 <span class="th">นิยามศัพท์และสัญลักษณ์</span><span class="en">Glossary &amp; symbols</span></summary><div class="hb"><div class="th"><h4 class="glH">คำเรียกอังกะลุง</h4><dl class="gloss"><dt>ตับ</dt><dd>อังกะลุง 1 ตัว (1 เสียง) ประกอบด้วยกระบอกไม้ไผ่ 2–3 กระบอกบนกรอบเดียวกัน</dd><dt>ชุด</dt><dd>อังกะลุงหลายตับที่ตั้งเสียงไล่กันครบบันไดเสียง ในแอปโหมดเล่นคนเดียวใช้ 1 ชุด 14 ตับ และ ด ตัวเล็กอีก 1 ตับ</dd><dt>7 เสียง</dt><dd>บันไดเสียงไทย ด ร ม ฟ ซ ล ท (ภาษาอังกฤษแสดง C D E F G A B)</dd><dt>ตัวใหญ่ · ตัวกลาง · ตัวเล็ก</dt><dd>ชื่อเรียกอังกะลุงตามขนาดและช่วงเสียง ใช้กับทุกเสียง เช่น ด ตัวใหญ่ (เสียงทุ้มที่สุด) ด ตัวกลาง ด ตัวเล็ก (เสียงแหลมที่สุด)</dd><dt>วงอังกะลุง 28 ตับ</dt><dd>ตัวใหญ่และตัวกลาง เสียงละ 2 ตับ เวลาบรรเลงเสียงชื่อเดียวกันดังพร้อมกันทุกตับ โหมดฟังเพลงและเกมใช้เสียงแบบนี้</dd></dl><h4 class="glH">วิธีบรรเลง</h4><dl class="gloss"><dt>เขย่าเสียงสั้น</dt><dd>แตะเร็ว ๆ แล้วปล่อย ได้เสียงรัวสั้น</dd><dt>เขย่าเสียงยาว</dt><dd>กดค้างไว้ เสียงรัวต่อเนื่องจนกว่าจะปล่อยนิ้ว · ในโหมดเกม โน้ตเสียงยาวเป็นแถบสียาว ต้องกดค้างจนสุดแถบ</dd><dt>🤫 เสียงกระซิบ</dt><dd>กดส่วนชื่อโน้ต จับกระบอกใหญ่ไว้ให้ดังเฉพาะกระบอกเล็ก เสียงเบาและใส</dd><dt>ล้อ-รับ</dt><dd>ล้อ = เครื่องนำ (อังกะลุงตัวเล็ก) บรรเลงวรรคก่อน รับ = เครื่องตาม (อังกะลุงตัวใหญ่) บรรเลงวรรคเดียวกันตอบ</dd><dt>เลื่อม</dt><dd>เครื่องนำบรรเลงตรงจังหวะ เครื่องตามบรรเลงตามหลัง 1 จังหวะ ฟังเหลื่อมกัน</dd><dt>สะบัด</dt><dd>โน้ต 3 เสียงต่างกันเล่นรวบเร็วก่อนลงจังหวะ (เส้นโค้งสีส้ม)</dd><dt>สะเดาะ</dt><dd>โน้ตเสียงเดียวกันเล่นซ้ำเร็ว ๆ (เส้นโค้งสีน้ำเงิน)</dd></dl><h4 class="glH">สัญลักษณ์ในโน้ตเพลง</h4><dl class="gloss"><dt>ห้อง</dt><dd>ช่องโน้ต 1 ช่อง มี 4 จังหวะ จังหวะตกที่ตัวท้ายของห้อง</dd><dt>–</dt><dd>จังหวะว่าง (ไม่บรรเลง) · ในโหมดฟังเพลง อังกะลุงเขย่าค้างเสียงเดิมไว้จนถึงโน้ตตัวถัดไป</dd><dt>โน้ตไม่มีจุด</dt><dd>โน้ตเพลงทั่วไปไม่ใส่จุดบอกช่วงเสียง เพราะอังกะลุงบรรเลงพร้อมกันทุกช่วงเสียง</dd><dt>ดฺ · ดํ</dt><dd>จุดใต้ = ตัวใหญ่ · จุดบน = ตัวเล็ก ใช้เฉพาะวรรคล้อ-รับ</dd><dt>( )</dt><dd>วงเล็บ = วรรคล้อ ห้องถัดไปจำนวนเท่ากัน = วรรครับ</dd><dt>⌒</dt><dd>เส้นโค้ง = สะบัด หรือ สะเดาะ</dd><dt>ท่อน · เที่ยว</dt><dd>ช่วงของเพลง · เที่ยวแรก เที่ยวกลับ = บรรเลงท่อนเดิมรอบที่ 1 และ 2</dd><dt>กลับต้น · ลงจบ</dt><dd>กลับต้น = บรรเลงซ้ำตั้งแต่ต้นท่อน · ลงจบ = ทำนองตอนจบเพลง</dd><dt>ชั้นเดียว · สองชั้น · สามชั้น · เถา</dt><dd>อัตราจังหวะของเพลง (เร็ว · ปานกลาง · ช้า) · เพลงเถา = บรรเลงครบทั้ง 3 อัตราต่อกัน</dd></dl><h4 class="glH">จังหวะ</h4><dl class="gloss"><dt>หน้าทับ</dt><dd>ทำนองกลองแขกที่กำกับจังหวะของเพลง เช่น ปรบไก่ สองไม้ ลาว</dd><dt>ฉิ่ง · ฉับ</dt><dd>ฉิ่ง (●) จังหวะเบา · ฉับ (✕) จังหวะหนัก</dd><dt>🐢 ทอด</dt><dd>ค่อย ๆ ช้าลงตอนจบเพลง</dd><dt>ขึ้นท้ายหน้าทับ</dt><dd>เครื่องดนตรีขึ้นก่อน 2 ห้อง แล้วกลองจึงรับเข้าหน้าทับ</dd><dt>1 รอบ</dt><dd>บรรเลงช่วงที่เลือกครบ 1 จบ · 🔁 = วนซ้ำ</dd></dl><h4 class="glH">ปุ่มและไอคอนในแอป</h4><dl class="gloss"><dt>☰</dt><dd>เมนูฟังก์ชันทั้งหมด</dd><dt>▲▼</dt><dd>เลื่อนหน้าจอ</dd><dt>▶ · ■</dt><dd>เริ่ม · หยุด</dd><dt>↻</dt><dd>เริ่มใหม่</dd><dt>✕</dt><dd>ปิด</dd><dt>− +</dt><dd>ช้าลง · เร็วขึ้น</dd><dt>⋯</dt><dd>ตั้งค่าเพิ่ม</dd><dt>🔊 เบา · กลาง · ดัง</dt><dd>ระดับเสียงอังกะลุง</dd><dt>👁 โน้ต</dt><dd>แสดง/ซ่อนตัวโน้ต</dd><dt>💡 ไฟนำ</dt><dd>ปุ่มที่ต้องกดจะสว่างขึ้นก่อนถึงจังหวะ</dd><dt>🎮</dt><dd>เกมบรรเลงเพลง</dd><dt>🎯</dt><dd>ฝึกซ้อมตามจังหวะ</dd><dt>🧩</dt><dd>ฝึกซ้อมทีละวรรค</dd><dt>👥</dt><dd>ห้องวง</dd><dt>📱 QR</dt><dd>QR สำหรับสแกนเข้าห้องวง</dd><dt>🔒</dt><dd>ล็อกการกด</dd><dt>🔇</dt><dd>ปิดเสียงเครื่องสมาชิก</dd><dt>🔀</dt><dd>แจกเสียงอัตโนมัติ</dd><dt>🙋</dt><dd>ให้เลือกเสียงใหม่</dd><dt>⬇️</dt><dd>ดาวน์โหลดคะแนน</dd><dt>📥</dt><dd>นำเข้าโน้ต</dd><dt>🏆</dt><dd>อันดับคะแนน</dd></dl><h4 class="glH">คะแนนในเกม</h4><dl class="gloss"><dt>เยี่ยม · ดีมาก · ดี</dt><dd>กดตรงจังหวะมาก 100 แต้ม · ตรง 80 แต้ม · พอใช้ 50 แต้ม</dd><dt>พลาด</dt><dd>ไม่ได้กด หรือกดผิดตัว ตัวคูณกลับเป็น x1</dd><dt>🔥 คอมโบ</dt><dd>จำนวนครั้งที่กดถูกต่อเนื่อง</dd><dt>x2 x3 …</dt><dd>ตัวคูณคะแนน เพิ่มทุก 5 ครั้งที่กดถูกต่อเนื่อง สูงสุด x8</dd><dt>เกรด S A B C D</dt><dd>ผลรวมความแม่นยำ S = 95% ขึ้นไป</dd></dl></div><div class="en"><h4 class="glH">Angklung words</h4><dl class="gloss"><dt>Tab</dt><dd>one angklung (one note)</dd><dt>Set</dt><dd>angklungs tuned through the scale — solo mode uses one set of 14 plus a small C</dd><dt>7 notes</dt><dd>the Thai scale ด ร ม ฟ ซ ล ท (C D E F G A B)</dd><dt>Large · middle · small</dt><dd>names by size and range, used for every note</dd><dt>28-angklung band</dt><dd>large and middle, two of each note; same-named notes sound together (listen & game)</dd></dl><h4 class="glH">Playing</h4><dl class="gloss"><dt>Short shake</dt><dd>tap and release</dd><dt>Long shake</dt><dd>hold; in the game long notes are long bars to hold</dd><dt>🤫 Whisper</dt><dd>press the note name — only the small tube sounds</dd><dt>Lo-rap</dt><dd>lo = leaders (small angklungs) · rap = followers (large) answer</dd><dt>Lueam</dt><dd>followers play one beat after the leaders</dd><dt>Sabat · Sado</dt><dd>quick 3-note flourish · quick repeat of one note</dd></dl><h4 class="glH">Notation</h4><dl class="gloss"><dt>Box</dt><dd>4 beats; the beat falls on the last one</dd><dt>–</dt><dd>rest — in Listen the angklung keeps shaking until the next note</dd><dt>No dots</dt><dd>song notation has no range dots because all ranges play together</dd><dt>ดฺ · ดํ</dt><dd>dot below = large · dot above = small (lo-rap only)</dd><dt>( )</dt><dd>lo phrase; the next boxes are the rap</dd><dt>⌒</dt><dd>sabat or sado</dd></dl><h4 class="glH">Rhythm</h4><dl class="gloss"><dt>Na thap</dt><dd>Klong Khaek pattern</dd><dt>Ching · chap</dt><dd>● light · ✕ strong</dd><dt>🐢 Thot</dt><dd>slow down to end</dd></dl><h4 class="glH">Buttons</h4><dl class="gloss"><dt>☰</dt><dd>menu</dd><dt>▶ ■ ↻ ✕</dt><dd>start · stop · restart · close</dd><dt>🔊</dt><dd>volume</dd><dt>🎮 🎯 🧩 👥</dt><dd>game · practice · phrase drill · band room</dd><dt>🔒 🔇 🔀 🙋 ⬇️ 🏆</dt><dd>lock · silence · deal · pick again · download · leaderboard</dd></dl><h4 class="glH">Game score</h4><dl class="gloss"><dt>Perfect · Great · Good</dt><dd>100 · 80 · 50 points</dd><dt>Miss</dt><dd>resets the multiplier</dd><dt>x2 x3 …</dt><dd>+1 every 5 hits in a row, up to x8</dd></dl></div></div></details><details><summary>👩‍🏫 <span class="th">โหมดครู</span><span class="en">Teacher mode</span></summary><div class="hb"><div class="th"><ul><li><b>เปิดห้องวง</b>: แอปสร้างรหัส 4 หลักและ QR ให้นักเรียนสแกนเข้าห้อง นักเรียนเลือกอังกะลุง 2 ตัวที่จะถือเอง (เห็นจำนวนเพื่อนที่ถือแต่ละเสียง) ครูปรับเสียงและกลุ่มล้อ–รับได้ หรือกด “ครูแจกเสียงให้” ซึ่งแจกเป็นคู่เสียงติดกัน ดฺรฺ รฺมฺ … ลท ทดํ เมื่อแจกแล้วนักเรียนเปลี่ยนหรือแลกเสียงเองไม่ได้ · กำหนดจำนวนรอบ นำเข้าโน้ตเพลง ทุกเครื่องนับ 4–3–2–1 ก่อนบรรเลง และเสียงที่นักเรียนกดจะดังรวมที่เครื่องครูด้วย (ปิดได้) · นักเรียนเข้าห้องด้วยปุ่ม “สแกน QR” ในแอป กรอกรหัส หรือสแกน QR ด้วยกล้องโทรศัพท์/LINE</li><li><b>พร้อมบรรเลง</b>: เมื่อนักเรียนเข้าครบ กด “พร้อมบรรเลง” จะเข้าหน้าที่มีอังกะลุงครบทุกเสียง พร้อมแถบเลือกเพลง หน้าทับ เครื่องจังหวะ ความเร็ว จำนวนรอบ เปลี่ยนเพลงต่อได้เลยโดยไม่ต้องออกจากห้อง · ปุ่ม <b>🔒 ล็อกการกด</b> หยุดเสียงนักเรียนชั่วคราว · <b>🔇 ปิดเสียงเครื่องนักเรียน</b> ให้เสียงที่นักเรียนกดดังรวมที่เครื่องครูเครื่องเดียว · ปุ่ม <b>⚙️ ห้อง · QR</b> กลับไปหน้ารหัส · เรียนจบกด <b>🚪 ปิดห้อง</b> (กด 2 ครั้งเพื่อยืนยัน)</li><li><b>ทบทวนสัญลักษณ์</b>: บัตรอธิบายเครื่องหมายในโน้ตไทย พร้อมปุ่ม ▶ ฟังตัวอย่าง · <b>บัตรคำ</b> ฉายขึ้นจอให้นักเรียนทาย แล้วแตะเพื่อเฉลย</li><li><b>ฝึกอ่านโน้ต</b>: เปิดโน้ตทั้งเพลงหรือทีละท่อน ขยายตัวโน้ต (A+) และขยายเต็มจอได้ กด “นำอ่าน” แถบสีจะเลื่อนทีละห้องตามจังหวะ เปิด/ปิดเสียงทำนองและเสียงฉิ่งได้</li><li><b>ฝึกซ้อมทีละวรรค</b>: เลือกวรรคละ 2, 4 หรือ 8 ห้อง แล้วกำหนด <b>จากวรรค–ถึงวรรค</b> (ฝึกวรรคเดียวหรือหลายวรรคต่อกันก็ได้) กำหนดจำนวนรอบ เปิด/ปิดเสียงอังกะลุงบรรเลงนำ กลองแขก–ฉิ่ง แถบโน้ตเลื่อนด้านบน และไฟนำบนปุ่ม ครบรอบแล้วไปวรรคถัดไปอัตโนมัติได้ ถ้าเปิดห้องวงอยู่ ให้ทั้งห้องบรรเลงวรรคนั้นพร้อมกันได้</li><li><b>แถบผู้นำวง</b> (หน้าบรรเลง): เลือกเพลง · ช่วงที่เล่น (ทั้งเพลง ท่อน กำหนดห้อง หรือทีละวรรคพร้อมไปวรรคถัดไปอัตโนมัติ) · หน้าทับ ความเร็ว รอบ · ระดับเสียงอังกะลุง · 📱 QR เต็มจอ · รายชื่อสมาชิก เสียงที่ถือ คะแนน · แจกเสียง / ให้เลือกใหม่ / ดาวน์โหลดคะแนน</li><li><b>ถ้าสมาชิกเข้าห้องไม่ได้</b>: เปิดจอเครื่องผู้นำวงค้างไว้ที่แอป (จอดับหรือสลับแอป ห้องจะหายชั่วคราว) · ใช้ Wi-Fi เดียวกัน หรือให้ทุกเครื่องต่อฮอตสปอตจากมือถือผู้นำวง (Wi-Fi บางแห่งกั้นเครื่องไม่ให้เชื่อมกัน) · เปิดด้วย Chrome หรือ Safari ไม่ใช่ในแอป LINE / Facebook · ปิดแล้วเปิดแอปใหม่ให้เป็นรุ่นล่าสุด</li></ul></div><div class="en"><ul><li><b>Open a band room</b>: the app makes a 4-digit code and QR; students scan in and choose the 2 angklungs they will hold (seeing how many classmates hold each note). The teacher can change notes and lo/rap groups, or tap “Teacher deals notes”, which deals adjacent pairs ดฺรฺ รฺมฺ … ลท ทดํ that students cannot change or swap · set rounds, import notation; every device counts in 4–3–2–1 and students’ taps also sound on the teacher’s device (can be turned off) · students join with “Scan QR” in the app, the code, or the phone camera/LINE.</li><li><b>Ready</b>: once everyone is in, tap “Ready” to open the playing page with every angklung and a bar for the song, na thap, rhythm instruments, tempo and rounds — switch songs without leaving the room · <b>🔒 Lock keys</b> silences students for a moment · <b>🔇 Silence students’ devices</b> makes every tap sound on the teacher’s device only · <b>⚙️ Room · QR</b> returns to the code page · when the lesson ends tap <b>🚪 Close room</b> (twice to confirm).</li><li><b>Symbols</b>: cards explaining each sign in Thai notation with ▶ sound examples · <b>Flash cards</b> to project and quiz the class.</li><li><b>Reading</b>: open a whole song or one section, enlarge it (A+) or go full screen; “Guide” moves the highlight box by box in time, with optional melody and ching.</li><li><b>Phrase drill</b>: choose phrases of 2, 4 or 8 boxes, then set <b>from phrase – to phrase</b> (one phrase or several in a row), set the number of rounds, and switch the guide melody, Klong Khaek &amp; Ching, scrolling note strip and key lights on or off; it can move on to the next phrase automatically, and with a band room open the whole class plays the phrase together.</li><li><b>Leader bar</b> (playing page): song · section (whole song, part, bars, or phrase by phrase with auto-advance) · na thap, tempo, rounds · angklung volume · 📱 Big QR · members with notes and scores · deal notes / pick again / download scores</li><li><b>If a member cannot join</b>: keep the leader’s screen on in the app (a sleeping screen or switching apps hides the room for a while) · use the same Wi-Fi, or have everyone join a hotspot from the leader’s phone (some Wi-Fi blocks devices from reaching each other) · open in Chrome or Safari, not inside LINE / Facebook · close and reopen the app so it is the latest version</li></ul></div></div></details><details><summary>🎵 <span class="th">โหมดเล่นคนเดียว</span><span class="en">Solo mode</span></summary><div class="hb"><div class="th"><ul><li>อังกะลุง 1 ชุด 14 ตับ (ตัวใหญ่ 7 ตับ · ตัวกลาง 7 ตับ) และ ด ตัวเล็กอีก 1 ตับ จัด 2 แถว แถวละ 8 ตัว · แถวบน ด ตัวใหญ่ → ด ตัวกลาง · แถวล่าง ด ตัวกลาง → ด ตัวเล็ก (ด ตัวกลาง มีทั้ง 2 แถว กดตัวไหนก็ได้)</li><li>วิธีบรรเลงตามหลักการเขย่าอังกะลุง: <b>กดส่วนรูปอังกะลุง = เขย่า</b> เสียงสั้นหรือยาวตามเวลาที่กดแช่ (แตะเร็ว = เขย่าเสียงสั้น · กดแช่ = เขย่าเสียงยาวจนกว่าจะปล่อยนิ้ว) · <b>กดส่วนแถบสีและชื่อโน้ต (มีเครื่องหมาย 🤫) = เสียงกระซิบ</b> (จับกระบอกใหญ่ไว้ ดังเฉพาะกระบอกเล็ก เสียงสูงขึ้นและเบากว่าเสียงเขย่าชัดเจน) สั้นหรือยาวตามเวลาที่กดแช่เช่นกัน</li><li>กดหลายนิ้วพร้อมกันได้</li><li>คอมพิวเตอร์: แถวบน <kbd>Q</kbd>–<kbd>I</kbd> = ด ตัวใหญ่ ถึง ด ตัวกลาง · แถวกลาง <kbd>A</kbd>–<kbd>K</kbd> = ด ตัวกลาง ถึง ด ตัวเล็ก</li><li><b>แถบจังหวะ</b> เหนือปุ่มอังกะลุง: เลือกหน้าทับ · ▶/■ เริ่ม/หยุด · 🐢 ทอดจบ · − + ความเร็ว · ⋯ ตั้งค่าเพิ่ม กดได้แม้อีกนิ้วกำลังกดโน้ตอยู่</li><li><b>ดัง-เบา</b>: กดบริเวณรูปอังกะลุง = ดังปกติ · กดค่อนลงมาทางชื่อโน้ต = เบาลง (ล่างสุดเบาที่สุด)</li><li>คอมพิวเตอร์: กดแล้วปล่อย = เขย่าเสียงสั้น · กดค้าง = เขย่าเสียงยาว · <kbd>Shift</kbd>+แป้น = เสียงกระซิบ</li><li>คอมพิวเตอร์: <kbd>Space</kbd> = เริ่ม/หยุดกลอง · <kbd>Enter</kbd> = ทอดจบ</li></ul></div><div class="en"><ul><li>One set of 14 angklungs (7 large + 7 middle) plus a small C, in two rows of 8 · top row large C → middle C · bottom row middle C → small C (middle C is on both rows — use either).</li><li>Angklung shaking technique: <b>press the angklung picture = shake</b>, short or long as long as you hold (quick tap = short shake · hold = long shake until you lift) · <b>press the colour bar / note name (marked 🤫) = whisper</b> (the large tube is held so only the small tube sounds — higher and clearly softer than the shake), also as long as you hold.</li><li>Several fingers can play at once.</li><li>Computer: top row <kbd>Q</kbd>–<kbd>I</kbd> = large C to middle C · middle row <kbd>A</kbd>–<kbd>K</kbd> = middle C to small C.</li><li><b>Rhythm bar</b> above the keys: Na Thap · ▶/■ start/stop · 🐢 thot (slow-down ending) · − + tempo · ⋯ more. It works even while another finger is holding a note.</li><li><b>Loud / soft</b>: press on the angklung picture = normal · press lower toward the note name = softer (softest at the bottom).</li><li>Computer: press = short shake · hold = long shake · <kbd>Shift</kbd>+key = whisper.</li><li>Computer: <kbd>Space</kbd> = start/stop Klong Khaek · <kbd>Enter</kbd> = thot (slow-down ending).</li></ul></div></div></details><details><summary>👥 <span class="th">โหมดเล่นเป็นวง</span><span class="en">Band mode</span></summary><div class="hb"><div class="th"><ul><li>เลือกอังกะลุง 2 ตัวที่ถือ (มือซ้าย / มือขวา) จากรายการหมายเลข 1–28 หรือแตะชิปสี แล้วกด “บรรเลง”</li><li>คอมพิวเตอร์: <kbd>F</kbd> = มือซ้าย · <kbd>J</kbd> = มือขวา</li><li>ใช้คู่กับ “ห้องวง” เพื่อเล่นพร้อมกันหลายเครื่อง</li></ul></div><div class="en"><ul><li>Choose the 2 angklungs you hold (left / right hand) from the list 1–28 or tap a colour chip, then press “Play”.</li><li>Computer: <kbd>F</kbd> = left hand · <kbd>J</kbd> = right hand.</li><li>Use it with the Band room to play together on many devices.</li></ul></div></div></details><details><summary>⚙️ <span class="th">ตั้งค่าเสียง</span><span class="en">Sound settings</span></summary><div class="hb"><div class="th"><ul><li><b>เสียงไทย</b> (บันไดเสียงไทย 7 เสียงเท่า) หรือ <b>เสียงสากล</b> พร้อมเลือกคีย์</li><li>วิธีกด: ส่วนรูปอังกะลุง = เขย่า (สั้นหรือยาวตามเวลาที่กดแช่) · ส่วนชื่อโน้ต = เสียงกระซิบ</li><li>เสียงห้อง: เสียงตรง · ห้องเรียน · หอประชุม</li><li>ระดับเสียง 3 ระดับ <b>เบา · กลาง · ดัง</b> (ห่างกันระดับละประมาณ 2 เท่า) กดเปลี่ยนได้ทันทีบนแถบเหนือปุ่มอังกะลุงทุกโหมด แม้อีกนิ้วกำลังกดบรรเลงอยู่ · เครื่องประกอบจังหวะเบากว่าอังกะลุงเสมอ · 🔊 รวม = ความดังโดยรวม</li></ul></div><div class="en"><ul><li><b>Thai tuning</b> (7 equal steps) or <b>Western tuning</b> with a key.</li><li>Playing: angklung picture = shake (short or long as you hold) · note name = whisper.</li><li>Room sound: Dry · Room · Hall.</li><li>Three volume levels <b>soft · medium · loud</b> (each about twice as loud as the last), on the bar above the keys in every mode — tap it even while another finger is playing · rhythm instruments always stay quieter than the angklung · 🔊 Master = overall level.</li></ul></div></div></details><details><summary>🥁 <span class="th">เครื่องประกอบจังหวะ</span><span class="en">Rhythm (Klong Khaek & Ching)</span></summary><div class="hb"><div class="th"><ul><li>เลือกหน้าทับ (ปรบไก่ สองไม้ ลูกหมด ลาว เขมร แขก ฯลฯ) แอปแสดงโน้ตหน้าทับและไฟวิ่งตามห้อง</li><li>เปิด/ปิด กลองแขก ฉิ่ง ฉาบเล็ก ฉาบใหญ่ โหม่ง และกรับ แยกกันได้ ปรับความเร็วและระดับเสียง</li><li><b>🐢 ทอดจบ</b> จบให้ครบหน้าทับเสมอ: หน้าทับ 8 ห้อง เล่นจากห้องที่ 1 แล้วทอดห้องที่ 5–8 · หน้าทับ 4 ห้อง เล่นอีก 1 รอบแล้วทอดทั้งรอบถัดไป จบด้วยฉับ + ทั่ม</li><li>ถ้ากดทอดหลังผ่านห้องที่ 1 ไปแล้ว แอปจะเล่นต่อจนครบรอบ แล้วเริ่มทอดในรอบถัดไป</li><li><b>จำนวนรอบหน้าทับ</b> (1 รอบ = หน้าทับ 1 จบ): ใช้เมื่อเพลงไม่มีโน้ตในแอป กลองจะตีครบตามจำนวนรอบแล้วจบพร้อมเพลง (เลือกได้ว่าจะทอดในรอบสุดท้ายหรือไม่) · 0 = ตีต่อเนื่อง</li><li><b>การขึ้น</b>: <b>ขึ้นพร้อมเพลง</b> = กลองเริ่มพร้อมกัน · <b>ขึ้นท้ายหน้าทับ</b> = เครื่องดนตรีขึ้นก่อน 2 ห้อง (แถบจังหวะนับห้องและจังหวะให้ดู) แล้วกลองรับ -โจ๊ะ-ติง | -ติง-ทั่ม ก่อนเข้าหน้าทับเต็ม 2 ห้องที่กลองรับนับเป็นรอบที่ 1</li></ul></div><div class="en"><ul><li>Pick a <i>na thap</i> (หน้าทับ): Prop Kai, Song Mai, Luk Mot, Lao, Chawa, Khmer, Khaek… The Na Thap sheet lights up bar by bar.</li><li>Turn Klong Khaek, Ching, Chap Lek, Chap Yai, Mong and Krap on/off separately; set tempo and volume.</li><li><b>🐢 Thot (slow-down ending)</b> always completes the Na Thap: an 8-bar Na Thap plays from bar 1 and slows over bars 5–8; a 4-bar Na Thap plays one more round and slows over the next round, ending on chap + tham.</li><li>If you press it after bar 1 has passed, the app finishes the current round first.</li><li><b>Rounds</b> (1 round = one full Na Thap): for songs without notation in the app — the Klong Khaek play that many rounds and end with the song (optionally slowing on the last round) · 0 = play until stopped.</li><li><b>Entry</b>: <b>Start with the song</b>, or <b>Khuen Thai Na Thap</b> (pickup entry) — the melody leads for 2 bars (counted on the rhythm bar), then the Klong Khaek answer -cho-ting | -ting-tham before the full Na Thap. The pickup counts as round 1.</li></ul></div></div></details><details><summary>🎼 <span class="th">ฝึกบรรเลงเพลง</span><span class="en">Song practice</span></summary><div class="hb"><div class="th"><ul><li>เลือกเพลง แอปแสดงโน้ตบรรทัดละ 8 ห้อง ห้องละ 4 จังหวะ แล้วกด ▶ เล่น</li><li>กด ▶ แล้วแอปจะนับ 4–3–2–1 พร้อมเสียงฉิ่งก่อนเริ่มทุกครั้ง</li><li>เลือก <b>จำนวนรอบ</b> 1–10 รอบ หรือ <b>วนซ้ำจนกว่าจะกดหยุด</b> ได้ที่หน้าเลือกเพลงหรือบนแถบตัวโน้ต (🔁) แต่ละรอบนับ 4–3–2–1 ก่อนเริ่มใหม่</li><li>เลือก <b>ให้ฉันเล่นเอง</b> (แอปแสดงไฟนำ ไม่เล่นเสียงให้) หรือ <b>มีเสียงนำด้วย</b> (แอปเล่นเสียงนำเบา ๆ เบากว่าเสียงที่กดเอง) เปลี่ยนได้ทั้งก่อนเล่นและบนแถบตัวโน้ตด้านบนระหว่างเล่น</li><li><b>พิมพ์โน้ตเอง</b>: แตะช่องห้อง แล้วกดปุ่มโน้ตด้านล่าง ครบ 4 จังหวะจะข้ามไปห้องถัดไปเอง · <b>–</b> = จังหวะว่าง · <b>( ล้อ )</b> = วรรคล้อ (เครื่องนำ อังกะลุงตัวเล็ก) วรรครับบันทึกในห้องถัดไปตามปกติ · <b>กลับต้น</b> = บรรเลงซ้ำตั้งแต่ต้นท่อน · ปุ่ม ⌒ = สะบัด/สะเดาะ</li></ul></div><div class="en"><ul><li>Choose a song — notation shows 8 bars per line, 4 beats per bar — then press ▶.</li><li>After ▶ the app always counts in 4–3–2–1 with the ching.</li><li>Choose <b>1–10 rounds</b> or <b>loop until stopped</b> on the song page or the note strip (🔁); each round counts in 4–3–2–1.</li><li>Choose <b>I’ll play myself</b> (guide lights only) or <b>With a soft guide sound</b> (the app plays softly, quieter than your own taps) — switch before playing or on the note strip while playing.</li><li><b>Write your own</b>: tap a bar, then tap note buttons; after 4 beats it moves to the next bar · <b>–</b> = rest · <b>( )</b> = lo phrase. You can also type C D E F G A B.</li></ul></div></div></details><details><summary>🎯 <span class="th">ฝึกซ้อมตามจังหวะ</span><span class="en">Practice (play along)</span></summary><div class="hb"><div class="th"><ul><li>เลือกเพลงและความเร็ว แอปนับ 1–2–3–4 แล้วตัวโน้ตเลื่อนผ่านเส้นเหนือปุ่มกด ให้กดตอนโน้ตถึงเส้น</li><li>🎮 <b>แบบเกม</b> (ค่าเริ่มต้น): ตัวโน้ตสีสดใสไหลลงตามช่อง ปุ่มอังกะลุงด้านล่างมีเฉพาะเสียงในเพลง · เยี่ยม 100 · ดีมาก 80 · ดี 50 แต้ม · กดถูกต่อเนื่องทุก 5 ตัว ตัวคูณเพิ่ม x2 x3 … ถึง x8 · พลาดหรือกดผิด ตัวคูณกลับเป็น x1 · ปุ่ม 🎮 เลือกเพลงบรรเลง อยู่บนหน้าเล่นคนเดียวและเล่นเป็นวง</li><li>เลือกได้ว่าจะแสดงตัวโน้ตหรือไม่ · ไฟนำบนปุ่ม · กลองแขก–ฉิ่งประกอบ · ทอดตอนจบเพลง</li><li>จบแล้วแอปแสดงคะแนนความแม่นยำ</li><li><b>ช่วงที่ฝึก</b>: เลือกฝึกทั้งเพลง ทีละท่อน หรือกำหนดห้องเอง ติ๊ก <b>🔁 วนซ้ำ</b> เพื่อเล่นช่วงนั้นซ้ำจนกว่าจะกดหยุด</li></ul></div><div class="en"><ul><li>Pick a song and tempo; after a 1–2–3–4 count-in, notes scroll across the line above the keys — press as each reaches the line.</li><li>🎮 <b>Game style</b> (default): colourful notes fall down their lanes; the keys at the bottom are the notes in the song · Perfect 100 · Great 80 · Good 50 · every 5 hits in a row raise the multiplier x2 x3 … up to x8 · a miss or wrong key resets it to x1 · the 🎮 Play a song button is on the solo and band screens.</li><li>Options: show notes, guide lights, Klong Khaek & Ching, thot (slow-down ending).</li><li>Your accuracy score is shown at the end.</li><li><b>Section</b>: practise the whole song, one <i>thon</i> (section), or chosen bars. Tick <b>🔁 Loop</b> to repeat it until you stop.</li></ul></div></div></details><details><summary>📡 <span class="th">ห้องวง · เล่นพร้อมกันหลายเครื่อง</span><span class="en">Band room · play together</span></summary><div class="hb"><div class="th"><ul><li><b>ครู</b>: กด “สร้างห้อง” ได้รหัส 4 หลักและ QR ให้นักเรียนสแกน แล้วแจกเสียงให้แต่ละคน</li><li><b>นักเรียน</b>: สแกน QR หรือ “เข้าร่วมห้อง” ด้วยรหัส แล้วรอครูเริ่ม ทุกเครื่องนับ 4–3–2–1 พร้อมกัน</li><li>เสียงที่ไม่มีคนถือ เครื่องครูเล่นแทนได้</li><li><b>ล้อ-รับ</b>: ครูเลือกกลุ่ม ก / ข ให้นักเรียนแต่ละคนได้ในรายชื่อ (แอปแบ่งให้อัตโนมัติ: คนที่ถือเสียงเดียวกันสลับกลุ่มกัน) นักเรียนจะเล่นเฉพาะห้องของกลุ่มตัวเองและห้องทั้งวง ถ้ากลุ่มไหนไม่มีคนถือเสียงนั้น เครื่องครูเล่นแทน</li><li><b>เฉพาะจังหวะ</b>: เครื่องครูตีกลองแขก–ฉิ่ง นักเรียนเล่นเพลงอื่นตามโน้ตของตนเอง กด 🐢 เพื่อทอดจบ</li><li>ครูเลือกช่วงที่ฝึก (ท่อน / ห้อง) ในหน้าฝึกซ้อมก่อนกดเริ่ม ทุกเครื่องจะเล่นช่วงเดียวกัน</li><li>คะแนนห้องวงใช้ตัวคูณคอมโบแบบเกม จบเพลงแล้วเครื่องผู้นำวงแสดง <b>🏆 อันดับคะแนน</b> และสมาชิกเห็นอันดับของตัวเอง</li><li>หลังเล่นจบ กด <b>⬇️ ดาวน์โหลดคะแนน (Excel)</b> เพื่อเก็บคะแนนนักเรียนทุกคนทุกรอบเป็นไฟล์</li><li>ทุกเครื่องต้องต่ออินเทอร์เน็ต</li></ul></div><div class="en"><ul><li><b>Teacher</b>: “Create room” gives a 4-digit code and QR; assign notes to each student.</li><li><b>Students</b>: scan the QR or “Join a room” with the code and wait — everyone counts in together.</li><li>The teacher device can play notes nobody holds.</li><li><b>Lo/rap</b> (call and answer): set group A / B for each student in the member list (auto: students on the same note alternate). Students play only their group's bars and the tutti bars; if a group has nobody on a note, the teacher device plays it.</li><li><b>Rhythm only</b>: the teacher device plays Klong Khaek & Ching while students play any song; press 🐢 to end.</li><li>The teacher's practice section (part / bars) is used for everyone.</li><li>After playing, tap <b>⬇️ Download scores (Excel)</b> to save every student's scores.</li><li>All devices need internet.</li></ul></div></div></details><details><summary>📥 <span class="th">นำเข้าโน้ต (ถ่ายรูป / ไฟล์)</span><span class="en">Import notation (photo / file)</span></summary><div class="hb"><div class="th"><ul><li>ถ่ายรูปโน้ต หรือเลือกไฟล์ รูปภาพ PDF Word Excel หรือข้อความ</li><li>เลือกว่าเป็น <b>โน้ตเพลง</b> หรือ <b>หน้าทับ</b> แอปอ่านแล้วแสดงให้ตรวจแก้ ห้องที่ผิดจะเป็นสีแดง</li><li>กดบันทึก เพลง/หน้าทับจะอยู่ในรายการเพลง ฝึกซ้อม และห้องวง (เก็บในเครื่องนี้)</li></ul></div><div class="en"><ul><li>Take a photo or pick an image, PDF, Word, Excel or text file.</li><li>Choose <b>melody</b> or <b>Na Thap</b>; check and fix the result — red bars need fixing.</li><li>Save it and it appears in the song, practice and band-room lists (on this device).</li></ul></div></div></details><details><summary>🔤 <span class="th">การอ่านโน้ตในแอป</span><span class="en">Reading the notation</span></summary><div class="hb"><div class="th"><ul><li>ด ร ม ฟ ซ ล ท (ภาษาอังกฤษแสดงเป็น C D E F G A B)</li><li>โน้ตเพลงในแอป <b>ไม่ใส่จุดบอกช่วงเสียง</b> เพราะอังกะลุงบรรเลงพร้อมกันทุกช่วงเสียง (ตัวใหญ่ ตัวกลาง ดังพร้อมกัน) · ยกเว้นวรรคล้อ-รับ: <b>จุดใต้ตัวโน้ต</b> = อังกะลุงตัวใหญ่ · <b>จุดบนตัวโน้ต</b> = อังกะลุงตัวเล็ก</li><li><b>–</b> = จังหวะว่าง · หนึ่งห้องมี 4 จังหวะ · จังหวะตกที่ตัวท้ายของห้อง</li><li><b>ฟังเพลง</b>: เมนู ☰ → ฟังเพลง เลือกเพลงในคลัง แอปบรรเลงด้วยวงอังกะลุง 28 ตับ (เสียงชื่อเดียวกันดังพร้อมกัน โน้ตห่างเขย่าค้างจนถึงโน้ตถัดไป) พร้อมกลองแขก ฉิ่ง ฉาบเล็ก ฉาบใหญ่ โหม่ง กรับ (เลือกเปิด-ปิดได้) หน้าทับตั้งตามประเภทเพลงให้ก่อน และเปลี่ยนเองได้ · เพลงเถาเปลี่ยนหน้าทับตามท่อนเอง · ติ๊ก 🔁 เล่นวนซ้ำ เพื่อบรรเลงต่อเนื่อง (ขึ้นหน้าทับเฉพาะรอบแรก)</li><li><b>แถบโน้ตไหล</b>: เมื่อกดเล่นในฝึกบรรเลงเพลง จะมีแถบด้านบนจอแสดงโน้ตที่กำลังจะมาถึง กดให้ตรงตอนโน้ตถึงเส้นสีแดง</li><li><b>ล้อ-รับ และเลื่อม</b>: ล้อ (เครื่องนำ) ใช้อังกะลุงตัวเล็ก รับ (เครื่องตาม) ใช้อังกะลุงตัวใหญ่ · เลื่อม: เครื่องนำตัวเล็กตรงจังหวะ เครื่องตามตัวใหญ่ตามหลัง 1 จังหวะ (ใส่คำว่า เลื่อม ในหัวข้อท่อน)</li><li><b>สะบัด / สะเดาะ</b>: เส้นโค้งคร่อมโน้ต 3 เสียงที่ต่างกัน = <b>สะบัด</b> (เส้นสีส้ม) เส้นโค้งคร่อมโน้ตเสียงเดียวกัน = <b>สะเดาะ</b> (เส้นสีน้ำเงิน) เล่นเร็ว ๆ ให้ตัวสุดท้ายตกจังหวะ ตอนฝึกซ้อมแอปเล่นตัวนำให้ ผู้เล่นกดตัวสุดท้าย · ห้องที่มีโน้ตเกิน 4 ตัวจะแสดงเรียงแถวเดียว · บันทึกเองได้ด้วยปุ่ม ⌒ สะบัด/สะเดาะ (หรือพิมพ์ ~) หน้ากลุ่มโน้ตท้ายห้อง เช่น -⌒ฟซล หรือ ---⌒ซซซ</li><li><b>ล้อ-รับ</b>: คำว่า <b>ล้อ</b> และ <b>รับ</b> ตัวเล็กบนห้องแรกของวรรคที่บรรเลง · ล้อ = เครื่องนำ ตัวเล็ก · รับ = เครื่องตาม ตัวใหญ่ · ห้องที่ไม่มีคำกำกับ = ทั้งวง</li><li>หน้าทับ: ติง · ทั่ม · โจ๊ะ · จ๊ะ · ฉิ่ง ● · ฉับ ✕</li></ul></div><div class="en"><ul><li>Notes ด ร ม ฟ ซ ล ท are shown as C D E F G A B in English.</li><li><b>Dot below</b> = low · <b>dot above</b> = high.</li><li><b>–</b> = rest · 4 beats per bar · the strong beat is the last beat of each bar.</li><li><b>Sabat / Sado</b>: an arc over three different notes = <b>sabat</b> (orange arc); an arc over the same note repeated = <b>sado</b> (blue arc). Play them quickly so the last note lands on the beat; in practice the app plays the lead-in notes and you play the last one. Bars with more than 4 notes are shown in one line. To write one, tap ⌒ Sabat/Sado (or type ~) before the last note group of the bar, e.g. -⌒ฟซล or ---⌒ซซซ.</li><li><b>Lo/rap</b>: the small words <b>ล้อ</b> (lo) and <b>รับ</b> (rap) mark the first bar of each phrase · lo = leading group, high · rap = answering group, low · unmarked bars = everyone.</li><li>Klong Khaek strokes: ting · tham · cho · cha · Ching: ching ● · chap ✕</li></ul></div></div></details><details><summary>⭐ <span class="th">อื่น ๆ</span><span class="en">Other</span></summary><div class="hb"><div class="th"><ul><li><b>เพลงพื้นหลัง</b>: เปิด/ปิดได้ที่ปุ่ม ♪ มุมซ้ายบนของหน้าแรก หรือเมนู ☰ → “เพลงพื้นหลัง” เลือกเพลงและความดังได้ใน “ตั้งค่าเสียง” เพลงดังเฉพาะหน้าแรก เมนู คู่มือ และหน้าตั้งค่า และหยุดเองเมื่อเริ่มบรรเลง</li><li><b>เสียงกดปุ่ม</b>: เปิด/ปิด และเลือกแบบเสียงได้ 7 แบบใน “ตั้งค่าเสียง” (เคาะไม้ ฉิ่งเบา อังกะลุงสั้น ป๊อป หยดน้ำ คลิกนุ่ม กลองแขกเบา) เลือกแล้วได้ยินตัวอย่างทันที</li><li><b>ประเมินความพึงพอใจ</b>: ช่วยบอกความเห็นเพื่อพัฒนาแอป</li><li><b>หน้าแรก / เปลี่ยนโหมด</b>: กลับไปเลือกโหมดหรือเปลี่ยนผู้ใช้</li><li>แอปที่ติดตั้งแล้วอัปเดตเองเมื่อเปิดขณะต่ออินเทอร์เน็ต (อาจต้องเปิดใหม่ 1–2 ครั้ง)</li></ul></div><div class="en"><ul><li><b>Background music</b>: turn it on/off with the ♪ button at the top left of the home screen or ☰ → “Background music”; pick the song and volume in Sound settings. It plays only on the home screen, menu, guide and settings, and stops when you start playing.</li><li><b>Button sounds</b>: on/off and 7 styles in Sound settings (you hear a preview when you pick one).</li><li><b>Rate the app</b>: share feedback to improve it.</li><li><b>Home / switch mode</b>: go back to choose a mode or switch user.</li><li>An installed app updates itself when opened online (may need 1–2 restarts).</li></ul></div></div></details>
     <p class="lic"><span class="th"><span class="nw">© 2569 นายเจษฎา บุญญาภิชาติกาล</span> · <span class="nw">ใช้ได้ฟรีเพื่อการศึกษา</span> <span class="nw">โดยต้องระบุชื่อผู้พัฒนา</span> <span class="nw">และห้ามนำไปใช้เชิงพาณิชย์</span> <span class="nw">(CC BY-NC 4.0)</span></span><span class="en">© 2026 Mr. Jedsada Boonyapichattigan · Free for education with credit to the developer; no commercial use (CC BY-NC 4.0)</span></p>
     <p class="lic"><span class="th"><span class="nw">ขอขอบคุณเสียงเครื่องดนตรีจาก</span> <span class="nw">นายกฤติเดช อารมย์อุ่น</span></span><span class="en">Instrument sounds courtesy of Mr. Krittidet Aromun</span></p>
   </div>
@@ -1657,7 +1704,8 @@ body.phone.land .ghPts{font-size:1.35rem}
       </div>
       <input type="file" id="impCamIn" accept="image/*" capture="environment" hidden>
       <input type="file" id="impFileIn" accept="image/*,.pdf,.docx,.txt,.csv,.xlsx,.xls" hidden>
-      <div class="rRow"><button type="button" class="rBtn x" id="impBlank">✏️ <span class="th">พิมพ์โน้ตเอง</span><span class="en">Type it myself</span></button></div>
+      <div class="rRow"><button type="button" class="rBtn x" id="impPaste">📋 <span class="th">วางโน้ต (คัดลอกข้อความมาวาง)</span><span class="en">Paste notes</span></button><button type="button" class="rBtn x" id="impBlank">✏️ <span class="th">พิมพ์โน้ตเอง</span><span class="en">Type it myself</span></button></div>
+      <div class="impPasteBox" id="impPasteBox" hidden><textarea id="impPasteTa" rows="6" spellcheck="false" placeholder="ตัวอย่าง / e.g.&#10;หน้าทับลาว&#10;---ร ---ม ---ซ ---ล | ---ด ---ร ---ม ---ซ&#10;หรือ / or:  - - - ร | - - - ม | ..."></textarea><div class="rRow"><button type="button" class="rBtn g" id="impPasteGo">✅ <span class="th">อ่านโน้ตจากข้อความนี้</span><span class="en">Read these notes</span></button></div></div>
       <div id="impMsg"></div>
       <div id="impItems"></div>
       <div id="impLib"></div>
@@ -1716,6 +1764,23 @@ body.phone.land .ghPts{font-size:1.35rem}
       <label class="sl phRoomL" id="phRoomL" hidden><input type="checkbox" id="phRoom" checked><span class="th">👥 ให้ห้องวงบรรเลงพร้อมกัน</span><span class="en i">👥 Band room plays along</span></label>
     </div>
     <button class="btn" id="phGo" style="width:100%;margin-top:10px;font-size:1.1rem">🧩 <span class="th">เริ่มฝึกวรรคนี้</span><span class="en i">Start this phrase</span></button>
+  </div>
+  <div class="card gmCard" id="gameCard">
+    <div class="gmHero">🎮 <b><span class="th">เกมอังกะลุง</span><span class="en">Angklung game</span></b><small><span class="th">ตัวโน้ตไหลลงมา กดปุ่มด้านล่างให้ตรงวงกลม · แถบยาว = กดค้าง · กดถูกต่อเนื่องได้ตัวคูณ x2 x3 …</span><span class="en">Notes fall down — hit the key as each reaches the circle · long bars = hold · hits in a row multiply your points</span></small></div>
+    <div class="songPick"><label for="gmSong"><span class="th">เพลง</span><span class="en i">Song</span></label><select id="gmSong"></select></div>
+    <div class="songPick"><label for="gmLenSel"><span class="th">ความยาว</span><span class="en i">Length</span></label><select id="gmLenSel"><option value="8">8 ห้องแรก · first 8 bars</option><option value="16">16 ห้องแรก · first 16 bars</option><option value="32">32 ห้องแรก · first 32 bars</option><option value="all">ทั้งเพลง · whole song</option></select></div>
+    <div class="gmLv" id="gmLvBox">
+      <button type="button" data-lv="easy"><b>⭐ <span class="th">ง่าย</span><span class="en">Easy</span></b><small><span class="th">ช้า · โน้ตน้อย · ช่วงกดกว้าง</span><span class="en">Slow · fewer notes · wide timing</span></small></button>
+      <button type="button" data-lv="normal"><b>⭐⭐ <span class="th">ปานกลาง</span><span class="en">Normal</span></b><small><span class="th">ทุกโน้ต · ความเร็วปกติ</span><span class="en">Every note · normal speed</span></small></button>
+      <button type="button" data-lv="hard"><b>⭐⭐⭐ <span class="th">ยาก</span><span class="en">Hard</span></b><small><span class="th">เร็ว · ต้องแม่นจังหวะ</span><span class="en">Fast · tight timing</span></small></button>
+    </div>
+    <div class="gmMine" id="gmMine"></div>
+    <button class="btn gmGo" id="gmGo">▶ <span class="th">เริ่มเกม</span><span class="en i">Start</span></button>
+    <button type="button" class="btn sec gmShow" id="gmShowBoard">🏆 <span class="th">อันดับคะแนนสูงสุด (ทุกคนที่เล่น)</span><span class="en i">Leaderboard (everyone)</span></button>
+    <div class="gmBoard" id="gmBoardBox" hidden>
+      <div class="gmTabs" id="gmTabs"><button type="button" data-t="this"><span class="th">เพลงนี้ · ระดับนี้</span><span class="en">This song &amp; level</span></button><button type="button" data-t="all"><span class="th">รวมทุกเพลง</span><span class="en">All songs</span></button></div>
+      <div id="gmTop"></div>
+    </div>
   </div>
   <div class="card" id="pracCard">
     <p class="hint" style="margin-top:0"><span class="th">เลือกเพลงและความเร็ว แอปจะนับ 1–2–3–4 แล้วตัวโน้ตจะไหลลงมา (แบบเกม) หรือเลื่อนผ่านเส้นเหนือปุ่มกด ให้กดอังกะลุงตอนตัวโน้ตถึงเส้น กดถูกต่อเนื่องได้คะแนนคูณ x2 x3 …</span><span class="en">Pick a song and tempo. After a 1–2–3–4 count-in, notes fall down (game style) or scroll across the line — press each angklung as its note reaches the line. Hits in a row multiply your points x2 x3 …</span></p>
@@ -1831,13 +1896,15 @@ let slots = store.get('slots28v2',[0,14]).map(x=>(x>=0&&x<30)?x:0);   // หม�
 // ชุดใหญ่ (ด̣ ร̣ ม̣ ฟ̣ ซ̣ ล̣ ท̣) = จุดใต้ตัวโน้ต พิมพ์ , ต่อท้าย · ชุดกลาง (ด ร ม ฟ) และชุดเล็ก (ซ ล ท) ไม่มีจุด
 // ลำดับขั้น: ด ใหญ่ = -7 … ท ใหญ่ = -1, ด กลาง = 0 … ท เล็ก = 6
 const OCT_MARK = {'-1':',','0':'','1':"'"};
-const sizeName = step => step<0 ? 'ใหญ่' : step<=3 ? 'กลาง' : 'เล็ก';
+// ชื่อเรียกตามขนาดอังกะลุง: ตัวใหญ่ (ชุดเสียงทุ้ม) · ตัวกลาง · ตัวเล็ก (ใช้กับทุกเสียง ด ร ม ฟ ซ ล ท)
+const sizeName = step => step<0 ? 'ตัวใหญ่' : step<7 ? 'ตัวกลาง' : 'ตัวเล็ก';
+const sizeEn = step => step<0 ? 'large' : step<7 ? 'middle' : 'small';
 const AK = [];
 for(let step=-7; step<=7; step++){   // 15 เสียง: ดฺ…ทฺ ด…ท และ ดํ (ใช้ครบทุกโหมด)
   const oct=Math.floor(step/7), i=((step%7)+7)%7;
   AK.push({...NOTES[i], i, oct, step});
 }
-AK.forEach((a,idx)=>{ a.idx=idx; a.label=a.n+OCT_MARK[a.oct]; a.octName=sizeName(a.step); a.full=`${a.label}  (${a.n} ${a.octName})`;
+AK.forEach((a,idx)=>{ a.idx=idx; a.label=a.n+OCT_MARK[a.oct]; a.octName=sizeName(a.step); a.octEn=sizeEn(a.step); a.full=`${a.label}  (${a.n} ${a.octName})`;
   // เครื่องหมายแสดงช่วงเสียง: เสียงต่ำ = จุดใต้ตัวโน้ต, เสียงสูง = จุดบนตัวโน้ต
   const dot = a.oct===-1 ? 'lo' : a.oct===1 ? 'hi' : '';
   a.html = `<span class="nt">${NN(a)}${dot?`<i class="dot ${dot}"></i>`:''}</span>`;
@@ -2039,14 +2106,16 @@ function startShake(id,a,els,noPrac,amp=1,whisper=false){
   if(!noPrac && !String(id).startsWith('song') && window.pracPress) pracPress(a);
   if(active.has(id)) return;
   loadAngklung();
-  const v=whisper?whisperVoice(a,ctx.currentTime,amp):akVoice(a,ctx.currentTime,true,amp);
-  active.set(id,{a:whisper?{...a,step:a.step+7}:a,next:ctx.currentTime,side:0,els,v,amp,whisper});
+  const v=whisper?whisperVoice(a,ctx.currentTime,amp):akVoice(a,ctx.currentTime,true,a.all?amp*0.8:amp);
+  // a.all: เสียงชื่อเดียวกันดังพร้อมกันทั้งชุด (อังกะลุง 28 ตับ: ตัวใหญ่ + ตัวกลาง) ใช้ในโหมดเกม
+  const vx=(a.all&&!whisper)?[a.i-7,a.i].filter(st=>st!==a.step).map(st=>akVoice({...a,step:st},ctx.currentTime,true,amp*0.8)).filter(Boolean):[];
+  active.set(id,{a:whisper?{...a,step:a.step+7}:a,next:ctx.currentTime,side:0,els,v,vx,amp,whisper});
   els.forEach(e=>e.classList.add('play'));
 }
 function stopShake(id){
   const s=active.get(id); if(!s) return;
   active.delete(id); s.els.forEach(e=>e.classList.remove('play'));
-  if(s.v){ const t=ctx.currentTime; s.v.g.gain.cancelScheduledValues(t); s.v.g.gain.setValueAtTime(s.v.g.gain.value,t); s.v.g.gain.setTargetAtTime(0.0001,t,0.06); s.v.src.stop(t+0.5); }
+  [s.v,...(s.vx||[])].forEach(v=>{ if(!v) return; const t=ctx.currentTime; v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value,t); v.g.gain.setTargetAtTime(0.0001,t,0.06); v.src.stop(t+0.5); });
 }
 // เสียงกระซิบ: จับกระบอกใหญ่ไว้ ให้ดังเฉพาะกระบอกเล็ก (เสียงสูงขึ้นหนึ่งช่วงทบ) เบาและใส
 const WHISPER_AMP=1.7;   // เบากว่าเสียงเขย่าราว 9 dB
@@ -2160,6 +2229,7 @@ function techSabat(id){            // ปัดนิ้วบนปุ่มเ
 }
 function techEnd(id){
   const st=press.get(id); press.delete(id); if(st) rTap({t:'up',k:id});
+  if(st && window.ghRelease) ghRelease(st.a);   // เกม: ปล่อยนิ้วจากโน้ตเสียงยาว
   endShake(id,st?st.t0:0);
 }
 setInterval(()=>{
@@ -2249,7 +2319,7 @@ function renderSlot(s){
   const it=SET[slots[s]], a=it.ak, c=slotCards[s];
   c.style.setProperty('--c',a.c);
   c.innerHTML=`<span class="slotNo">${s?L("มือขวา","Right hand"):L("มือซ้าย","Left hand")} · #${it.no}</span><span class="cueTag">${L("ถึงคิว!","Your turn!")}</span>${svgFor(a)}
-    <div class="nm">${a.html}</div><span class="kcap">${s?'J':'F'}</span>`;
+    <div class="nm">${a.html}<small class="sz">${L(a.octName,a.octEn)}</small></div><span class="kcap">${s?'J':'F'}</span>`;
 }
 
 // ตัวเลือก: รายการ 28 ตัว + ชิปสีเลือกตามเสียง
@@ -2290,7 +2360,7 @@ const keyToIdx=p=>SOLO_LAYOUT[p];
 const soloEls=[], soloDup=[], soloAll=[];
 SOLO_LAYOUT.forEach((idx,pos)=>{ const a=AK[idx];
   const d=document.createElement('div'); d.className='ak'; d.style.setProperty('--c',a.c);
-  d.innerHTML=`<span class="rno">${idx+1}</span><span class="kcap">${SOLO_KEYS[pos].toUpperCase()}</span>`+svgFor(a)+`<div class="nm">${a.html}</div>`;
+  d.innerHTML=`<span class="rno">${idx+1}</span><span class="kcap">${SOLO_KEYS[pos].toUpperCase()}</span>`+svgFor(a)+`<div class="nm">${a.html}<small class="sz">${L(a.octName.replace('ตัว',''),a.octEn)}</small></div>`;
   solo.appendChild(d); if(soloEls[idx]) soloDup[idx]=d; else soloEls[idx]=d; soloAll.push(d);
   bindPress(d,'solo'+pos,()=>a);
 });
@@ -3569,9 +3639,9 @@ function renderSheet8(boxes,el){
         +b.arcs.map(a=>`<i class="arc ${a.kind}" style="right:${(3-(a.to+pd))*25+1}%;width:${(a.to-a.from+1)*25-3}%" title="${a.kind==='sadoh'?L('สะเดาะ','Sado (same note)'):L('สะบัด','Sabat (different notes)')}"></i>`).join('')+'</div>'; }
     return head+`${sl.map((st,k)=>{ const og=b.orn&&b.orn[k-pad];
       return st===null?'<span class="s r">-</span>':`<span class="s${og?' so':''}">${og?`<span class="orn">${og.map(noteSpan).join('')}</span>`:''}${noteSpan(st)}</span>`; }).join('')}</div>`; }).join('')}</div>`).join('');
-  if(boxes.some(b=>b.lem)) el.insertAdjacentHTML('afterbegin',`<div class="gLegend"><span class="lgLem">${L('เลื่อม: เครื่องนำเสียงสูง เครื่องตามเสียงต่ำ ตามหลัง 1 จังหวะ','Lueam: leader plays high, follower plays low one beat later')}</span></div>`);
+  if(boxes.some(b=>b.lem)) el.insertAdjacentHTML('afterbegin',`<div class="gLegend"><span class="lgLem">${L('เลื่อม: เครื่องนำ (ตัวเล็ก) ตรงจังหวะ เครื่องตาม (ตัวใหญ่) ตามหลัง 1 จังหวะ','Lueam: leader plays high, follower plays low one beat later')}</span></div>`);
   if(boxes.some(b=>b.arcs)) el.insertAdjacentHTML('afterbegin',`<div class="gLegend"><span class="lgArc"><i style="border-color:#f95738"></i>${L('สะบัด (เส้นโค้งบนโน้ตต่างเสียง)','Sabat (arc over different notes)')}</span><span class="lgArc"><i style="border-color:#0d3b66"></i>${L('สะเดาะ (เส้นโค้งบนโน้ตเสียงเดียวกัน)','Sado (arc over the same note)')}</span></div>`);
-  if(boxes.some(b=>b.grp)) el.insertAdjacentHTML('afterbegin',`<div class="gLegend"><span class="lgLo">${L('ล้อ = เครื่องนำ เสียงสูง · รับ = เครื่องตาม เสียงต่ำ','lo = leading group, high · rap = answering group, low')}</span></div>`);
+  if(boxes.some(b=>b.grp)) el.insertAdjacentHTML('afterbegin',`<div class="gLegend"><span class="lgLo">${L('ล้อ = เครื่องนำ ตัวเล็ก · รับ = เครื่องตาม ตัวใหญ่','lo = leading group, high · rap = answering group, low')}</span></div>`);
   el.querySelectorAll('.sb[data-i]').forEach(d=>els[+d.dataset.i]=d);
   return els;
 }
@@ -3582,8 +3652,8 @@ function makeGrid(host,text,onChange){
   let rows=[], lastIn=null;
   host.innerHTML=`<div class="g8"></div>
     <div class="gPal">${'ดรมฟซลท'.split('').map(n=>`<button type="button" data-k="${n}" style="color:${NOTES['ดรมฟซลท'.indexOf(n)].c}">${NN(NOTES['ดรมฟซลท'.indexOf(n)])}</button>`).join('')}
-      <button type="button" class="mk" data-k="ํ" title="เสียงสูง">◌ํ</button><button type="button" class="mk" data-k="ฺ" title="เสียงต่ำ">◌ฺ</button>
-      <button type="button" class="mk" data-k="-">–</button><button type="button" class="ac" data-k="(" title="ล้อ: เริ่มวรรคที่เครื่องนำบรรเลง (เสียงสูง) · วรรครับให้บันทึกในห้องถัดไปตามปกติ">( ${L('ล้อ','lo')}</button><button type="button" class="ac" data-k=")" title="ล้อ: จบวรรค">${L('ล้อ','lo')} )</button>
+      <button type="button" class="mk" data-k="ํ" title="ตัวเล็ก (ใช้ในวรรคล้อ-รับ)">◌ํ</button><button type="button" class="mk" data-k="ฺ" title="ตัวใหญ่ (ใช้ในวรรคล้อ-รับ)">◌ฺ</button>
+      <button type="button" class="mk" data-k="-">–</button><button type="button" class="ac" data-k="(" title="ล้อ: เริ่มวรรคที่เครื่องนำบรรเลง (อังกะลุงตัวเล็ก) · วรรครับให้บันทึกในห้องถัดไปตามปกติ">( ${L('ล้อ','lo')}</button><button type="button" class="ac" data-k=")" title="ล้อ: จบวรรค">${L('ล้อ','lo')} )</button>
       <button type="button" class="ac arcK" data-k="⌒" title="เส้นโค้ง: กดก่อนโน้ตกลุ่มสุดท้ายของห้อง · ต่างเสียง = สะบัด · เสียงเดียวกัน = สะเดาะ">⌒ ${L('สะบัด/สะเดาะ','Sabat/Sado')}</button><button type="button" class="ac" data-k="กลับต้น" title="กลับต้น: บรรเลงซ้ำตั้งแต่ต้นท่อนอัตโนมัติ">↩ ${L('กลับต้น','From top')}</button>
       
       
@@ -3661,13 +3731,13 @@ tempo.oninput=()=>{tempoV.textContent=tempo.value; store.set('tempo2',+tempo.val
 let timers=[], songVoices=[];
 // แปลงห้องเพลงเป็นเหตุการณ์ตามเวลา (หน่วย = ช่อง) แล้วใส่เทคนิค
 //  ล้อ (กลุ่ม ก) = เสียงสูง · รับ (กลุ่ม ข) = เสียงต่ำ · เลื่อม = เครื่องนำเสียงสูงตรงจังหวะ เครื่องตามเสียงต่ำตามหลัง 1 ช่อง
-function songEvents(boxes,lo,hi){
+function songEvents(boxes,lo,hi,opt={}){
   const order=playOrder(boxes), raw=[], bxT=[]; let t=0;
   order.forEach(bi=>{ const b=boxes[bi]; bxT.push({t,bi});
     b.slots.forEach((st,k)=>{ if(st!==null) raw.push({t, st, vel:b.vel||1, orn:b.orn&&b.orn[k], tech:b.tech&&b.tech[k], grp:b.grp, lem:b.lem}); t++; });
     if(b.slots.length<4) t+=4-b.slots.length; });
   const up=x=>x+7<=hi?x+7:x, dn=x=>x-7>=lo?x-7:x, ev=[];
-  raw.forEach((e,k)=>{ const d=Math.min(2,((k+1<raw.length?raw[k+1].t:t)-e.t));
+  raw.forEach((e,k)=>{ const gap=(k+1<raw.length?raw[k+1].t:t)-e.t, d=opt.hold?Math.min(32,gap):Math.min(2,gap);   // hold: ลากเสียงเขย่าค้างไว้จนถึงโน้ตตัวถัดไป
     let st=e.st; if(e.grp==='a') st=up(st); else if(e.grp==='b') st=dn(st);
     if(e.lem){ ev.push({...e,st:up(e.st),d:Math.min(d,1)}); ev.push({t:e.t+1,st:dn(e.st),vel:(e.vel||1)*0.85,d:Math.min(Math.max(d-1,0.6),1.4),follow:true}); }
     else ev.push({...e,st,d}); });
@@ -3867,7 +3937,7 @@ if(document.body.classList.contains('desktop')){ scoreBox.open=true; }
   const setCard=tuneSeg.closest('.card'), drumCard=document.querySelector('.drumCard'), songCard=scoreBox.closest('.card');
   [setCard,drumCard,songCard].forEach(c=>popStore.appendChild(c)); popStore.appendChild(pracCard); popStore.appendChild(roomCard); popStore.appendChild(readCard); popStore.appendChild(phrCard); popStore.appendChild(impCard);
   scoreBox.open=true;
-  const POPS={set:{c:setCard,t:['⚙️ ตั้งค่าเสียง','⚙️ Sound settings']},drum:{c:drumCard,t:['🥁 เครื่องประกอบจังหวะ · กลองแขกและฉิ่ง','🥁 Rhythm · Klong Khaek & Ching']},song:{c:songCard,t:['🎼 ฝึกบรรเลงเพลง','🎼 Song practice']},lis:{c:lisCard,t:['🎧 ฟังเพลง','🎧 Listen']},prac:{c:pracCard,t:['🎯 ฝึกซ้อมตามจังหวะ','🎯 Practice (play along)']},room:{c:roomCard,t:['👥 ห้องวง · เล่นพร้อมกัน','👥 Band room · play together']},imp:{c:impCard,t:['📥 นำเข้าโน้ต','📥 Import notation']},help:{c:helpCard,t:['📖 คู่มือการใช้งาน','📖 User guide']},read:{c:readCard,t:['🔤 ทบทวนสัญลักษณ์ · ฝึกอ่านโน้ต','🔤 Symbols & reading']},phr:{c:phrCard,t:['🧩 ฝึกซ้อมทีละวรรค','🧩 Phrase drill']},hist:{c:histCard,t:['📜 ประวัติอังกะลุง','📜 Angklung history']}};
+  const POPS={set:{c:setCard,t:['⚙️ ตั้งค่าเสียง','⚙️ Sound settings']},drum:{c:drumCard,t:['🥁 เครื่องประกอบจังหวะ · กลองแขกและฉิ่ง','🥁 Rhythm · Klong Khaek & Ching']},song:{c:songCard,t:['🎼 ฝึกบรรเลงเพลง','🎼 Song practice']},lis:{c:lisCard,t:['🎧 ฟังเพลง','🎧 Listen']},prac:{c:pracCard,t:['🎯 ฝึกซ้อมตามจังหวะ','🎯 Practice (play along)']},game:{c:gameCard,t:['🎮 เกมอังกะลุง','🎮 Angklung game']},room:{c:roomCard,t:['👥 ห้องวง · เล่นพร้อมกัน','👥 Band room · play together']},imp:{c:impCard,t:['📥 นำเข้าโน้ต','📥 Import notation']},help:{c:helpCard,t:['📖 คู่มือการใช้งาน','📖 User guide']},read:{c:readCard,t:['🔤 ทบทวนสัญลักษณ์ · ฝึกอ่านโน้ต','🔤 Symbols & reading']},phr:{c:phrCard,t:['🧩 ฝึกซ้อมทีละวรรค','🧩 Phrase drill']},hist:{c:histCard,t:['📜 ประวัติอังกะลุง','📜 Angklung history']}};
   let cur=null;
   window.openPop=k=>{ closePop(); const p=POPS[k]; cur=p; popTitle.textContent=L(p.t[0],p.t[1]).replace(/ · /g,'\u00a0· '); popBody.appendChild(p.c); pop.hidden=false; fabMenu.hidden=true; menuFab.textContent='☰'; fab.classList.remove('menuOpen'); };
   window.closePop=()=>{ if(cur){ popStore.appendChild(cur.c); cur=null; } pop.hidden=true; if(document.body.classList.contains('rdBig')){ document.body.classList.remove('rdBig'); try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} } if(window.rdStop) rdStop(); };
@@ -3979,7 +4049,7 @@ function lisStart(){
   const sg=lisCur(); if(!sg) return;
   initAudio(); ctx.resume(); loadAngklung(); stopSong(); if(window.pracStop && window.P && P.run) pracStop(); lisStop(); bgmHalt&&bgmHalt(true);
   const bx=sg.boxes||parseSheet(sg.text), slotMs=60000/ +lisTempo.value, T0=ctx.currentTime+0.25;
-  const {ev,bxT,total}=songEvents(bx,-7,13);   // 3 ช่วงเสียง: ล้อ/เครื่องนำขึ้นเสียงสูง รับ/เครื่องตามลงเสียงต่ำ
+  const {ev,bxT,total}=songEvents(bx,-7,13,{hold:true});   // โน้ตห่าง: เขย่าค้างจนกว่าจะถึงโน้ตตัวถัดไป ตามลักษณะการบรรเลงอังกะลุง   // 3 ช่วงเสียง: ล้อ/เครื่องนำขึ้นเสียงสูง รับ/เครื่องตามลงเสียงต่ำ
   // เพลงเถา / เพลงที่มีหลายอัตรา: เปลี่ยนหน้าทับตามท่อน (สามชั้น → สองชั้น → ชั้นเดียว · ลูกหมด) ตามแบบแผน
   if(NATAB[lisPat.value]) loadDrum(lisPat.value);
   // เล่นวน: ขึ้นท้ายหน้าทับเฉพาะรอบแรก รอบต่อไปบรรเลงต่อเนื่อง หน้าทับเริ่มรอบใหม่พร้อมห้องแรกของเพลง
@@ -3996,9 +4066,11 @@ function lisStart(){
     while(kb<bxT.length && msOf(base+bxT[kb].t)<horizon){ const {t,bi}=bxT[kb++]; const b=bx[bi], rnd=it+1;
       LIS.timers.push(setTimeout(()=>{ LIS.els.forEach(x=>x&&x.classList.remove('now')); const el=LIS.els[bi]; if(el){ el.classList.add('now'); el.scrollIntoView({block:'nearest'}); }
         lisNow.textContent=(lisLoop.checked||rnd>1?'🔁 '+L('รอบที่ ','Round ')+rnd+' · ':'')+(b.secLab?b.secLab+' · ':'')+L('ห้องที่ ','Bar ')+(bi+1)+(b.lem?' · '+L('เลื่อม','lueam'):'')+(b.grp==='a'?' · '+L('ล้อ (สูง)','lo (high)'):b.grp==='b'?' · '+L('รับ (ต่ำ)','rap (low)'):''); },off(msOf(base+t)))); }
-    while(k<ev.length && msOf(base+ev[k].t)<horizon){ const e=ev[k++], ts=T0+msOf(base+e.t)/1000, te=ts+(msOf(base+e.t+e.d)-msOf(base+e.t))/1000*0.92;
+    while(k<ev.length && msOf(base+ev[k].t)<horizon){ const e=ev[k++], ts=T0+msOf(base+e.t)/1000, te=ts+(msOf(base+e.t+e.d)-msOf(base+e.t))/1000*(e.d>1?0.985:0.92);
       if(e.orn) lisOrn(e.orn,ts,slotMs/1000,e.vel,e.tech);
-      lisVoice(e.st,ts,te,(e.vel||1)*(e.follow?0.85:1)); }
+      const amp=(e.vel||1)*(e.follow?0.85:1), pc=((e.st%7)+7)%7;
+      // วงอังกะลุง 28 ตับ: เสียงชื่อเดียวกันดังพร้อมกันทั้งตัวใหญ่และตัวกลาง · ยกเว้นวรรคล้อ-รับ และเลื่อม ที่แยกช่วงเสียงกัน
+      if(e.grp||e.lem||e.follow) lisVoice(e.st,ts,te,amp); else { lisVoice(pc-7,ts,te,amp*0.8); lisVoice(pc,ts,te,amp*0.8); } }
     if(LIS.voices.length>120) LIS.voices.splice(0,LIS.voices.length-120);
     if(LIS.timers.length>600) LIS.timers.splice(0,LIS.timers.length-600);
     if(k>=ev.length && kb>=bxT.length){
@@ -4094,7 +4166,7 @@ function pracRun(opt){
   const cells=[]; order.forEach(bi=>{ const b=boxes[bi]; let dynShown=false; for(let k=0;k<4;k++){ const st=k<b.slots.length?b.slots[k]:null;
     cells.push({st, bs:k===0, bn:k===0?bi+1:0, grp:b.grp, vel:b.vel||1, orn:b.orn&&b.orn[k], tech:b.tech&&b.tech[k], dyn:(!dynShown&&b.dyn&&st!==null)?(dynShown=true,b.dyn):null}); } });
   const base=[], evAt=new Map(); cells.forEach((c,i)=>{ if(c.st===null) return; const a=akAt(c.st+song.shift,WIDE); const e={i,a,grp:c.grp,vel:c.vel,orn:c.orn,tech:c.tech}; base.push(e); evAt.set(i,e); });
-  base.forEach((e,k)=>{ const nx=k+1<base.length?base[k+1].i:cells.length; e.len=Math.min(nx-e.i,2); });
+  base.forEach((e,k)=>{ const nx=k+1<base.length?base[k+1].i:cells.length; e.len=Math.min(nx-e.i,2); e.glen=Math.min(nx-e.i,16); });
   const mineOf=opt.mineFn || ((a,e)=> playMode==='solo' || [0,1].some(s=>akOf(s).idx===a.idx));
   base.forEach(e=>{ e.mine=mineOf(e.a,e); });
   document.body.classList.toggle('noLane',!!opt.noLane);
@@ -4120,10 +4192,10 @@ function pracRun(opt){
   const timesOf=k=>{ let T=TT.get(k); if(!T){ T=slotTimes(N,T0+k*RD,slotSec,(R&&k===R-1)?ritB:0,ritM); TT.set(k,T); if(TT.size>6) TT.delete(TT.keys().next().value); } return T; };
   const total=base.filter(e=>e.mine).length;
   Object.assign(P,{run:true,ev:[],cells,slotSec,T0,cw,headX,hit:0,total,rh:[0],cur:0,R,N,timers:[],voices:[],
-    win:Math.max(0.16,Math.min(0.32,slotSec*0.45)),end:R?timesOf(R-1)[N]:Infinity,onFinish:opt.onFinish,onRound:opt.onRound,drumOn:!!opt.drum});
+    win:Math.max(0.16,Math.min(0.32,slotSec*0.45))*(opt.winK||1),gameMenu:false,end:R?timesOf(R-1)[N]:Infinity,onFinish:opt.onFinish,onRound:opt.onRound,drumOn:!!opt.drum});
   pScore.textContent=total?`0/${total}`:''; pCnt.classList.remove('on');
   P.cntN=opt.noCount?0:4; P.songKey=opt.songKey||pair(song.name); scoreReset();
-  if(opt.game && total){ P.game=true; ghSetup(base.filter(e=>e.mine),{held:opt.held}); } else ghHide();
+  if(opt.game && total){ P.game=true; ghSetup(base.filter(e=>e.mine),{held:opt.held,level:opt.level}); } else ghHide();
   if(opt.countSound) for(let k=0;k<COUNT;k++){ const t=T0-(COUNT-k)*slotSec; if(t>ctx.currentTime) chingHit(k===0,t); }
   let dplan=null;
   if(opt.drum){ const pk=(opt.pat&&NATAB[opt.pat])?opt.pat:(song.pat&&NATAB[song.pat]?song.pat:drumSel.value); if(drumSel.value!==pk) drumSel.value=pk; loadDrum(pk); const ep=entryPlan(boxes,order,pk,song);
@@ -4137,7 +4209,8 @@ function pracRun(opt){
     if(k>=2) for(let i=0;i<N;i++){ const el=cellEls[off+i]; if(el) el.classList.remove('hit','miss'); }
     P.rh[k]=P.rh[k]||0;
     if(k>0 && dplan && P.drumR && P.drumR===drumRun) drumRun.secs=(drumRun.secs||[]).concat(dplan.map(x=>({si:x.si+k*N,k:x.k})));
-    return base.map(e=>({...e,r:k,t:T[e.i],te:T[e.i]+(T[Math.min(e.i+e.len,N)]-T[e.i])*0.9,el:cellEls[off+e.i],state:null}));
+    return base.map(e=>{ const t=T[e.i], tEnd=T[Math.min(e.i+e.glen,N)]-slotSec*0.15;   // เกม: โน้ตที่ห่างจากตัวถัดไปตั้งแต่ 1 ห้อง = เสียงยาว ต้องกดค้าง
+      return {...e,r:k,t,te:t+(T[Math.min(e.i+e.len,N)]-t)*0.9,tEnd,long:!!opt.game&&e.glen>=4&&tEnd-t>=0.75,el:cellEls[off+e.i],state:null}; });
   };
   let pr=-1, cur=[], ci=0; P.voices=[];
   const psched=()=>{
@@ -4185,7 +4258,7 @@ function pracPress(a){
   if(ROOM.role==='member' && ROOM.conn && ROOM.conn.open && !(ROOM.hostV>=2)){ try{ ROOM.conn.send({t:'hit',i:a.idx}); }catch(e){} }   // ผู้นำวงที่ใช้แอปรุ่นเก่า: ส่งแค่เสียงกระทบ
   if(!P.run) return; const t=ctx.currentTime;
   let best=null, bd=1e9;
-  P.ev.forEach(e=>{ if(e.mine && e.state===null && e.a.idx===a.idx){ const d=Math.abs(e.t-t); if(d<=P.win && d<bd){ bd=d; best=e; } } });
+  P.ev.forEach(e=>{ if(e.mine && e.state===null && (P.game?e.a.i===a.i:e.a.idx===a.idx)){ const d=Math.abs(e.t-t); if(d<=P.win && d<bd){ bd=d; best=e; } } });   // เกม: ตัดสินตามชื่อเสียง (ทุกช่วงเสียงดังพร้อมกัน)
   if(best){ best.state='hit'; best.el&&best.el.classList.add('hit'); P.rh[best.r]=(P.rh[best.r]||0)+1; if(best.r===P.cur){ P.hit=P.rh[best.r]; } scoreHit(best,bd); }
   else if(t>P.T0-0.1){ pLane.classList.remove('oops'); void pLane.offsetWidth; pLane.classList.add('oops'); scoreWrong(a); }
 }
@@ -4195,113 +4268,144 @@ function pracFinish(){
   if(P.roundEnd) try{ P.roundEnd(P.cur); }catch(e){}
   if(P.onFinish) try{ P.onFinish(P.hit,P.total); }catch(e){}
   if(!P.total){ pCnt.innerHTML=`<div>🎶<small>${L('จบเพลง','End of song')}</small></div>`; pCnt.classList.add('on'); return; }
-  if(P.game){ ghFrame(ctx.currentTime); ghEndShow(); return; }
+  if(P.game){ Object.values(P.hold||{}).forEach(e=>holdDone(e,true)); ghFrame(ctx.currentTime); gameSubmit(); ghEndShow(); return; }
   const pct=P.total?Math.round(P.hit*100/P.total):0, stars=pct>=90?5:pct>=75?4:pct>=60?3:pct>=40?2:1;
   pCnt.innerHTML=`<div>${'⭐'.repeat(stars)}<small>${L('กดถูกจังหวะ','On time')} ${P.hit}/${P.total} · ${pct}% · ⭐ ${Math.round(P.pts||0).toLocaleString('en-US')} ${L('แต้ม','pts')} · 🔥 ${P.maxc||0}<br>${pct>=90?L('ยอดเยี่ยม!','Excellent!'):pct>=60?L('ดีมาก ฝึกต่ออีกนิด','Great — keep practising'):L('ลองลดความเร็วแล้วฝึกใหม่','Try a slower tempo')}</small></div>`;
   pCnt.classList.add('on');
 }
 // ---------- โหมดเกม (โน้ตไหลลงแบบ Guitar Hero) · ใช้ร่วมกับตัวเล่นกลาง pracRun ----------
-// คะแนน: ตรงจังหวะมาก 100 · ตรง 80 · พอใช้ 50 แต้ม × ตัวคูณ · กดถูกต่อเนื่องทุก 5 ตัว ตัวคูณเพิ่ม x2 x3 … (สูงสุด x8) · พลาดหรือกดผิด คอมโบเริ่มใหม่
-const GH={lanes:[],fold:false,parts:[],texts:[],flash:[],L:2,W:0,H:0,dpr:1};
+// ช่องโน้ต = 7 เสียง ด ร ม ฟ ซ ล ท ตามที่มีในเพลง (อังกะลุงบรรเลงพร้อมกันทุกช่วงเสียง กดแล้วดังทั้งตัวใหญ่และตัวกลาง)
+// คะแนน: เยี่ยม 100 · ดีมาก 80 · ดี 50 แต้ม × ตัวคูณ · กดถูกต่อเนื่องทุก 5 ตัว ตัวคูณเพิ่ม x2 x3 … (สูงสุด x8) · พลาดหรือกดผิด เริ่มนับใหม่
+// โน้ตเสียงยาว = แถบสียาว กดค้างจนสุดแถบได้แต้มโบนัส
+const GH={lanes:[],parts:[],texts:[],flash:[],L:2,W:0,H:0,dpr:1,rings:[]};
 const JUDGE=[[0.06,100,'perf'],[0.12,80,'great'],[9,50,'good']];
-const JTXT={perf:['เยี่ยม!','Perfect!'],great:['ดีมาก!','Great!'],good:['ดี','Good'],miss:['พลาด','Miss'],wrong:['ผิดตัว','Wrong']};
+const JTXT={perf:['เยี่ยม!','Perfect!'],great:['ดีมาก!','Great!'],good:['ดี','Good'],miss:['พลาด','Miss'],wrong:['ผิดตัว','Wrong'],hold:['ค้างยาว!','Hold!']};
+const LEVELS={easy:{th:'ง่าย',en:'Easy',star:'⭐',tempo:84,win:1.35,dens:'half'},normal:{th:'ปานกลาง',en:'Normal',star:'⭐⭐',tempo:104,win:1,dens:'all'},hard:{th:'ยาก',en:'Hard',star:'⭐⭐⭐',tempo:128,win:0.78,dens:'all'}};
 const multOf=c=>Math.min(8,1+Math.floor(c/5));
-function scoreReset(){ Object.assign(P,{pts:0,combo:0,maxc:0,mult:1,rpts:[0],rmax:[0],jc:{perf:0,great:0,good:0,miss:0}}); scoreHud(); }
+function scoreReset(){ Object.assign(P,{pts:0,combo:0,maxc:0,mult:1,rpts:[0],rmax:[0],jc:{perf:0,great:0,good:0,miss:0,hold:0},hold:{}}); scoreHud(); }
 function scoreHud(){
   if(!P.jc) return;
   const fmt=n=>Math.round(n).toLocaleString('en-US');
   if(P.game){ ghPts.textContent=fmt(P.pts); ghMul.textContent='x'+P.mult; ghMul.className='ghMul m'+P.mult; ghCombo.innerHTML=P.combo>=2?`🔥 ${L('คอมโบ','Combo')} <b>${P.combo}</b>`:'&nbsp;'; ghAcc.textContent=P.total?`${P.hit}/${P.total}`:''; }
   else if(P.total) pScore.innerHTML=`${P.hit}/${P.total} · ⭐ <b>${fmt(P.pts)}</b>${P.mult>1?` <i class="pMul">x${P.mult}</i>`:''}`;
 }
+function scoreAdd(e,pts){ P.pts+=pts; P.rpts[e.r]=(P.rpts[e.r]||0)+pts; }
 function scoreHit(e,d){
   const j=JUDGE.find(x=>d<=x[0]); P.combo++; const m0=P.mult; P.mult=multOf(P.combo);
-  const pts=j[1]*P.mult; P.pts+=pts; P.rpts[e.r]=(P.rpts[e.r]||0)+pts; P.maxc=Math.max(P.maxc,P.combo); P.rmax[e.r]=Math.max(P.rmax[e.r]||0,P.combo); P.jc[j[2]]++;
-  if(P.game) ghFx(e.a.idx,j[2],'+'+pts,P.mult>m0?P.mult:0);
+  const pts=j[1]*P.mult; scoreAdd(e,pts); P.maxc=Math.max(P.maxc,P.combo); P.rmax[e.r]=Math.max(P.rmax[e.r]||0,P.combo); P.jc[j[2]]++;
+  if(P.game){ ghFx(e.a.i,j[2],'+'+pts,P.mult>m0?P.mult:0); if(e.long){ e.holding=true; P.hold[e.a.i]=e; } }
   scoreHud();
 }
-function scoreMiss(e){ P.combo=0; P.mult=1; P.jc.miss++; if(P.game) ghFx(e.a.idx,'miss'); scoreHud(); }
-function scoreWrong(a){ if(!P.combo && !P.game) return; P.combo=0; P.mult=1; if(P.game) ghFx(a.idx,'wrong'); scoreHud(); }
+function scoreMiss(e){ P.combo=0; P.mult=1; P.jc.miss++; if(P.game) ghFx(e.a.i,'miss'); scoreHud(); }
+function scoreWrong(a){ if(!P.combo && !P.game) return; P.combo=0; P.mult=1; if(P.game) ghFx(a.i,'wrong'); scoreHud(); }
+// โน้ตเสียงยาว: ปล่อยนิ้วเมื่อถึงปลายแถบ (หรือค้างจนสุด) ได้โบนัสตามความยาว
+function holdDone(e,ok){ if(!e||!e.holding) return; e.holding=false; delete P.hold[e.a.i];
+  if(ok){ const pts=Math.round(30*Math.max(1,e.glen/2))*P.mult; scoreAdd(e,pts); P.jc.hold++; if(P.game) ghFx(e.a.i,'hold','+'+pts); }
+  else { e.broke=true; if(P.game) GH.texts.push({...ghTxtPos(e.a.i),txt:L('ปล่อยเร็วไป','Too early'),c:'#ffa8a8',life:0.7}); }
+  scoreHud(); }
+function ghRelease(a){ if(!P.run||!P.game||!P.hold) return; const e=P.hold[a.i]; if(!e) return; const t=ctx.currentTime;
+  holdDone(e, t>=e.t+(e.tEnd-e.t)*0.8); }
 
-function ghLaneOf(idx){ return GH.lanes.findIndex(l=>l.idxs.includes(idx)); }
+const ghLaneOf=i=>GH.lanes.findIndex(l=>l.pc===i);
 function ghSetup(evs,opt){
-  // ช่องโน้ต = เสียงที่มีในเพลง (ถ้าเกิน 8 เสียง รวมเสียงชื่อเดียวกันต่างช่วงไว้ช่องเดียว ด ร ม ฟ ซ ล ท)
-  let ids=[...new Set(evs.map(e=>e.a.idx).concat(opt.held||[]))].sort((a,b)=>a-b);   // เล่นเป็นวง: แสดงทั้ง 2 เสียงที่ถือเสมอ
-  GH.fold=ids.length>8;
-  GH.lanes=GH.fold ? [...new Set(ids.map(i=>i%7))].sort((a,b)=>a-b).map(p=>({idxs:ids.filter(i=>i%7===p),a:AK[ids.find(i=>i%7===p)],pc:p}))
-                   : ids.map(i=>({idxs:[i],a:AK[i]}));
-  GH.parts=[]; GH.texts=[]; GH.flash=GH.lanes.map(()=>0);
+  let pcs=[...new Set(evs.map(e=>e.a.i).concat((opt.held||[]).map(x=>AK[x].i)))].sort((a,b)=>a-b);
+  GH.lanes=pcs.map(pc=>{ const ids=evs.filter(e=>e.a.i===pc).map(e=>e.a.idx); const idx=ids.length?ids[0]:(opt.held||[]).find(x=>AK[x].i===pc); return {pc,a:AK[idx!=null?idx:pc+7]}; });
+  GH.parts=[]; GH.texts=[]; GH.rings=[]; GH.flash=GH.lanes.map(()=>0);
   ghKeys.innerHTML='';
   GH.lanes.forEach((l,k)=>{ const b=document.createElement('div'); b.className='ak ghK'; b.style.setProperty('--c',l.a.c);
-    const lab=GH.fold?`<span class="nt">${NN(l.a)}</span>`:l.a.html;
-    b.innerHTML=`<div class="ghKi">${svgFor(l.a)}</div><div class="ghKn">${lab}</div>`;
+    b.innerHTML=`<div class="ghKi">${svgFor(l.a)}</div><div class="ghKn"><span class="nt">${NN(l.a)}</span></div>`;
     ghKeys.appendChild(b); l.el=b;
     bindPress(b,'gh'+k,()=>ghPick(k)); });
   ghKeys.style.setProperty('--n',GH.lanes.length);
   ghEnd.hidden=true; ghEnd.innerHTML=''; gh.hidden=false; document.body.classList.add('ghOn');
   ghTtl.textContent=pTitle.textContent;
+  ghLvl.textContent=opt.level?LEVELS[opt.level].star+' '+L(LEVELS[opt.level].th,LEVELS[opt.level].en):'';
   ghAgain.hidden=ROOM.role==='member'||ROOM.role==='host'; ghX.hidden=ROOM.role==='member';
-  GH.L=Math.max(1.5,Math.min(3,P.slotSec*6));
+  GH.L=Math.max(1.4,Math.min(2.8,P.slotSec*6))*(opt.level==='hard'?0.85:1);
   ghResize(); scoreHud();
 }
-// ช่องที่รวมหลายช่วงเสียง: เลือกเสียงของโน้ตที่ใกล้ถึงเส้นที่สุดในช่องนั้น
-function ghPick(k){ const l=GH.lanes[k]; if(!l) return AK[0]; if(l.idxs.length===1||!P.run) return l.a;
-  const t=ctx?ctx.currentTime:0; let best=null,bd=1e9;
-  P.ev.forEach(e=>{ if(e.mine&&e.state===null&&l.idxs.includes(e.a.idx)){ const d=Math.abs(e.t-t); if(d<bd){ bd=d; best=e; } } });
-  return best&&bd<1.2?best.a:l.a; }
+// กดช่องไหน ได้เสียงของโน้ตที่ใกล้ถึงเส้นที่สุดในช่องนั้น และดังพร้อมกันทั้งตัวใหญ่และตัวกลาง (a.all)
+function ghPick(k){ const l=GH.lanes[k]; if(!l) return AK[0]; let a=l.a;
+  if(P.run){ const t=ctx?ctx.currentTime:0; let best=null,bd=1e9;
+    P.ev.forEach(e=>{ if(e.mine&&e.state===null&&e.a.i===l.pc){ const d=Math.abs(e.t-t); if(d<bd){ bd=d; best=e; } } });
+    if(best&&bd<1.2) a=best.a; }
+  return {...a,all:true}; }
 function ghHide(){ gh.hidden=true; document.body.classList.remove('ghOn'); P.game=false; }
 function ghResize(){ const r=ghField.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1);
   if(!r.width) return; GH.W=r.width; GH.H=r.height; GH.dpr=dpr; ghCv.width=Math.round(r.width*dpr); ghCv.height=Math.round(r.height*dpr); }
 addEventListener('resize',()=>{ if(!gh.hidden) setTimeout(ghResize,60); });
-// เอฟเฟกต์: ประกายเมื่อกดถูก · ข้อความตัดสิน · ตัวคูณใหม่
-function ghFx(idx,kind,pts,newMult){
-  const k=ghLaneOf(idx); if(k<0) return; const g=ghGeo(k,1), col=GH.lanes[k].a.c;
-  if(kind==='miss'||kind==='wrong'){ GH.texts.push({x:g.x,y:g.y-34,txt:L(...JTXT[kind]),c:'#ff6b6b',life:0.8,big:false}); GH.flash[k]=-0.5; ghShake(); return; }
-  GH.flash[k]=1;
-  for(let i=0;i<(kind==='perf'?22:14);i++){ const an=Math.random()*Math.PI*2, sp=120+Math.random()*260; GH.parts.push({x:g.x,y:g.y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-160,life:0.5+Math.random()*0.4,c:Math.random()<0.35?'#fff':col,r:2+Math.random()*3}); }
-  GH.texts.push({x:g.x,y:g.y-40,txt:L(...JTXT[kind]),c:kind==='perf'?'#ffe066':kind==='great'?'#8ce99a':'#a5d8ff',life:0.7,sub:pts});
-  if(newMult){ GH.texts.push({x:GH.W/2,y:GH.H*0.38,txt:L('คอมโบ','Combo')+' x'+newMult+'!',c:'#ffd43b',life:1.2,big:true}); ghMul.classList.remove('pop'); void ghMul.offsetWidth; ghMul.classList.add('pop'); }
+function ghTxtPos(pc){ const k=ghLaneOf(pc), g=ghGeo(Math.max(0,k),1); return {x:g.x,y:g.y-44}; }
+// เอฟเฟกต์: ประกาย วงแหวนกระจาย ข้อความตัดสิน ตัวคูณใหม่
+function ghFx(pc,kind,pts,newMult){
+  const k=ghLaneOf(pc); if(k<0) return; const g=ghGeo(k,1), col=GH.lanes[k].a.c;
+  if(kind==='miss'||kind==='wrong'){ GH.texts.push({x:g.x,y:g.y-40,txt:L(...JTXT[kind]),c:'#ff6b6b',life:0.8}); GH.flash[k]=-0.5; ghShake(); return; }
+  GH.flash[k]=1; GH.rings.push({x:g.x,y:g.y,r:g.w*0.2,c:col,life:0.45});
+  const n=kind==='perf'?24:kind==='hold'?30:14;
+  for(let i=0;i<n;i++){ const an=Math.random()*Math.PI*2, sp=120+Math.random()*280; GH.parts.push({x:g.x,y:g.y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-170,life:0.5+Math.random()*0.45,c:Math.random()<0.35?'#fff':col,r:2+Math.random()*3.2,star:Math.random()<0.25}); }
+  GH.texts.push({x:g.x,y:g.y-44,txt:L(...JTXT[kind]),c:kind==='perf'?'#ffe066':kind==='great'?'#8ce99a':kind==='hold'?'#da77f2':'#a5d8ff',life:0.75,sub:pts});
+  if(newMult){ GH.texts.push({x:GH.W/2,y:GH.H*0.36,txt:L('คอมโบ','Combo')+' x'+newMult+'!',c:'#ffd43b',life:1.2,big:true}); ghMul.classList.remove('pop'); void ghMul.offsetWidth; ghMul.classList.add('pop'); }
 }
 function ghShake(){ ghField.classList.remove('shk'); void ghField.offsetWidth; ghField.classList.add('shk'); }
 // มุมมองแบบมีระยะ: ตัวโน้ตเริ่มเล็กแคบด้านบน แล้วขยายเมื่อใกล้เส้นกด
-function ghGeo(k,p){ const n=GH.lanes.length, W=GH.W, hitY=GH.H-14, top=0.42;
+function ghGeo(k,p){ const n=GH.lanes.length, W=GH.W, hitY=GH.H-18, top=0.42;
   const y=p<=1?hitY*Math.pow(Math.max(0,p),1.45):hitY+(p-1)*hitY*1.45, f=top+(1-top)*Math.min(1.25,y/hitY), lw=W/n, cx=W/2, xb=(k+0.5)*lw;
   return {x:cx+(xb-cx)*f,y,f,w:lw*f}; }
 function ghFrame(t){
   const c=ghCv.getContext('2d'); if(!GH.W) ghResize(); const W=GH.W,H=GH.H,n=GH.lanes.length,dpr=GH.dpr; if(!W||!n) return;
   c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
-  const hitY=H-14, dt=Math.min(0.05,t-(GH.lt||t)); GH.lt=t;
+  const hitY=H-18, dt=Math.min(0.05,t-(GH.lt||t)); GH.lt=t;
+  // ดาวพื้นหลังเคลื่อนช้า ๆ
+  c.fillStyle='rgba(255,255,255,.35)'; for(let i=0;i<26;i++){ const x=(i*97.3%W), y=((i*53.1+t*18*(1+i%3))%H); c.fillRect(x,y,1.4,1.4); }
   // ช่องโน้ต
   for(let k=0;k<n;k++){ const a=ghGeo(k,0), b=ghGeo(k,1), col=GH.lanes[k].a.c, hw0=a.w/2, hw1=b.w/2;
-    const gr=c.createLinearGradient(0,0,0,hitY); gr.addColorStop(0,col+'05'); gr.addColorStop(1,col+(GH.flash[k]>0?'55':'26'));
+    const gr=c.createLinearGradient(0,0,0,hitY); gr.addColorStop(0,col+'06'); gr.addColorStop(1,col+(GH.flash[k]>0?'60':'2a'));
     c.fillStyle=gr; c.beginPath(); c.moveTo(a.x-hw0,0); c.lineTo(a.x+hw0,0); c.lineTo(b.x+hw1,hitY); c.lineTo(b.x-hw1,hitY); c.closePath(); c.fill();
     c.strokeStyle='rgba(255,255,255,.10)'; c.lineWidth=1; c.beginPath(); c.moveTo(a.x-hw0,0); c.lineTo(b.x-hw1,hitY); c.stroke();
     if(k===n-1){ c.beginPath(); c.moveTo(a.x+hw0,0); c.lineTo(b.x+hw1,hitY); c.stroke(); }
-    // วงเป้าที่เส้นกด
-    const fl=GH.flash[k]; c.lineWidth=3; c.strokeStyle=fl<0?'#ff6b6b':col; c.globalAlpha=0.55+0.45*Math.max(0,fl);
-    c.beginPath(); c.ellipse(b.x,hitY,Math.min(b.w*0.36,95),10,0,0,Math.PI*2); c.stroke(); c.globalAlpha=1;
-    if(fl>0){ const rg=c.createRadialGradient(b.x,hitY,2,b.x,hitY,b.w*0.7); rg.addColorStop(0,col+'cc'); rg.addColorStop(1,col+'00'); c.fillStyle=rg; c.fillRect(b.x-b.w,hitY-b.w*0.7,b.w*2,b.w*1.4); }
+    // วงเป้า (วงกลมที่เส้นกด)
+    const fl=GH.flash[k], R=Math.min(b.w*0.34,46); c.lineWidth=4; c.strokeStyle=fl<0?'#ff6b6b':col; c.globalAlpha=0.6+0.4*Math.max(0,fl);
+    c.beginPath(); c.arc(b.x,hitY,R,0,Math.PI*2); c.stroke(); c.lineWidth=1.5; c.strokeStyle='rgba(255,255,255,.55)'; c.beginPath(); c.arc(b.x,hitY,R*0.72,0,Math.PI*2); c.stroke(); c.globalAlpha=1;
+    if(fl>0){ const rg=c.createRadialGradient(b.x,hitY,2,b.x,hitY,R*2.2); rg.addColorStop(0,col+'dd'); rg.addColorStop(1,col+'00'); c.fillStyle=rg; c.beginPath(); c.arc(b.x,hitY,R*2.2,0,Math.PI*2); c.fill(); }
     GH.flash[k]=fl>0?Math.max(0,fl-dt*4):Math.min(0,fl+dt*3);
   }
   // เส้นกด
-  const lg=c.createLinearGradient(0,0,W,0); lg.addColorStop(0,'rgba(255,255,255,0)'); lg.addColorStop(0.5,'rgba(255,255,255,.85)'); lg.addColorStop(1,'rgba(255,255,255,0)');
-  c.fillStyle=lg; c.fillRect(0,hitY-1.5,W,3);
-  // ตัวโน้ตที่กำลังไหลลงมา
-  const L=GH.L, th=lang!=='en';
+  const lg=c.createLinearGradient(0,0,W,0); lg.addColorStop(0,'rgba(255,255,255,0)'); lg.addColorStop(0.5,'rgba(255,255,255,.75)'); lg.addColorStop(1,'rgba(255,255,255,0)');
+  c.fillStyle=lg; c.fillRect(0,hitY-1,W,2);
+  const L=GH.L, th=lang!=='en', pOf=tt=>1-(tt-t)/L;
+  // แถบเสียงยาว (วาดก่อนตัวโน้ต)
+  for(const e of P.ev){ if(!e.mine||!e.long||e.broke||e.state==='miss') continue; if(e.t-t>L||e.tEnd<t) continue;
+    const k=ghLaneOf(e.a.i); if(k<0) continue;
+    const p0=e.holding?1:Math.min(1.05,pOf(e.t)), p1=Math.max(0,pOf(e.tEnd)); if(p1>=p0) { if(e.holding&&t>=e.tEnd) holdDone(e,true); continue; }
+    const steps=14, col=e.a.c; c.beginPath();
+    for(let s2=0;s2<=steps;s2++){ const g=ghGeo(k,p1+(p0-p1)*s2/steps); const w=Math.min(g.w*0.36,40*g.f)*0.62; s2===0?c.moveTo(g.x-w,g.y):c.lineTo(g.x-w,g.y); }
+    for(let s2=steps;s2>=0;s2--){ const g=ghGeo(k,p1+(p0-p1)*s2/steps); const w=Math.min(g.w*0.36,40*g.f)*0.62; c.lineTo(g.x+w,g.y); }
+    c.closePath(); const gt=ghGeo(k,p1), gb=ghGeo(k,p0), gr=c.createLinearGradient(0,gt.y,0,gb.y); gr.addColorStop(0,col+'55'); gr.addColorStop(1,col+(e.holding?'ff':'bb'));
+    c.fillStyle=gr; c.shadowColor=col; c.shadowBlur=e.holding?22:8; c.fill(); c.shadowBlur=0;
+    c.strokeStyle='rgba(255,255,255,'+(e.holding?.9:.45)+')'; c.lineWidth=2; c.stroke();
+    // หัวท้ายแถบ
+    c.fillStyle='#fff'; c.globalAlpha=0.85; c.beginPath(); c.arc(gt.x,gt.y,Math.max(3,Math.min(gt.w*0.36,40*gt.f)*0.42),0,Math.PI*2); c.fill(); c.globalAlpha=1;
+    if(e.holding){ GH.flash[k]=Math.max(GH.flash[k],0.6); if(Math.random()<0.5) GH.parts.push({x:gb.x+(Math.random()-.5)*20,y:hitY,vx:(Math.random()-.5)*80,vy:-120-Math.random()*160,life:0.45,c:Math.random()<.5?'#fff':col,r:2+Math.random()*2}); }
+  }
+  // ตัวโน้ตวงกลม (อัญมณี) ไหลลงมา
   for(const e of P.ev){ if(!e.mine||e.state==='hit') continue; const dtn=e.t-t; if(dtn>L||dtn<-0.45) continue;
-    const k=GH.fold?GH.lanes.findIndex(l=>l.idxs.includes(e.a.idx)):ghLaneOf(e.a.idx); if(k<0) continue;
-    const g=ghGeo(k,1-dtn/L), w=Math.min(g.w*0.78,150*g.f), h=Math.max(14,Math.min(34,GH.H*0.075)*g.f), miss=e.state==='miss', col=miss?'#868e96':e.a.c;
+    const k=ghLaneOf(e.a.i); if(k<0) continue;
+    const g=ghGeo(k,1-dtn/L), R=Math.max(9,Math.min(g.w*0.34,44*g.f)), miss=e.state==='miss', col=miss?'#868e96':e.a.c;
     c.globalAlpha=miss?Math.max(0,0.55+dtn*1.2):1;
-    c.shadowColor=col; c.shadowBlur=miss?0:14*g.f;
-    const gr=c.createLinearGradient(0,g.y-h/2,0,g.y+h/2); gr.addColorStop(0,'#ffffff'); gr.addColorStop(0.25,col); gr.addColorStop(1,col);
-    c.fillStyle=gr; ghRound(c,g.x-w/2,g.y-h/2,w,h,h/2); c.fill(); c.shadowBlur=0;
-    c.fillStyle='rgba(255,255,255,.9)'; c.font=`700 ${Math.round(h*0.72)}px "Noto Sans Thai","Sarabun",sans-serif`; c.textAlign='center'; c.textBaseline='middle';
-    c.fillText(th?e.a.n:e.a.e,g.x,g.y+1);
-    if(e.a.oct){ c.beginPath(); c.arc(g.x+h*0.42,e.a.oct<0?g.y+h*0.3:g.y-h*0.3,Math.max(1.6,h*0.09),0,Math.PI*2); c.fill(); }
+    c.shadowColor=col; c.shadowBlur=miss?0:18*g.f;
+    const rg=c.createRadialGradient(g.x-R*0.35,g.y-R*0.4,R*0.1,g.x,g.y,R); rg.addColorStop(0,'#ffffff'); rg.addColorStop(0.35,col); rg.addColorStop(1,ghDark(col));
+    c.fillStyle=rg; c.beginPath(); c.arc(g.x,g.y,R,0,Math.PI*2); c.fill(); c.shadowBlur=0;
+    c.lineWidth=Math.max(1.5,R*0.12); c.strokeStyle='rgba(255,255,255,.85)'; c.stroke();
+    if(e.long&&!miss){ c.lineWidth=Math.max(1,R*0.08); c.strokeStyle='rgba(255,255,255,.5)'; c.beginPath(); c.arc(g.x,g.y,R*1.25,0,Math.PI*2); c.stroke(); }
+    c.fillStyle='#fff'; c.font=`800 ${Math.round(R*1.05)}px "Noto Sans Thai","Sarabun",sans-serif`; c.textAlign='center'; c.textBaseline='middle';
+    c.lineWidth=3; c.strokeStyle='rgba(0,0,0,.25)'; const lab=th?e.a.n:e.a.e; c.strokeText(lab,g.x,g.y+R*0.06); c.fillText(lab,g.x,g.y+R*0.06);
+    if(e.grp&&e.a.oct){ c.beginPath(); c.arc(g.x,e.a.oct<0?g.y+R*0.62:g.y-R*0.62,Math.max(1.6,R*0.11),0,Math.PI*2); c.fill(); }   // ล้อ-รับ: แสดงจุดบอกตัวใหญ่/ตัวเล็ก
     c.globalAlpha=1; }
-  // ประกายและข้อความ
-  GH.parts=GH.parts.filter(p=>(p.life-=dt)>0); GH.parts.forEach(p=>{ p.vy+=520*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; c.globalAlpha=Math.min(1,p.life*2); c.fillStyle=p.c; c.beginPath(); c.arc(p.x,p.y,p.r,0,Math.PI*2); c.fill(); });
+  // วงแหวน ประกาย และข้อความ
+  GH.rings=GH.rings.filter(r=>(r.life-=dt)>0); GH.rings.forEach(r=>{ c.globalAlpha=r.life*2; c.strokeStyle=r.c; c.lineWidth=4; c.beginPath(); c.arc(r.x,r.y,r.r+(0.45-r.life)*220,0,Math.PI*2); c.stroke(); });
+  GH.parts=GH.parts.filter(p=>(p.life-=dt)>0); GH.parts.forEach(p=>{ p.vy+=520*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; c.globalAlpha=Math.min(1,p.life*2); c.fillStyle=p.c;
+    if(p.star){ ghStar(c,p.x,p.y,p.r*1.8); } else { c.beginPath(); c.arc(p.x,p.y,p.r,0,Math.PI*2); c.fill(); } });
   GH.texts=GH.texts.filter(x=>(x.life-=dt)>0); GH.texts.forEach(x=>{ c.globalAlpha=Math.min(1,x.life*2.5); c.textAlign='center'; c.textBaseline='middle'; const fs=x.big?Math.min(54,W/9):Math.min(24,W/n/3.2+10);
-    c.font=`800 ${fs}px "Noto Sans Thai","Sarabun",sans-serif`; c.lineWidth=4; c.strokeStyle='rgba(0,0,0,.45)'; const yy=x.y-(x.big?0:(0.7-x.life)*40);
+    c.font=`800 ${fs}px "Noto Sans Thai","Sarabun",sans-serif`; c.lineWidth=4; c.strokeStyle='rgba(0,0,0,.45)'; const yy=x.y-(x.big?0:(0.75-x.life)*40);
     c.strokeText(x.txt,x.x,yy); c.fillStyle=x.c; c.fillText(x.txt,x.x,yy);
     if(x.sub){ c.font=`700 ${fs*0.7}px sans-serif`; c.fillStyle='#fff'; c.fillText(x.sub,x.x,yy+fs*0.9); } });
   c.globalAlpha=1;
@@ -4311,22 +4415,25 @@ function ghFrame(t){
   if(P.R){ const T0=P.T0, f=Math.max(0,Math.min(1,(t-T0)/((P.end-T0)||1))); ghProgI.style.width=(f*100).toFixed(1)+'%'; }
   else { const f=((t-P.T0)/(P.N*P.slotSec))%1; ghProgI.style.width=(Math.max(0,f)*100).toFixed(1)+'%'; }
 }
-function ghRound(c,x,y,w,h,r){ r=Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function ghDark(hex){ const n=parseInt(hex.slice(1),16), r=(n>>16)&255,g=(n>>8)&255,b=n&255, k=0.55; return `rgb(${r*k|0},${g*k|0},${b*k|0})`; }
+function ghStar(c,x,y,r){ c.beginPath(); for(let i=0;i<10;i++){ const an=-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.45:r; c.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr); } c.closePath(); c.fill(); }
 // หน้าสรุปผลเมื่อจบเพลง
 function ghEndShow(){
   const pct=P.total?Math.round(P.hit*100/P.total):0, grade=pct>=95?'S':pct>=85?'A':pct>=70?'B':pct>=50?'C':'D';
   const stars=pct>=90?5:pct>=75?4:pct>=60?3:pct>=40?2:1, key='ghBest:'+(P.songKey||'');
   const best=+store.get(key,0), rec=P.pts>best&&P.pts>0; if(rec) store.set(key,Math.round(P.pts));
   const fmt=n=>Math.round(n).toLocaleString('en-US'), jc=P.jc||{};
+  const isGame=!!P.gameMenu;
   ghEnd.innerHTML=`<div class="ghEb"><div class="ghGr g${grade}">${grade}</div><div class="ghSt">${'⭐'.repeat(stars)}</div>
     <div class="ghEp">${fmt(P.pts)} <small>${L('แต้ม','pts')}</small></div>${rec?`<div class="ghRec">🏅 ${L('สถิติใหม่ของคุณ!','New personal best!')}</div>`:best?`<div class="ghBest">${L('สถิติสูงสุด','Best')} ${fmt(best)}</div>`:''}
-    <div class="ghEs"><span>🎯 ${L('กดถูก','Hits')} <b>${P.hit}/${P.total}</b> (${pct}%)</span><span>🔥 ${L('คอมโบสูงสุด','Max combo')} <b>${P.maxc}</b></span></div>
+    <div class="ghEs"><span>🎯 ${L('กดถูก','Hits')} <b>${P.hit}/${P.total}</b> (${pct}%)</span><span>🔥 ${L('คอมโบสูงสุด','Max combo')} <b>${P.maxc}</b></span>${jc.hold?`<span>〰️ ${L('ค้างยาว','Holds')} <b>${jc.hold}</b></span>`:''}</div>
     <div class="ghEs sm"><span class="jp">${L(...JTXT.perf)} ${jc.perf||0}</span><span class="jg">${L(...JTXT.great)} ${jc.great||0}</span><span class="jd">${L(...JTXT.good)} ${jc.good||0}</span><span class="jm">${L(...JTXT.miss)} ${jc.miss||0}</span></div>
-    <div class="ghRank" id="ghRank">${ROOM.role==='member'?'⏳ '+L('รอผลอันดับจาก'+rw().lead+'…','Waiting for the ranking…'):''}</div>
-    <div class="ghEbtn">${ROOM.role?'':`<button type="button" class="btn" id="ghEAgain">↻ ${L('เล่นอีกครั้ง','Play again')}</button><button type="button" class="btn sec" id="ghEPick">🎵 ${L('เลือกเพลงอื่น','Choose a song')}</button>`}<button type="button" class="btn sec" id="ghEX">✕ ${L('ปิด','Close')}</button></div></div>`;
+    <div class="ghRank" id="ghRank">${ROOM.role==='member'?'⏳ '+L('รอผลอันดับจาก'+rw().lead+'…','Waiting for the ranking…'):isGame?(SCRIPT_URL&&user?'☁️ '+L('ส่งคะแนนเข้าอันดับรวมแล้ว','Score sent to the leaderboard'):''):''}</div>
+    <div class="ghEbtn">${ROOM.role?'':`<button type="button" class="btn" id="ghEAgain">↻ ${L('เล่นอีกครั้ง','Play again')}</button>${isGame?`<button type="button" class="btn sec" id="ghERank">🏆 ${L('ดูอันดับ','Leaderboard')}</button>`:''}<button type="button" class="btn sec" id="ghEPick">🎵 ${L('เลือกเพลงอื่น','Choose a song')}</button>`}<button type="button" class="btn sec" id="ghEX">✕ ${L('ปิด','Close')}</button></div></div>`;
   ghEnd.hidden=false;
-  const a=document.getElementById('ghEAgain'); if(a) a.onclick=()=>pAgain.onclick();
-  const s=document.getElementById('ghEPick'); if(s) s.onclick=()=>{ pracStop(); openPop('prac'); };
+  const a=document.getElementById('ghEAgain'); if(a) a.onclick=()=>{ if(isGame){ ghEnd.hidden=true; gameStart(); } else pAgain.onclick(); };
+  const rk=document.getElementById('ghERank'); if(rk) rk.onclick=()=>{ pracStop(); openPop('game'); gmBoard(true); };
+  const s=document.getElementById('ghEPick'); if(s) s.onclick=()=>{ pracStop(); openPop(isGame?'game':'prac'); };
   document.getElementById('ghEX').onclick=()=>{ if(ROOM.role==='member'){ ghEnd.hidden=true; ghHide(); memberWait(); return; } pStop.onclick(); };
 }
 // อันดับในห้องวง (สมาชิกได้รับจากผู้นำวงหลังจบเพลง)
@@ -4338,11 +4445,74 @@ function ghRankShow(d){
   pCnt.innerHTML=`<div>🏆<small>${html}</small></div>`; pCnt.classList.add('on');
 }
 ghX.onclick=()=>pStop.onclick();
-ghAgain.onclick=()=>pAgain.onclick();
+ghAgain.onclick=()=>{ if(P.gameMenu){ ghEnd.hidden=true; gameStart(); } else pAgain.onclick(); };
+
+// ---------- เมนูเกม: เลือกเพลง ความยาว ระดับความยาก · อันดับคะแนนสูงสุดของทุกบัญชี ----------
+const GM={lv:store.get('gmLv','normal'),len:store.get('gmLen','16')};
+function gmSongObj(){ return SONGS[+gmSong.value]; }
+function gmKey(){ const sg=gmSongObj(); return sg?pair(sg.name).split(' · ')[0]:''; }
+function gmLenName(v){ return v==='all'?L('ทั้งเพลง','Whole song'):L(v+' ห้องแรก','First '+v+' bars'); }
+function gmRender(){
+  gmLvBox.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.lv===GM.lv));
+  gmLenSel.value=GM.len;
+  const best=+store.get('ghBest:game|'+gmKey()+'|'+GM.len+'|'+GM.lv,0);
+  gmMine.innerHTML=best?`🏅 ${L('สถิติของฉัน (เพลงนี้ ระดับนี้)','My best (this song & level)')}: <b>${best.toLocaleString('en-US')}</b>`:L('ยังไม่มีสถิติของเพลงนี้ ลองเล่นเลย!','No record yet for this song — give it a go!');
+}
+function gameStart(){
+  const sg=gmSongObj(); if(!sg) return;
+  initAudio(); ctx.resume(); closePop(); if(window.PH) PH.on=false;
+  const lv=LEVELS[GM.lv]||LEVELS.normal, bx=parseSheet(sg.text), n=bx.length;
+  const range=GM.len==='all'||+GM.len>=n?null:[0,+GM.len-1];
+  const ttl='🎮 '+pair(sg.name).split(' · ')[0]+' · '+gmLenName(GM.len);
+  const songKey='game|'+gmKey()+'|'+GM.len+'|'+GM.lv;
+  pracRun({song:sg,tempo:lv.tempo,game:true,level:GM.lv,winK:lv.win,light:false,drum:true,countSound:true,rit:0,range,rounds:1,title:ttl,songKey,
+    mineFn:(a,e)=>lv.dens==='all'||!e||e.i%2===1,   // ง่าย: กดเฉพาะจังหวะที่ 2 และ 4 ของห้อง แอปเล่นตัวอื่นให้
+    autoFn:(a,e)=>true});
+  P.gameMenu=true;
+}
+// ส่งคะแนนเกมเข้าอันดับรวม (Apps Script แท็บ "คะแนนเกม")
+function gameSubmit(){
+  if(!P.gameMenu||!SCRIPT_URL||!user||!P.total) return;
+  const lv=LEVELS[GM.lv], pct=Math.round(P.hit*100/P.total);
+  const vals=[userKind(user), user.name, user.cls||'-', user.no||'-', user.school||'-', gmKey(), L(lv.th,lv.en)+'', gmLenName(GM.len), Math.round(P.pts), pct, P.maxc, GM.lv, ...nameParts(user)];
+  const url=SCRIPT_URL+'?k=game'+vals.map((v,i)=>'&v'+(i+1)+'='+encodeURIComponent(v==null||v===''?'-':String(v))).join('');
+  try{ fetch(url,{mode:'no-cors',keepalive:true}).catch(()=>{}); }catch(_){}
+  GM.dirty=true;
+}
+// อันดับรวมจากทุกบัญชี (JSONP) · tab: this = เพลงนี้ระดับนี้ · all = รวมทุกเพลง
+function gmBoard(force){
+  const tab=GM.tab||'this', song=tab==='all'?'*':gmKey(), lv=tab==='all'?'*':GM.lv, key=song+'|'+lv;
+  gmTabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  gmTop.innerHTML=`<div class="gmLoad">⏳ ${L('กำลังโหลดอันดับ…','Loading…')}</div>`;
+  if(!SCRIPT_URL){ gmTop.innerHTML=''; return; }
+  const cb='__aklTop'+Date.now();
+  window[cb]=j=>{ delete window[cb]; gmTopShow(j,tab); };
+  const sc=document.createElement('script'); sc.src=SCRIPT_URL+'?k=top&song='+encodeURIComponent(song)+'&lv='+encodeURIComponent(lv)+'&callback='+cb+(force||GM.dirty?'&fresh=1':'')+'&t='+Date.now();
+  sc.onerror=()=>{ gmTop.innerHTML=`<div class="gmLoad">${L('โหลดอันดับรวมไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต','Could not load the leaderboard — check the internet')}</div>`; };
+  sc.onload=()=>{ sc.remove(); setTimeout(()=>{ if(window[cb]){ delete window[cb]; gmTop.innerHTML=`<div class="gmLoad">${L('อันดับรวมยังไม่เปิดใช้ (ผู้ดูแลต้องอัปเดต Apps Script)','The shared leaderboard is not set up yet (the Apps Script needs updating)')}</div>`; } },300); };
+  document.head.appendChild(sc); GM.dirty=false;
+}
+function gmTopShow(j,tab){
+  const list=(j&&j.top)||[], md=i=>['🥇','🥈','🥉'][i]||(i+1), fmt=n=>Math.round(+n||0).toLocaleString('en-US'), me=user?(dispName(user)||'')+'|'+(user.cls||''):'';
+  if(!list.length){ gmTop.innerHTML=`<div class="gmLoad">${L('ยังไม่มีใครเล่น เป็นคนแรกเลย!','Nobody has played yet — be the first!')}</div>`; return; }
+  gmTop.innerHTML=`<table class="gmT"><tr><th>#</th><th>${L('ชื่อ','Name')}</th><th>${L('ชั้น/สังกัด','Class')}</th><th>${tab==='all'?L('แต้มรวม','Total'):L('แต้ม','Points')}</th>${tab==='all'?`<th>${L('เพลง','Songs')}</th>`:`<th>%</th><th>🔥</th>`}</tr>`+
+    list.map((x,i)=>`<tr class="${i<3?'t'+(i+1):''}${me&&(x.n+'|'+(x.c||''))===me?' me':''}"><td>${md(i)}</td><td>${esc(x.n)}</td><td>${esc(x.c||'')}</td><td><b>${fmt(x.pts)}</b></td>${tab==='all'?`<td>${x.songs||''}</td>`:`<td>${x.pct!=null?x.pct+'%':''}</td><td>${x.maxc||''}</td>`}</tr>`).join('')+`</table>`+
+    (j.me?`<div class="gmMe">${L('อันดับของคุณ','Your rank')}: <b>${j.me.rank}</b> · ${fmt(j.me.pts)}</div>`:'');
+}
+fillSongs(gmSong);
+gmSong.value=store.get('gmSong',gmSong.options[0]&&gmSong.options[0].value); if(!gmSong.value&&gmSong.options[0]) gmSong.value=gmSong.options[0].value;
+gmSong.onchange=()=>{ store.set('gmSong',gmSong.value); gmRender(); if(!gmBoardBox.hidden) gmBoard(); };
+gmLvBox.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; GM.lv=b.dataset.lv; store.set('gmLv',GM.lv); gmRender(); if(!gmBoardBox.hidden&&GM.tab!=='all') gmBoard(); };
+gmLenSel.onchange=()=>{ GM.len=gmLenSel.value; store.set('gmLen',GM.len); gmRender(); };
+gmGo.onclick=gameStart;
+gmTabs.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; GM.tab=b.dataset.t; gmBoard(); };
+gmShowBoard.onclick=()=>{ gmBoardBox.hidden=!gmBoardBox.hidden; if(!gmBoardBox.hidden) gmBoard(); };
+gmRender();
+
 
 pStart.onclick=()=>pracStart();
 pGame.checked=store.get('pGame',true); pGame.onchange=()=>store.set('pGame',pGame.checked);
-document.querySelectorAll('.qGame').forEach(b=>b.addEventListener('click',()=>{ if(!pGame.checked){ pGame.checked=true; store.set('pGame',true); } if(b.dataset.go) goPlay.click(); setTimeout(()=>openPop('prac'),b.dataset.go?250:0); }));
+document.querySelectorAll('.qGame').forEach(b=>b.addEventListener('click',()=>{ if(!pGame.checked){ pGame.checked=true; store.set('pGame',true); } if(b.dataset.go) goPlay.click(); const band=playMode==='band'||b.dataset.go; setTimeout(()=>openPop(band?'prac':'game'),b.dataset.go?250:0); }));   // เล่นคนเดียว → เมนูเกม · เล่นเป็นวง → ฝึกซ้อมแบบเกมด้วย 2 เสียงที่ถือ
 document.querySelectorAll('.langSw button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{ try{ fillPSec(); }catch(e){} },0)));
 pAgain.onclick=()=>{ if(window.PH&&PH.on){ clearTimeout(P.loopT); phRun(PH.idx,1); return; } if(ROOM.role) return; clearTimeout(P.loopT); pracStart(); };
 pStop.onclick=()=>{ if(window.PH) PH.on=false; if(ROOM.role==='member'){ roomLeave(); return; } if(ROOM.role==='host'){ roomStopAll(); return; } pracStop(); };
@@ -4354,9 +4524,9 @@ function demoAt(){ initAudio(); ctx.resume(); loadAngklung(); loadSamples(); if(
 const SYMS=[
   {v:()=>[0,1,2,3,4,5,6].map(nsp).join(''),t:['ตัวโน้ต 7 เสียง','The 7 notes'],d:['ด ร ม ฟ ซ ล ท (โด เร มี ฟา ซอล ลา ที) แต่ละเสียงมีสีประจำ ตรงกับสีบนปุ่มอังกะลุงในแอป','ด ร ม ฟ ซ ล ท (do re mi fa sol la ti), each with its own colour — matching the keys in the app'],
    play:()=>{ const t=demoAt(), g=0.42; [0,1,2,3,4,5,6,7].forEach((st,k)=>lisVoice(st,t+k*g,t+k*g+g*0.9,1)); }},
-  {v:()=>nsp(0)+' → '+nsp(-7),t:['จุดใต้ตัวโน้ต = เสียงต่ำ','Dot below = low'],d:['ตัวโน้ตที่มีจุดอยู่ข้างล่าง เป็นเสียงต่ำลงหนึ่งช่วงเสียง (ทบต่ำ)','A dot under a note means the same note one octave lower'],
+  {v:()=>nsp(0)+' → '+nsp(-7),t:['จุดใต้ตัวโน้ต = ตัวใหญ่','Dot below = large'],d:['ตัวโน้ตที่มีจุดอยู่ข้างล่าง คืออังกะลุงตัวใหญ่ เสียงต่ำลงหนึ่งช่วงเสียง (ทบต่ำ) ใช้บอกช่วงเสียงในวรรคล้อ-รับ โน้ตเพลงทั่วไปไม่ใส่จุดเพราะอังกะลุงบรรเลงพร้อมกันทุกช่วงเสียง','A dot under a note means the same note one octave lower'],
    play:()=>{ const t=demoAt(); lisVoice(0,t,t+0.6,1); lisVoice(-7,t+0.75,t+1.5,1); }},
-  {v:()=>nsp(0)+' → '+nsp(7),t:['จุดบนตัวโน้ต = เสียงสูง','Dot above = high'],d:['ตัวโน้ตที่มีจุดอยู่ข้างบน เป็นเสียงสูงขึ้นหนึ่งช่วงเสียง (ทบสูง)','A dot above a note means the same note one octave higher'],
+  {v:()=>nsp(0)+' → '+nsp(7),t:['จุดบนตัวโน้ต = ตัวเล็ก','Dot above = small'],d:['ตัวโน้ตที่มีจุดอยู่ข้างบน คืออังกะลุงตัวเล็ก เสียงสูงขึ้นหนึ่งช่วงเสียง (ทบสูง) ใช้บอกช่วงเสียงในวรรคล้อ-รับ','A dot above a note means the same note one octave higher'],
    play:()=>{ const t=demoAt(); lisVoice(0,t,t+0.6,1); lisVoice(7,t+0.75,t+1.5,1); }},
   {v:()=>'<span style="font-size:2.4rem;color:#0d3b66">-</span>',t:['ขีด - = จังหวะว่าง','Dash = rest'],d:['ช่องที่เป็นขีด ไม่ต้องบรรเลง ปล่อยให้จังหวะผ่านไป แต่ยังนับจังหวะต่อเนื่อง','A dash is a silent beat — keep counting but do not play'],
    play:()=>{ const t=demoAt(), g=0.5; [null,0,null,1,null,2,null,3].forEach((st,k)=>{ if(st!=null) lisVoice(st,t+k*g,t+k*g+g*0.9,1); }); }},
@@ -4367,10 +4537,10 @@ const SYMS=[
    play:()=>{ const t=demoAt()+0.3; lisOrn([0,1],t,0.5,1,'sabat'); lisVoice(2,t,t+0.6,1); }},
   {v:()=>`<span class="symArcW sadoh">${nsp(0)}${nsp(0)}${nsp(0)}</span>`,t:['⌒ สะเดาะ','⌒ Sado (repeat)'],d:['เส้นโค้งคร่อมโน้ตเสียงเดียวกัน ตีเสียงเดิมซ้ำเร็ว ๆ แล้วตกตรงจังหวะ','An arc over the same note: repeat it rapidly, landing on the beat'],
    play:()=>{ const t=demoAt()+0.3; lisOrn([0,0],t,0.5,1,'sadoh'); lisVoice(0,t,t+0.6,1); }},
-  {v:()=>`<span class="symTag">ล้อ</span>(${nsp(4)}${nsp(5)}) <span class="symTag rap">รับ</span>${nsp(4)}${nsp(5)}`,t:['( ) ล้อ · รับ','( ) Lo · Rap'],d:['วงเล็บ = วรรคล้อ เครื่องนำบรรเลงเสียงสูง ห้องถัดไปที่เขียนตามปกติ = วรรครับ เครื่องตามบรรเลงเสียงต่ำ (มีคำว่า ล้อ / รับ ตัวเล็กกำกับ)','Brackets mark the lo phrase (leaders, high); the following boxes written normally are the rap reply (followers, low)'],
+  {v:()=>`<span class="symTag">ล้อ</span>(${nsp(4)}${nsp(5)}) <span class="symTag rap">รับ</span>${nsp(4)}${nsp(5)}`,t:['( ) ล้อ · รับ','( ) Lo · Rap'],d:['วงเล็บ = วรรคล้อ เครื่องนำบรรเลงด้วยอังกะลุงตัวเล็ก ห้องถัดไปที่เขียนตามปกติ = วรรครับ เครื่องตามบรรเลงด้วยอังกะลุงตัวใหญ่ (มีคำว่า ล้อ / รับ ตัวเล็กกำกับ)','Brackets mark the lo phrase (leaders, high); the following boxes written normally are the rap reply (followers, low)'],
    play:()=>{ const t=demoAt(), g=0.42; [8,9,10,11].forEach((st,k)=>lisVoice(st,t+k*g,t+k*g+g*0.9,1)); [1,2,3,4].forEach((st,k)=>lisVoice(st-7,t+(k+5)*g,t+(k+5)*g+g*0.9,1)); }},
   {v:()=>'<span style="font-size:1.4rem;color:#0d3b66">กลับต้น</span>',t:['กลับต้น','Klap Ton (back to the start)'],d:['บรรเลงย้อนกลับไปตั้งแต่ต้นท่อนอีกครั้ง แอปเขียนโน้ตที่บรรเลงซ้ำออกมาให้ครบตามแบบแผนไทย','Go back and play from the start of the section again — the app writes the repeat out in full'],play:null},
-  {v:()=>'<span style="font-size:1.4rem;color:#0d3b66">เลื่อม</span>',t:['เลื่อม','Lueam'],d:['เครื่องนำบรรเลงเสียงสูง เครื่องตามบรรเลงเสียงต่ำตามหลัง 1 จังหวะ ฟังเหลื่อมกันเป็นคลื่น','Leaders play high and followers play low one beat later, overlapping like waves'],
+  {v:()=>'<span style="font-size:1.4rem;color:#0d3b66">เลื่อม</span>',t:['เลื่อม','Lueam'],d:['เครื่องนำบรรเลงด้วยอังกะลุงตัวเล็ก เครื่องตามบรรเลงด้วยตัวใหญ่ตามหลัง 1 จังหวะ ฟังเหลื่อมกันเป็นคลื่น','Leaders play high and followers play low one beat later, overlapping like waves'],
    play:()=>{ const t=demoAt(), g=0.45; [7,8,9,10].forEach((st,k)=>{ lisVoice(st,t+k*g,t+k*g+g*0.9,1); lisVoice(st-14,t+(k+1)*g,t+(k+1)*g+g*0.9,0.85); }); }},
   {v:()=>'<span style="color:#0d3b66">●</span> <span style="color:#d63e22">✕</span>',t:['ฉิ่ง ● · ฉับ ✕','Ching ● · Chap ✕'],d:['ฉิ่ง = ตีเปิด เสียงกังวาน · ฉับ = ตีปิด เสียงสั้น ตรงจังหวะหนัก ใช้ควบคุมจังหวะของทั้งวง','Ching = open, ringing stroke · Chap = closed, short stroke on the strong beat — it keeps the whole band in time'],
    play:()=>{ const t=demoAt(); [0,1,2,3].forEach(k=>chingHit(k%2===0,t+k*0.8)); }},
@@ -4502,8 +4672,10 @@ document.querySelectorAll('.langSw button').forEach(b=>b.addEventListener('click
 
 // ---------- มีอะไรใหม่ (แจ้งเตือนเมื่อแอปอัปเดต) ----------
 // เพิ่มรายการใหม่ไว้บนสุดทุกครั้งที่อัปเดตแอป และเปลี่ยน APP_VER ให้ตรงกับรายการบนสุด
-const APP_VER='2026.12.03c';
+const APP_VER='2026.12.04';
 const CHANGELOG=[
+  {v:'2026.12.04',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['🎮 <b>เมนูเกมอังกะลุง</b> แยกจากฝึกซ้อม: เลือกเพลง ความยาว และ<b>ระดับ ง่าย · ปานกลาง · ยาก</b> · <b>🏆 อันดับคะแนนสูงสุดของทุกคนที่เล่น</b> (เพลงนี้ระดับนี้ และรวมทุกเพลง)','เกม: ตัวโน้ตเป็น<b>วงกลมอัญมณี</b> · <b>เสียงยาวเป็นแถบสียาวให้กดค้าง</b> ได้โบนัส · กดแล้วดังพร้อมกันทั้งตัวใหญ่และตัวกลางแบบวง 28 ตับ · ช่องโน้ต 7 เสียง ด ร ม ฟ ซ ล ท','🎧 ฟังเพลง: โน้ตห่าง<b>เขย่าค้างจนถึงโน้ตตัวถัดไป</b> · เสียงชื่อเดียวกันดังพร้อมกันทั้งวง 28 ตับ (ยกเว้นวรรคล้อ-รับ)','โน้ตเพลง<b>ไม่ใส่จุดสูง–ต่ำ</b> ยกเว้นวรรคล้อ-รับ · เรียกอังกะลุงว่า <b>ตัวใหญ่ · ตัวกลาง · ตัวเล็ก</b> ทุกเสียง · โหมดเล่นคนเดียวใช้อังกะลุง 1 ชุด 14 ตับ','📘 คู่มือเพิ่มหัวข้อ <b>นิยามศัพท์และสัญลักษณ์</b> · 🎬 <b>คลิปแนะนำการใช้งาน</b> และ 🧭 ทัวร์แนะนำบนหน้าจอ','📥 นำเข้าโน้ตเสถียรขึ้น: ระบบอ่านไฟล์อยู่ในแอปเอง (ไม่ต้องพึ่งเว็บอื่น) อ่านรูป PDF Word Excel CSV ข้อความ ได้จริง · เพิ่ม <b>📋 วางโน้ต</b> คัดลอกข้อความมาวางได้เลย'],
+   en:['🎮 <b>Angklung game menu</b>: pick a song, length and <b>Easy · Normal · Hard</b> · <b>🏆 shared leaderboard</b> for everyone who plays (this song & level, and all songs)','Game: <b>round gem notes</b> · <b>long notes are long bars to hold</b> for a bonus · every key sounds the large and middle angklungs together (28-angklung band) · 7 lanes ด ร ม ฟ ซ ล ท','🎧 Listen: <b>a note keeps shaking until the next one</b> · same-named notes sound across the 28-angklung band (except lo-rap)','Song notation has <b>no range dots</b> except in lo-rap · angklungs are named <b>large · middle · small</b> · solo mode uses one set of 14','📘 Guide adds a <b>Glossary &amp; symbols</b> section · 🎬 <b>intro video</b> and 🧭 on-screen tour','📥 Import is more reliable: the file readers now ship with the app; photos, PDF, Word, Excel, CSV and text all work · new <b>📋 Paste notes</b>']},
   {v:'2026.12.03c',d:['3 ธ.ค. 2569','3 Dec 2026'],th:['🎮 <b>ฝึกซ้อมแบบเกม</b>: ตัวโน้ตสีสดใสไหลลงมาตามช่อง กดปุ่มอังกะลุงด้านล่างให้ตรงเส้น (ปุ่มมีเฉพาะเสียงที่ใช้ในเพลง) · กล่องคะแนน เยี่ยม 100 · ดีมาก 80 · ดี 50 แต้ม · <b>กดถูกต่อเนื่องทุก 5 ตัว ตัวคูณเพิ่ม x2 x3 … ถึง x8</b> พลาดหรือกดผิดเริ่มนับใหม่ · จบเพลงแสดงเกรด ดาว คอมโบสูงสุด และสถิติสูงสุดของตัวเอง','โหมดเล่นคนเดียวและเล่นเป็นวงมีปุ่ม 🎮 <b>เลือกเพลงบรรเลง</b>','👥 ห้องวง: คะแนนแบบตัวคูณคอมโบ · จบเพลงแล้ว'+'เครื่องผู้นำวงแสดง <b>🏆 อันดับคะแนน</b> (แท่นรางวัล 1–3 และตารางทุกคน) สมาชิกเห็นอันดับของตัวเองบนจอ · ไฟล์คะแนนมีคอลัมน์แต้มและคอมโบสูงสุด'],
    en:['🎮 <b>Game-style practice</b>: colourful notes fall down their lanes — hit the angklung keys at the line (only the notes used in the song) · score box: Perfect 100 · Great 80 · Good 50 · <b>every 5 hits in a row raise the multiplier x2 x3 … up to x8</b>; a miss or wrong key resets it · the end screen shows grade, stars, max combo and your personal best','Solo and band modes now have a 🎮 <b>Play a song</b> button','👥 Band room: combo-multiplier scoring · after the song the leader’s device shows a <b>🏆 leaderboard</b> (podium 1–3 and a full table) and each member sees their own rank · the score file adds points and max combo']},
   {v:'2026.12.03b',d:['3 ธ.ค. 2569','3 Dec 2026'],th:['เล่นคนเดียว: กลับเป็นแบบเดิม อังกะลุง 2 แถว แถวละ 8 ตัว'],
@@ -4654,7 +4826,7 @@ async function needQR(){ if(!window.QRCode) await loadScript(['https://cdnjs.clo
 function peerOpts(){ let q; try{ q=new URLSearchParams(location.search); }catch(e){ return {debug:0}; } const h=q.get('peerhost');
   return h?{host:h,port:+(q.get('peerport')||9000),path:'/',secure:false,debug:0,config:{iceServers:[]}}:{debug:0}; }
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const noteName=i=>L(AK[i].n,AK[i].e)+(AK[i].oct===-1?L(' ต่ำ',' low'):AK[i].oct===1?L(' สูง',' high'):'');
+const noteName=i=>L(AK[i].n+' '+AK[i].octName,AK[i].e+' '+AK[i].octEn);
 
 // คำเรียกในห้องวง: ใช้คำกลางทุกโหมด เพราะผู้เปิดห้องอาจเป็นครู นักเรียนที่ซ้อมรวมกันเอง หรือบุคคลทั่วไป
 // ผู้นำวง = ผู้เปิดห้อง (ควบคุมวงได้คนเดียว) · สมาชิก = ผู้ที่เข้าร่วมวง
@@ -5184,24 +5356,36 @@ function lineBoxes(line,isDrum){
   const out=[];
   const pushBox=toks=>{ if(!toks.length) return; if(toks.every(x=>x==='-') && toks.length<2) return;
     while(toks.length<4) toks.unshift('-'); out.push(toks.slice(0,4).join('')); };
-  if(parts){ parts.forEach(p=>{ const t=(p.match(tokRe)||[]); if(t.length) pushBox(t); }); }
+  if(parts){ parts.forEach(p=>{ const t=(p.match(tokRe)||[]); for(let i=0;i<t.length;i+=4) pushBox(t.slice(i,i+4)); }); }   // ช่องที่มีมากกว่า 4 ตัว แบ่งเป็นหลายห้อง
   else { const t=line.match(tokRe)||[]; if(t.filter(x=>x!=='-').length<1 && t.length<4) return out; for(let i=0;i<t.length;i+=4) pushBox(t.slice(i,i+4)); }
   return isDrum? out : out;
 }
 // ---- อ่านไฟล์ ----
 function impProgress(msg,p){ impMsg.innerHTML=`<div class="rStat">${msg}${p!=null?`<div class="impBar"><i style="width:${Math.round(p*100)}%"></i></div>`:''}</div>`; }
 function impError(msg){ impMsg.innerHTML=`<div class="rStat err">${msg}</div>`; }
+// ไลบรารีอ่านไฟล์เก็บไว้ในเว็บแอปเอง (โฟลเดอร์ lib/) ไม่ต้องพึ่งเว็บภายนอก · ถ้าโหลดไม่ได้จึงใช้ CDN สำรอง
+const LIB=new URL('lib/',location.href).href;
+const libSrc=(f,...cdn)=>(STANDALONE?[LIB+f]:[]).concat(cdn);
+const withTimeout=(p,ms,msg)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(msg||'timeout')),ms))]);
+async function ocrWorker(local){
+  const lg=m=>{ if(m.status==='recognizing text') impProgress(L('กำลังอ่านโน้ตจากภาพ…','Reading the image…'),0.3+0.7*m.progress);
+    else if(/load|initiali/.test(m.status||'')) impProgress(L('กำลังเตรียมระบบอ่านภาษาไทย…','Preparing the Thai reader…'),0.08+0.2*(m.progress||0)); };
+  return local ? Tesseract.createWorker('tha',1,{workerPath:LIB+'worker.min.js',corePath:LIB+'tess-core/',langPath:LIB+'tha',logger:lg})
+               : Tesseract.createWorker('tha',1,{langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/tha/4.0.0_best_int',logger:lg});
+}
 async function readImage(fileOrCanvas){
   impProgress(L('กำลังเตรียมระบบอ่านภาษาไทย (ครั้งแรกใช้เวลาสักครู่)…','Loading the Thai reader (first time takes a moment)…'),0.05);
-  await loadScript(['https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js','https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js']);
+  if(!window.Tesseract) await loadScript(libSrc('tesseract.min.js','https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js','https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js'));
   const canvas=fileOrCanvas instanceof HTMLCanvasElement? fileOrCanvas : await imageToCanvas(fileOrCanvas);
   prepCanvas(canvas);
-  const worker=await Tesseract.createWorker('tha',1,{langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/tha/4.0.0_best_int',
-    logger:m=>{ if(m.status==='recognizing text') impProgress(L('กำลังอ่านโน้ตจากภาพ…','Reading the image…'),0.3+0.7*m.progress); }});
-  await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
-  const {data}=await worker.recognize(canvas); await worker.terminate();
-  return data.text;
+  let worker; try{ worker=await withTimeout(ocrWorker(STANDALONE),60000,'ocr-load'); }catch(e){ worker=await withTimeout(ocrWorker(false),60000,'ocr-load'); }
+  try{ await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
+    const {data}=await withTimeout(worker.recognize(canvas),120000,'ocr-timeout'); return data.text; }
+  finally{ try{ await worker.terminate(); }catch(e){} }
 }
+// อ่านไฟล์ข้อความภาษาไทย: UTF-8 ก่อน ถ้าอ่านไม่ออก (ไฟล์เก่าจาก Windows) ใช้รหัสไทย TIS-620
+async function readTextFile(file){ const buf=await file.arrayBuffer(); let t=new TextDecoder('utf-8').decode(buf);
+  if((t.match(/\uFFFD/g)||[]).length>2){ try{ t=new TextDecoder('windows-874').decode(buf); }catch(e){} } return t.replace(/^\uFEFF/,''); }
 function imageToCanvas(file){ return new Promise((res,rej)=>{ const url=URL.createObjectURL(file), im=new Image();
   im.onload=()=>{ const sc=Math.min(3,Math.max(1,2200/Math.max(im.width,im.height))); const c=document.createElement('canvas'); c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc);
     const g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c); };
@@ -5214,8 +5398,8 @@ function prepCanvas(c){ const g=c.getContext('2d'), d=g.getImageData(0,0,c.width
   for(let i=0;i<p.length;i+=4){ const v=p[i]>th?255:0; p[i]=p[i+1]=p[i+2]=v; } g.putImageData(d,0,0); }
 async function readPDF(file){
   impProgress(L('กำลังเปิด PDF…','Opening PDF…'),0.05);
-  await loadScript(['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js']);
-  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  if(!window.pdfjsLib) await loadScript(libSrc('pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'));
+  pdfjsLib.GlobalWorkerOptions.workerSrc=STANDALONE?LIB+'pdf.worker.min.js':'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise; let all='';
   for(let i=1;i<=Math.min(pdf.numPages,10);i++){
     const pg=await pdf.getPage(i), tc=await pg.getTextContent();
@@ -5230,29 +5414,40 @@ async function readPDF(file){
   return all;
 }
 async function readDocx(file){ impProgress(L('กำลังอ่านไฟล์ Word…','Reading Word file…'),0.3);
-  await loadScript(['https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js']);
+  if(!window.mammoth) await loadScript(libSrc('mammoth.browser.min.js','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js'));
   const r=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});
   // ตาราง: แต่ละแถวเป็นหนึ่งบรรทัด ช่องคั่นด้วย |
   const div=document.createElement('div'); div.innerHTML=r.value; let out=[];
   div.childNodes.forEach(n=>{ if(n.tagName==='TABLE'){ n.querySelectorAll('tr').forEach(tr=>out.push([...tr.children].map(td=>td.textContent.trim()).join(' | '))); } else out.push(n.textContent); });
   return out.join('\n'); }
 async function readSheet(file){ impProgress(L('กำลังอ่านไฟล์ตาราง…','Reading spreadsheet…'),0.3);
-  await loadScript(['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js']);
-  const wb=XLSX.read(await file.arrayBuffer()); let out=[];
+  if(/\.csv$/i.test(file.name||'')) return (await readTextFile(file)).split('\n').map(r=>r.split(/[,;\t]/).map(x=>x.replace(/^"|"$/g,'').trim()).filter(Boolean).join(' | ')).join('\n');
+  if(!window.XLSX) await loadScript(libSrc('xlsx.full.min.js','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'));
+  const wb=XLSX.read(new Uint8Array(await file.arrayBuffer()),{type:'array'}); let out=[];
   wb.SheetNames.forEach(n=>{ XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,blankrows:false}).forEach(r=>out.push(r.filter(x=>x!=null&&x!=='').join(' | '))); });
   return out.join('\n'); }
+let impBusy=false;
 async function impFile(file){
-  if(!file) return; impItems.innerHTML='';
-  const nm=(file.name||'').toLowerCase();
+  if(!file) return; if(impBusy){ impError(L('กำลังอ่านไฟล์ก่อนหน้าอยู่ รอสักครู่','Still reading the previous file — please wait')); return; }
+  impItems.innerHTML='';
+  const nm=(file.name||'').toLowerCase(), isImg=(file.type||'').startsWith('image/')||/\.(jpe?g|png|webp|heic|heif|bmp|gif)$/.test(nm);
+  if(file.size>25*1024*1024){ impError(L('ไฟล์ใหญ่เกิน 25 MB ลองลดขนาดหรือถ่ายรูปใหม่','The file is over 25 MB — try a smaller file')); return; }
+  if(/\.doc$/.test(nm)){ impError(L('ไฟล์ Word รุ่นเก่า (.doc) อ่านไม่ได้ ให้เปิดใน Word แล้วบันทึกเป็น .docx หรือคัดลอกโน้ตมาวางในช่อง 📋 วางโน้ต','Old Word files (.doc) cannot be read — save as .docx, or copy the notes into 📋 Paste notes')); return; }
+  if(/\.(heic|heif)$/.test(nm)){ impError(L('รูปแบบ HEIC อ่านไม่ได้ในเบราว์เซอร์นี้ ให้ใช้ปุ่ม 📷 ถ่ายรูปโน้ต หรือส่งออกรูปเป็น JPG','HEIC images cannot be read here — use 📷 Take photo, or export as JPG')); return; }
+  impBusy=true; impCam.disabled=impFileBtn.disabled=true;
   try{
     let text='';
-    if(file.type.startsWith('image/')) text=await readImage(file);
+    if(isImg) text=await readImage(file);
     else if(nm.endsWith('.pdf')) text=await readPDF(file);
     else if(nm.endsWith('.docx')) text=await readDocx(file);
     else if(/\.(xlsx|xls|csv)$/.test(nm)) text=await readSheet(file);
-    else text=await file.text();
+    else text=await readTextFile(file);
     impShow(text, file.name.replace(/\.[^.]+$/,''));
-  }catch(e){ impError(L('อ่านไฟล์ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต หรือลองไฟล์อื่น','Could not read the file — check the internet or try another file')+` (${esc(e.message||e)})`); }
+  }catch(e){ const m=String(e&&e.message||e);
+    impError((/load/.test(m)?L('โหลดระบบอ่านไฟล์ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต แล้วลองใหม่','Could not load the file reader — check the internet and try again')
+      :/timeout/.test(m)?L('อ่านภาพนานเกินไป ลองครอปเฉพาะส่วนโน้ต หรือถ่ายให้ชัดขึ้น','Reading took too long — crop to the notation or take a clearer photo')
+      :L('อ่านไฟล์ไม่สำเร็จ ลองไฟล์อื่น หรือใช้ 📋 วางโน้ต / ✏️ พิมพ์โน้ตเอง','Could not read the file — try another file, or use 📋 Paste notes / ✏️ Type it myself'))+` <small>(${esc(m)})</small>`); }
+  finally{ impBusy=false; if(STANDALONE){ impCam.disabled=impFileBtn.disabled=false; } }
 }
 function impShow(text,fallbackName){
   let items=parseImport(text);
@@ -5301,7 +5496,7 @@ function impEditor(it){
   return d;
 }
 function rebuildSongOpts(){
-  ['phSong','rdSong'].forEach(id=>{ const el=document.getElementById(id); if(!el) return; const v=el.value; el.innerHTML=''; fillSongs(el); el.value=v; if(!el.value&&el.options[0]) el.value=el.options[0].value; });
+  ['phSong','rdSong','lisSong','gmSong'].forEach(id=>{ const el=document.getElementById(id); if(!el) return; const v=el.value; el.innerHTML=''; fillSongs(el); el.value=v; if(!el.value&&el.options[0]) el.value=el.options[0].value; });
   [songSel,pSong].forEach(sel=>{ const v=sel.value; sel.innerHTML='';
     fillSongs(sel);
     const o=document.createElement('option'); o.value='own'; o.textContent='✏️ '+L('โน้ตที่พิมพ์เอง','My notation'); sel.appendChild(o);
@@ -5331,13 +5526,61 @@ function impLib(){
 }
 const impLibEl=()=>document.getElementById('impLib');
 if(!STANDALONE){ impNo.hidden=false; impNo.innerHTML=`${L('การถ่ายรูปและอ่านไฟล์ใช้ได้ในเว็บแอป','Photo & file import works in the web app')} — <a href="${WEBAPP_URL}" target="_blank" rel="noopener">${L('เปิดเว็บแอป','open the web app')}</a> · ${L('ที่นี่ยังพิมพ์โน้ตเองได้','you can still type notation here')}`;
-  impCam.disabled=true; impFileBtn.disabled=true; impCam.style.opacity=impFileBtn.style.opacity=.45; }
+  impCam.disabled=true; impFileBtn.disabled=true; impCam.style.opacity=impFileBtn.style.opacity=.45; impNo.innerHTML+=' · '+L('หรือใช้ 📋 วางโน้ต','or use 📋 Paste notes'); }
 impCam.onclick=()=>impCamIn.click(); impFileBtn.onclick=()=>impFileIn.click();
 impCamIn.onchange=()=>{ impFile(impCamIn.files[0]); impCamIn.value=''; };
 impFileIn.onchange=()=>{ impFile(impFileIn.files[0]); impFileIn.value=''; };
+impPaste.onclick=()=>{ impPasteBox.hidden=!impPasteBox.hidden; if(!impPasteBox.hidden) impPasteTa.focus(); };
+impPasteGo.onclick=()=>{ const t=impPasteTa.value.trim(); if(!t){ impError(L('ยังไม่ได้วางข้อความ','Nothing pasted yet')); return; } impShow(t,L('โน้ตที่วาง','Pasted notes')); };
 impBlank.onclick=()=>{ impMsg.innerHTML=''; impItems.innerHTML=''; impItems.appendChild(impEditor({type:'song',name:L('เพลงใหม่','New song'),boxes:['----','---ล','--ซล','ดํรํ-ดํ']})); };
 impLib();
 
+// ---------- ทัวร์แนะนำการใช้งาน (ครั้งแรกที่เข้าหน้าเล่น และเปิดซ้ำได้จากคู่มือ) ----------
+const TOUR_STEPS=[
+  {sel:()=>playMode==='band'?document.querySelector('#stage .ak'):document.querySelector('#solo .ak'),th:'กดที่ <b>รูปอังกะลุง</b> = เขย่า · แตะเร็ว = เสียงสั้น · กดค้าง = เสียงยาว · กดที่ <b>ชื่อโน้ต 🤫</b> = เสียงกระซิบ',en:'Press the <b>angklung picture</b> to shake — tap for short, hold for long · press the <b>note name 🤫</b> to whisper'},
+  {sel:()=>[...document.querySelectorAll('.akLv')].find(e=>e.offsetParent),th:'ระดับเสียงอังกะลุง <b>เบา · กลาง · ดัง</b> กดเปลี่ยนได้ทุกเมื่อ',en:'Angklung volume <b>soft · medium · loud</b> — change it any time'},
+  {sel:()=>document.getElementById('qPlay')&&document.getElementById('qPlay').offsetParent?document.getElementById('qPlay'):null,th:'แถบจังหวะ: เลือกหน้าทับ กด ▶ ให้กลองแขกและฉิ่งตีประกอบ · 🐢 ทอดจบ',en:'Rhythm bar: choose a na thap, ▶ starts Klong Khaek & Ching · 🐢 slows to the end'},
+  {sel:()=>[...document.querySelectorAll('.qGame')].find(e=>e.offsetParent),th:'🎮 <b>เกมอังกะลุง</b> เลือกเพลง เลือกระดับง่าย–ยาก ตัวโน้ตไหลลงมาให้กด เก็บคะแนนแข่งกับเพื่อน',en:'🎮 <b>Angklung game</b>: pick a song and level, hit the falling notes and compete with friends'},
+  {sel:()=>document.getElementById('menuFab'),th:'ปุ่ม <b>☰</b> = เมนูทั้งหมด: ฟังเพลง ฝึกซ้อม ห้องวง นำเข้าโน้ต คู่มือ และ <b>คลิปแนะนำการใช้งาน</b>',en:'<b>☰</b> opens everything: listen, practice, band room, import, guide and the <b>intro video</b>'}
+];
+function tourStart(force){
+  if(!force && store.get('tourDone',false)) return;
+  const steps=TOUR_STEPS.filter(s=>{ const el=s.sel(); return el&&el.offsetParent!==null; }); if(!steps.length) return;
+  let k=0; const ov=document.createElement('div'); ov.className='tourOv'; ov.innerHTML='<div class="tourHole"></div><div class="tourTip"><div class="tourTx"></div><div class="tourBt"><span class="tourN"></span><button type="button" class="tourSkip"></button><button type="button" class="tourNext"></button></div></div>';
+  document.body.appendChild(ov);
+  const hole=ov.querySelector('.tourHole'), tip=ov.querySelector('.tourTip');
+  const end=()=>{ ov.remove(); store.set('tourDone',true); removeEventListener('resize',show); };
+  const show=()=>{ const s=steps[k], el=s.sel(); if(!el){ k++; return k<steps.length?show():end(); }
+    el.scrollIntoView({block:'nearest'}); const r=el.getBoundingClientRect(), pad=6;
+    Object.assign(hole.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
+    ov.querySelector('.tourTx').innerHTML=L(s.th,s.en); ov.querySelector('.tourN').textContent=(k+1)+'/'+steps.length;
+    ov.querySelector('.tourSkip').textContent=L('ข้าม','Skip'); ov.querySelector('.tourNext').textContent=k<steps.length-1?L('ถัดไป ›','Next ›'):L('เริ่มเล่นเลย ✓','Let’s play ✓');
+    const tw=Math.min(340,innerWidth-24); tip.style.width=tw+'px';
+    tip.style.top=tip.style.bottom=''; tip.style.left='0px'; const th=tip.offsetHeight||140;
+    let x=Math.max(12,Math.min(innerWidth-tw-12,r.left+r.width/2-tw/2));
+    if(r.bottom+14+th<innerHeight-8) tip.style.top=(r.bottom+14)+'px';          // ใต้เป้าหมาย
+    else if(r.top-14-th>8) tip.style.top=(r.top-14-th)+'px';                     // เหนือเป้าหมาย
+    else { const side=r.left+r.width/2<innerWidth/2?r.right+14:r.left-14-tw;      // ข้าง ๆ เป้าหมาย (จอเตี้ย)
+      if(side>=8&&side+tw<=innerWidth-8) x=side; tip.style.top=Math.max(8,Math.min(innerHeight-th-8,r.top+r.height/2-th/2))+'px'; }
+    tip.style.left=x+'px'; };
+  ov.querySelector('.tourNext').onclick=()=>{ k++; if(k>=steps.length) end(); else show(); };
+  ov.querySelector('.tourSkip').onclick=end;
+  addEventListener('resize',show); show();
+}
+// เปิดทัวร์อัตโนมัติครั้งแรกเมื่อเข้าหน้าเล่น
+new MutationObserver(()=>{ if(!store.get('tourDone',false) && (document.body.classList.contains('m-solo')||document.body.classList.contains('band-play')) && startOv.classList.contains('hide') && !document.querySelector('.tourOv') && pop.hidden){ clearTimeout(window.__tourT); window.__tourT=setTimeout(()=>tourStart(false),900); } }).observe(document.body,{attributes:true,attributeFilter:['class']});
+// คลิปแนะนำการใช้งาน
+function introVideo(){
+  const src=STANDALONE?'media/intro.mp4':null;
+  let ov=document.createElement('div'); ov.className='vidOv';
+  ov.innerHTML=src?`<div class="vidBox"><video src="${src}" controls autoplay playsinline preload="metadata"></video><button type="button" class="btn sec vidX">✕ ${L('ปิด','Close')}</button></div>`
+    :`<div class="vidBox"><p>${L('คลิปแนะนำดูได้ในเว็บแอป','The intro video plays in the web app')} — <a href="${WEBAPP_URL}media/intro.mp4" target="_blank" rel="noopener">${L('เปิดคลิป','open the video')}</a></p><button type="button" class="btn sec vidX">✕ ${L('ปิด','Close')}</button></div>`;
+  document.body.appendChild(ov);
+  ov.onclick=e=>{ if(e.target===ov||e.target.closest('.vidX')){ const v=ov.querySelector('video'); if(v) v.pause(); ov.remove(); } };
+}
+hVid.onclick=()=>{ closePop(); introVideo(); };
+hTour.onclick=()=>{ closePop(); const go=()=>tourStart(true); if(!document.body.classList.contains('m-solo')&&!document.body.classList.contains('band-play')){ const b=[...document.querySelectorAll('.wbtn[data-mode=solo]')].find(e=>e.offsetParent); if(b){ b.removeAttribute('target'); b.removeAttribute('href'); b.click(); setTimeout(go,900); return; } } setTimeout(go,200); };
+document.querySelectorAll('.fabMenu [data-act=video]').forEach(b=>b.addEventListener('click',()=>{ fabMenu.hidden=true; menuFab.textContent='☰'; fab.classList.remove('menuOpen'); introVideo(); }));
 // ---------- ชุดไอคอน: เส้นโค้งมนสีเดียวกันทั้งแอป + ภาพกลองแขก/ฉิ่งเหมือนจริง ----------
 const ICO={
   set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/></svg>',
@@ -5357,10 +5600,12 @@ const ICO={
   student:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4V11"/><path d="M21.5 9v5"/></svg>',
   teacher:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="12" height="9" rx="1.2"/><path d="M12 7h6M12 9.5h4"/><circle cx="6" cy="8" r="2.4"/><path d="M2.5 20.5c.3-3.6 1.6-6 3.5-6 1.2 0 2.2.7 2.9 2l3.1-1.5"/></svg>',
   read:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/><path d="M6.5 9.5c1.2-1.6 2.3-1.6 3 0M15 8.5h2.5M15 11.5h2.5"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',
+  game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4.5 4.5 0 0 1 4.3 5.8l-1 3.3a2.2 2.2 0 0 1-3.7.9L14.5 16h-5l-2.1 2a2.2 2.2 0 0 1-3.7-.9l-1-3.3A4.5 4.5 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".6" fill="currentColor"/></svg>',
   phr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1"/><path d="M20 16a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-1"/><path d="M17.5 6.5 20 9l2.5-2.5M6.5 17.5 4 15l-2.5 2.5"/><path d="M10 12h4"/></svg>',
   drum:`<img src="${KLONG_IMG}" alt="">`, ching:`<img src="${CHING_IMG}" alt="">`
 };
-const MENU_ICON={news:'news',read:'read',phr:'phr',lis:'lis',bgm:'bgm',help:'help',hist:'hist',set:'set',drum:'drum',prac:'prac',room:'room',imp:'imp',song:'song',rate:'rate',home:'home',install:'install'};
+const MENU_ICON={video:'video',game:'game',news:'news',read:'read',phr:'phr',lis:'lis',bgm:'bgm',help:'help',hist:'hist',set:'set',drum:'drum',prac:'prac',room:'room',imp:'imp',song:'song',rate:'rate',home:'home',install:'install'};
 document.querySelectorAll('.fabMenu button').forEach(b=>{
   const k=MENU_ICON[b.dataset.pop||b.dataset.act]; if(!k) return;
   const t=b.firstChild; if(t&&t.nodeType===3) t.textContent=t.textContent.replace(/^[\s\S]*?(?=\S)/,'').replace(/^\S+\s*/,'');
