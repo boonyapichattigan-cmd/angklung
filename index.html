@@ -1232,7 +1232,7 @@ body.phone.land .ghPts{font-size:1.35rem}
 .pMul{font-style:normal;font-weight:900;background:#e8590c;color:#fff;border-radius:6px;padding:0 5px}
 /* ---------- อันดับคะแนนห้องวง ---------- */
 .rankOv{position:fixed;inset:0;z-index:90;background:#0c0a24d9;display:flex;align-items:center;justify-content:center;padding:12px}
-.rkBox{background:linear-gradient(160deg,#2b1f63,#1a1240);color:#fff;border-radius:22px;padding:16px 18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;text-align:center;box-shadow:0 10px 40px #000a}
+.rkBox{color:#fff;border-radius:22px;padding:16px 18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;text-align:center;box-shadow:0 10px 40px #000a}
 .rkH{font:900 1.6rem/1.2 system-ui,sans-serif;color:#ffe066}
 .rkH small{display:block;font-size:.85rem;color:#fff;opacity:.75;font-weight:500}
 .rkPod{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:12px 0}
@@ -1312,6 +1312,34 @@ body.phone.land .ghPts{font-size:1.35rem}
 .rvOpenB{display:block;margin:8px auto 0;border:0;border-radius:12px;background:#0d3b66;color:#fff;font:inherit;font-size:.95rem;padding:7px 14px;cursor:pointer;pointer-events:auto}
 .ghRv{margin-top:10px;background:linear-gradient(135deg,#1c7ed6,#7048e8)}
 .pRv{background:#0d3b66 !important;color:#fff !important;font-weight:700}
+.lbWrap{background:radial-gradient(130% 90% at 50% 0%,#3b1d6e,#1a1240 60%,#0c0a24);border-radius:20px;padding:14px 12px 12px;color:#fff;box-shadow:0 8px 26px #1a124055}
+.lbHead{text-align:center;font-weight:800;font-size:1.1rem;color:#ffe066}.lbHead small{display:block;color:#fff;opacity:.7;font-weight:500;font-size:.8rem}
+.lbPod{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:12px 0 6px}
+.lbP{flex:0 1 32%;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.lbP.p1{order:2}.lbP.p2{order:1}.lbP.p3{order:3}
+.lbCrown{font-size:1.6rem;line-height:1;margin-bottom:2px}.lbP.p1 .lbCrown{font-size:2.1rem;animation:lbBob 1.8s ease-in-out infinite}
+@keyframes lbBob{50%{transform:translateY(-4px)}}
+.lbAv{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,hsl(var(--h) 80% 62%),hsl(calc(var(--h) + 40) 75% 45%));font-weight:900;font-size:1.25rem;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #ffffff33,0 4px 12px #0006;flex:none}
+.lbP.p1 .lbAv{width:64px;height:64px;font-size:1.7rem;border-color:#ffd43b;box-shadow:0 0 18px #ffd43b99}
+.lbP.p2 .lbAv{border-color:#ced4da}.lbP.p3 .lbAv{border-color:#ffa94d}
+.lbP .lbN{font-weight:800;margin-top:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbC{font-size:.75rem;opacity:.75}
+.lbPts{font-weight:900;font-size:1.15rem;color:#ffe066;text-shadow:0 0 10px #fcc41955}.lbP.p1 .lbPts{font-size:1.35rem}
+.lbSub{font-size:.72rem;opacity:.8}
+.lbStep{width:100%;margin-top:6px;border-radius:12px 12px 4px 4px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-size:1.3rem;font-weight:900;color:#1a1240}
+.lbP.p1 .lbStep{height:78px;background:linear-gradient(180deg,#ffe066,#f59f00)}.lbP.p2 .lbStep{height:54px;background:linear-gradient(180deg,#f1f3f5,#adb5bd)}.lbP.p3 .lbStep{height:40px;background:linear-gradient(180deg,#ffc078,#e8590c)}
+.lbP.me .lbN::after,.lbRow.me .lbN::after{content:' (คุณ)';color:#ffd43b;font-size:.8em}
+body.lang-en .lbP.me .lbN::after,body.lang-en .lbRow.me .lbN::after{content:' (you)'}
+.lbList{display:flex;flex-direction:column;gap:6px;margin-top:8px;text-align:left}
+.lbRow{display:flex;align-items:center;gap:10px;background:#ffffff12;border:1px solid #ffffff1f;border-radius:14px;padding:7px 10px}
+.lbRow.me{background:#7048e855;border-color:#b197fc}
+.lbR{width:26px;text-align:center;font-weight:900;opacity:.85}
+.lbRow .lbAv{width:36px;height:36px;font-size:1rem;border-width:2px}
+.lbInfo{flex:1;min-width:0}.lbInfo .lbN{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbInfo small{opacity:.65;font-weight:500}
+.lbBar{height:6px;border-radius:6px;background:#ffffff1c;margin-top:4px;overflow:hidden}.lbBar i{display:block;height:100%;background:linear-gradient(90deg,#4dabf7,#da77f2,#ffd43b);border-radius:6px}
+.lbRight{text-align:right;display:flex;flex-direction:column}.lbRight b{color:#ffe066}.lbRight small{font-size:.7rem;opacity:.75}
+.lbMe{margin-top:10px;text-align:center;background:#ffffff14;border-radius:12px;padding:7px;color:#ffe066}
+.lbEmpty{text-align:center;padding:18px;border-radius:16px;background:#f3f0ff;color:#5f3dc4;font-weight:700}
 </style>
 </head>
 <body>
@@ -4591,12 +4619,19 @@ function gmRankMine(tries){
   sc.onerror=()=>{ sc.remove(); };
   document.head.appendChild(sc);
 }
+// อักษรในรูปประจำตัว: ตัดคำนำหน้าและสระหน้า (เ แ โ ใ ไ) ใช้พยัญชนะตัวแรก
+const stripPre=n=>String(n||'').trim().replace(/^(เด็กชาย|เด็กหญิง|ด\.ช\.|ด\.ญ\.|นางสาว|น\.ส\.|นาย|นาง)\s*/,'');
+function avInit(n){ const t=stripPre(n).replace(/^[เแโใไ]/,''); return (t.charAt(0)||'?').toUpperCase(); }
 function gmTopShow(j,tab){
-  const list=(j&&j.top)||[], md=i=>['🥇','🥈','🥉'][i]||(i+1), fmt=n=>Math.round(+n||0).toLocaleString('en-US'), me=user?(dispName(user)||'')+'|'+(user.cls||''):'';
-  if(!list.length){ gmTop.innerHTML=`<div class="gmLoad">${L('ยังไม่มีใครเล่น เป็นคนแรกเลย!','Nobody has played yet — be the first!')}</div>`; return; }
-  gmTop.innerHTML=`<table class="gmT"><tr><th>#</th><th>${L('ชื่อ','Name')}</th><th>${L('ชั้น/สังกัด','Class')}</th><th>${tab==='all'?L('แต้มรวม','Total'):L('แต้ม','Points')}</th>${tab==='all'?`<th>${L('เพลง','Songs')}</th>`:`<th>%</th><th>🔥</th>`}</tr>`+
-    list.map((x,i)=>`<tr class="${i<3?'t'+(i+1):''}${me&&(x.n+'|'+(x.c||''))===me?' me':''}"><td>${md(i)}</td><td>${esc(x.n)}</td><td>${esc(x.c||'')}</td><td><b>${fmt(x.pts)}</b></td>${tab==='all'?`<td>${x.songs||''}</td>`:`<td>${x.pct!=null?x.pct+'%':''}</td><td>${x.maxc||''}</td>`}</tr>`).join('')+`</table>`+
-    (j.me?`<div class="gmMe">${L('อันดับของคุณ','Your rank')}: <b>${j.me.rank}</b> · ${fmt(j.me.pts)}</div>`:'');
+  const list=(j&&j.top)||[], fmt=n=>Math.round(+n||0).toLocaleString('en-US'), me=user?(dispName(user)||'')+'|'+(user.cls||''):'';
+  if(!list.length){ gmTop.innerHTML=`<div class="lbEmpty">🎮 ${L('ยังไม่มีใครเล่น เป็นคนแรกที่ขึ้นอันดับเลย!','Nobody has played yet — be the first on the board!')}</div>`; return; }
+  const max=Math.max(...list.map(x=>+x.pts||0),1), isMe=x=>me&&(x.n+'|'+(x.c||''))===me;
+  const av=(x,i)=>`<span class="lbAv" style="--h:${(i*67+200)%360}">${esc(avInit(x.n))}</span>`;
+  const sub=x=>tab==='all'?`🎵 ${x.songs||0} ${L('เพลง','songs')}`:`🎯 ${x.pct!=null?x.pct+'%':'–'} · 🔥 ${x.maxc||0}`;
+  const pod=list.slice(0,3).map((x,i)=>`<div class="lbP p${i+1}${isMe(x)?' me':''}"><div class="lbCrown">${['👑','🥈','🥉'][i]}</div>${av(x,i)}<div class="lbN">${esc(x.n)}</div><div class="lbC">${esc(x.c||'')}</div><div class="lbPts">${fmt(x.pts)}</div><div class="lbSub">${sub(x)}</div><div class="lbStep"><b>${i+1}</b></div></div>`).join('');
+  const rest=list.slice(3).map((x,k)=>{ const i=k+3; return `<div class="lbRow${isMe(x)?' me':''}"><span class="lbR">${i+1}</span>${av(x,i)}<div class="lbInfo"><div class="lbN">${esc(x.n)} <small>${esc(x.c||'')}</small></div><div class="lbBar"><i style="width:${Math.max(4,Math.round((+x.pts||0)*100/max))}%"></i></div></div><div class="lbRight"><b>${fmt(x.pts)}</b><small>${sub(x)}</small></div></div>`; }).join('');
+  gmTop.innerHTML=`<div class="lbWrap"><div class="lbHead">🏆 ${tab==='all'?L('อันดับรวมทุกเพลง','All-song ranking'):L('อันดับ','Ranking')+' · '+esc(gmKey())+' · '+L(LEVELS[GM.lv].th,LEVELS[GM.lv].en)}<small>${j.n||list.length} ${L('คนที่เล่น','players')}</small></div><div class="lbPod">${pod}</div>${rest?`<div class="lbList">${rest}</div>`:''}`+
+    (j.me?`<div class="lbMe">⭐ ${L('อันดับของคุณ','Your rank')} <b>#${j.me.rank}</b> · ${fmt(j.me.pts)} ${L('แต้ม','pts')}</div>`:'')+`</div>`;
 }
 fillSongs(gmSong);
 gmSong.value=store.get('gmSong',gmSong.options[0]&&gmSong.options[0].value); if(!gmSong.value&&gmSong.options[0]) gmSong.value=gmSong.options[0].value;
@@ -4771,8 +4806,10 @@ document.querySelectorAll('.langSw button').forEach(b=>b.addEventListener('click
 
 // ---------- มีอะไรใหม่ (แจ้งเตือนเมื่อแอปอัปเดต) ----------
 // เพิ่มรายการใหม่ไว้บนสุดทุกครั้งที่อัปเดตแอป และเปลี่ยน APP_VER ให้ตรงกับรายการบนสุด
-const APP_VER='2026.12.04c';
+const APP_VER='2026.12.04d';
 const CHANGELOG=[
+  {v:'2026.12.04d',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['🏆 หน้าอันดับคะแนนออกแบบใหม่: แท่นรางวัล 3 อันดับแรก มีมงกุฎและรูปประจำตัว อันดับถัดไปเป็นการ์ดพร้อมแถบคะแนน และไฮไลต์ชื่อของคุณ (ทั้งเกมและห้องวง)'],
+   en:['🏆 New leaderboard look: a podium for the top 3 with crown and avatars, cards with score bars for the rest, and your own name highlighted (game and band room)']},
   {v:'2026.12.04c',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['🏆 จบเกมแล้วแสดง<b>อันดับของคุณ</b> (อันดับที่เท่าไรจากกี่คน) และชื่อ 3 อันดับแรกของเพลงและระดับนั้นทันที','อันดับรวมแสดงทุกบัญชี รวมบัญชีที่ใช้ทดสอบ'],
    en:['🏆 After a game you now see <b>your rank</b> (place out of how many players) and the top 3 for that song and level','The leaderboard now lists every account, including test accounts']},
   {v:'2026.12.04b',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['📝 <b>ทบทวนหลังเล่นจบ</b> (ฝึกซ้อมและเกม): แสดงแผ่นโน้ตของช่วงที่เล่น ทำสีบนทุกตัวโน้ต เขียว = ถูก · เหลือง = กดเร็วไป · ส้ม = กดช้าไป · แดง = ไม่ได้กด · ม่วง = กดผิดตัว (บอกเสียงที่กดผิด) พร้อมรายการห้องที่ควรฝึก คำแนะนำ และปุ่ม 🎯 ฝึกเฉพาะห้องที่ผิด'],
@@ -5257,16 +5294,17 @@ function roomRankShow(){
   if(!mem.length) return;
   mem.sort((a,b)=>(b.score.pts||0)-(a.score.pts||0)||b.score.pct-a.score.pct);
   const fmt=n=>Math.round(n||0).toLocaleString('en-US'), md=i=>['🥇','🥈','🥉'][i]||(i+1);
-  const nm=x=>(lang==='en'&&x.enName?x.enName:(x.disp||x.name)).split(' ').slice(0,2).join(' ');
+  const nm=x=>stripPre(lang==='en'&&x.enName?x.enName:(x.disp||x.name)).split(' ').slice(0,2).join(' ');
   const top=mem.slice(0,5).map(x=>({n:nm(x),pts:Math.round(x.score.pts||0)}));
   mem.forEach((x,i)=>roomSend(x,{t:'rank',rank:i+1,of:mem.length,pts:Math.round(x.score.pts||0),top}));
   let ov=document.getElementById('rankOv'); if(ov) ov.remove();
   ov=document.createElement('div'); ov.id='rankOv'; ov.className='rankOv';
-  ov.innerHTML=`<div class="rkBox"><div class="rkH">🏆 ${L('อันดับคะแนน','Leaderboard')}<small>${esc(ROOM.lastSong||'')} · ${esc(ROOM.lastSec||'')}</small></div>
-    <div class="rkPod">${mem.slice(0,3).map((x,i)=>`<div class="rkP p${i+1}"><div class="rkM">${md(i)}</div><div class="rkN">${esc(nm(x))}</div><div class="rkS">${fmt(x.score.pts)}</div><div class="rkBar"></div></div>`).join('')}</div>
-    <table class="rkT"><tr><th>#</th><th>${L('ชื่อ','Name')}</th><th>${L('เสียง','Notes')}</th><th>${L('แต้ม','Points')}</th><th>${L('ถูก','Hits')}</th><th>🔥</th></tr>
-    ${mem.map((x,i)=>`<tr${i<3?' class="t'+(i+1)+'"':''}><td>${md(i)}</td><td>${esc(nm(x))}</td><td>${(x.notes||[]).map(k=>AK[k].html).join('+')}</td><td><b>${fmt(x.score.pts)}</b></td><td>${x.score.pct}%</td><td>${x.score.maxc||0}</td></tr>`).join('')}</table>
-    <button type="button" class="btn" id="rkClose">${L('ปิด','Close')}</button></div>`;
+  const av=(x,i)=>`<span class="lbAv" style="--h:${(i*67+200)%360}">${esc(avInit(nm(x)))}</span>`;
+  const sub=x=>`${(x.notes||[]).map(k=>AK[k].html).join('+')} · 🎯 ${x.score.pct}% · 🔥 ${x.score.maxc||0}`, max=Math.max(1,...mem.map(x=>x.score.pts||0));
+  ov.innerHTML=`<div class="rkBox lbWrap"><div class="lbHead">🏆 ${L('อันดับคะแนนห้องวง','Band-room leaderboard')}<small>${esc(ROOM.lastSong||'')} · ${esc(ROOM.lastSec||'')} · ${mem.length} ${L('คน','players')}</small></div>
+    <div class="lbPod">${mem.slice(0,3).map((x,i)=>`<div class="lbP p${i+1}"><div class="lbCrown">${['👑','🥈','🥉'][i]}</div>${av(x,i)}<div class="lbN">${esc(nm(x))}</div><div class="lbPts">${fmt(x.score.pts)}</div><div class="lbSub">${sub(x)}</div><div class="lbStep"><b>${i+1}</b></div></div>`).join('')}</div>
+    ${mem.length>3?`<div class="lbList">${mem.slice(3).map((x,k)=>`<div class="lbRow"><span class="lbR">${k+4}</span>${av(x,k+3)}<div class="lbInfo"><div class="lbN">${esc(nm(x))}</div><div class="lbBar"><i style="width:${Math.max(4,Math.round((x.score.pts||0)*100/max))}%"></i></div></div><div class="lbRight"><b>${fmt(x.score.pts)}</b><small>${sub(x)}</small></div></div>`).join('')}</div>`:''}
+    <div style="text-align:center;margin-top:12px"><button type="button" class="btn" id="rkClose">${L('ปิด','Close')}</button></div></div>`;
   document.body.appendChild(ov);
   ov.onclick=e=>{ if(e.target===ov||e.target.id==='rkClose') ov.remove(); };
 }
