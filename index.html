@@ -554,6 +554,10 @@ body.phone.land .prac{--laneh:44px}
 .dbx .dlab{font-style:normal;font-size:.6rem;color:#4f6a85;min-width:1.8em}
 
 /* ---------- โน้ตแบบไทย: บรรทัดละ 8 ห้อง ห้องละ 4 จังหวะ ---------- */
+.ghRoundUp{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:9000;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 34px;border-radius:22px;background:rgba(20,12,50,.88);border:2px solid #ffd43b;color:#fff;text-align:center;box-shadow:0 0 40px #ffd43b66;animation:ghRU 1.9s ease forwards;pointer-events:none}
+.ghRoundUp b{font-size:2rem;color:#ffd43b}.ghRoundUp span{font-size:1.4rem;font-weight:800}.ghRoundUp small{font-size:.95rem;opacity:.85}
+@keyframes ghRU{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+.gmSfxL{display:block;margin:6px 0 2px}
 .mel8.lyr{padding:10px 8px 4px;overflow:visible}
 .mel8.lyr .lyLine{display:flex;flex-wrap:wrap;align-items:flex-end;margin:0 0 12px;row-gap:6px}
 .mel8.lyr .lb{display:inline-flex;border-radius:8px;transition:background .1s}
@@ -1833,6 +1837,8 @@ body.lang-en .lbP.me .lbN::after,body.lang-en .lbRow.me .lbN::after{content:' (y
     <div class="gmHero">🎮 <b><span class="th">เกมอังกะลุง</span><span class="en">Angklung game</span></b><small><span class="th">ตัวโน้ตไหลลงมา กดปุ่มด้านล่างให้ตรงวงกลม · แถบยาว = กดค้าง · กดถูกต่อเนื่องได้ตัวคูณ x2 x3 …</span><span class="en">Notes fall down — hit the key as each reaches the circle · long bars = hold · hits in a row multiply your points</span></small></div>
     <div class="songPick"><label for="gmSong"><span class="th">เพลง</span><span class="en i">Song</span></label><select id="gmSong"></select></div>
     <div class="songPick"><label for="gmLenSel"><span class="th">ความยาว</span><span class="en i">Length</span></label><select id="gmLenSel"><option value="8">8 ห้องแรก · first 8 bars</option><option value="16">16 ห้องแรก · first 16 bars</option><option value="32">32 ห้องแรก · first 32 bars</option><option value="all">ทั้งเพลง · whole song</option></select></div>
+    <div class="songPick"><label for="gmRndSel"><span class="th">จำนวนรอบ</span><span class="en i">Rounds</span></label><select id="gmRndSel"><option value="1">1 รอบ · 1 round</option><option value="3">3 รอบ เร็วขึ้นทุกรอบ ⚡ · 3 rounds, faster each time</option><option value="5">5 รอบ เร็วขึ้นทุกรอบ ⚡⚡ · 5 rounds, faster each time</option></select></div>
+    <label class="sl gmSfxL"><input type="checkbox" id="gmSfx"><span class="th">🔊 เสียงเอฟเฟกต์คอมโบ</span><span class="en i">🔊 Combo sound effects</span></label>
     <div class="gmLv" id="gmLvBox">
       <button type="button" data-lv="easy"><i class="gmSt">⭐</i><b><span class="th">ง่าย</span><span class="en">Easy</span></b><small><span class="th">ช้า · โน้ตน้อย · ช่วงกดกว้าง</span><span class="en">Slow · fewer notes · wide timing</span></small></button>
       <button type="button" data-lv="normal"><i class="gmSt">⭐⭐</i><b><span class="th">ปานกลาง</span><span class="en">Normal</span></b><small><span class="th">ทุกโน้ต · ความเร็วปกติ</span><span class="en">Every note · normal speed</span></small></button>
@@ -4293,7 +4299,7 @@ pEye.onclick=()=>{ pShow.checked=!pShow.checked; pShow.onchange(); };
 function keyElsFor(a){ return (playMode==='solo' ? soloOf(a.idx) : [0,1].filter(s=>akOf(s).idx===a.idx).map(s=>slotCards[s])).filter(Boolean); }
 function pracSong(){ return pSong.value==='own' ? {name:L('โน้ตที่พิมพ์เอง','My notation'),shift:-7,text:ownText} : SONGS[+pSong.value]; }
 function pracStop(keepBar){
-  if(P.raf) cancelAnimationFrame(P.raf); clearInterval(P.schedIv); if(!keepBar) clearTimeout(P.loopT); (P.timers||[]).forEach(clearTimeout); P.timers=[];
+  if(P.raf) cancelAnimationFrame(P.raf); clearInterval(P.schedIv); if(!keepBar){ clearTimeout(P.loopT); clearTimeout(window.__gmPend); window.__gmPend=0; document.querySelectorAll('.ghRoundUp').forEach(e=>e.remove()); } (P.timers||[]).forEach(clearTimeout); P.timers=[];
   (P.voices||[]).forEach(v=>{ try{ v.g.gain.setTargetAtTime(0,ctx.currentTime,0.03); v.src.stop(ctx.currentTime+0.2);}catch(e){} }); P.voices=[];
   if(P.drumOn && drumRun && drumRun.rate) drumStop();
   document.querySelectorAll('.ak.cue').forEach(e=>e.classList.remove('cue'));
@@ -4425,7 +4431,10 @@ function pracFinish(){
   if(P.roundEnd) try{ P.roundEnd(P.cur); }catch(e){}
   if(P.onFinish) try{ P.onFinish(P.hit,P.total); }catch(e){}
   if(!P.total){ pCnt.innerHTML=`<div>🎶<small>${L('จบเพลง','End of song')}</small></div>`; pCnt.classList.add('on'); return; }
-  if(P.game){ Object.values(P.hold||{}).forEach(e=>holdDone(e,true)); ghFrame(ctx.currentTime); gameSubmit(); ghEndShow(); return; }
+  if(P.game){ Object.values(P.hold||{}).forEach(e=>holdDone(e,true)); ghFrame(ctx.currentTime);
+    if(P.gameMenu && !ROOM.role && GM.cur<(+GM.rnd||1)){ gameNextRound(); return; }
+    if(P.gameMenu && GM.acc){ P.hit+=GM.acc.hit; P.total+=GM.acc.total; GM.acc=null; }   // รวมทุกรอบ
+    gameSubmit(); ghEndShow(); return; }
   const pct=P.total?Math.round(P.hit*100/P.total):0, stars=pct>=90?5:pct>=75?4:pct>=60?3:pct>=40?2:1;
   pCnt.innerHTML=`<div>${'⭐'.repeat(stars)}<small>${L('กดถูกจังหวะ','On time')} ${P.hit}/${P.total} · ${pct}% · ⭐ ${Math.round(P.pts||0).toLocaleString('en-US')} ${L('แต้ม','pts')} · 🔥 ${P.maxc||0}<br>${pct>=90?L('ยอดเยี่ยม!','Excellent!'):pct>=60?L('ดีมาก ฝึกต่ออีกนิด','Great — keep practising'):L('ลองลดความเร็วแล้วฝึกใหม่','Try a slower tempo')}</small><button type="button" class="rvOpenB" onclick="rvOpen()">📝 ${L('ดูแผ่นโน้ต · จุดที่ต้องแก้','See the notes · what to fix')}</button></div>`;
   pCnt.classList.add('on'); pRv.hidden=false;
@@ -4495,7 +4504,7 @@ function rvOpen(){
 const GH={lanes:[],parts:[],texts:[],flash:[],L:2,W:0,H:0,dpr:1,rings:[]};
 const JUDGE=[[0.06,100,'perf'],[0.12,80,'great'],[9,50,'good']];
 const JTXT={perf:['เยี่ยม!','Perfect!'],great:['ดีมาก!','Great!'],good:['ดี','Good'],miss:['พลาด','Miss'],wrong:['ผิดตัว','Wrong'],hold:['ค้างยาว!','Hold!']};
-const LEVELS={easy:{th:'ง่าย',en:'Easy',star:'⭐',tempo:84,win:1.35,dens:'half'},normal:{th:'ปานกลาง',en:'Normal',star:'⭐⭐',tempo:104,win:1,dens:'all'},hard:{th:'ยาก',en:'Hard',star:'⭐⭐⭐',tempo:128,win:0.78,dens:'all'}};
+const LEVELS={easy:{th:'ง่าย',en:'Easy',star:'⭐',tempo:96,win:1.35,dens:'half'},normal:{th:'ปานกลาง',en:'Normal',star:'⭐⭐',tempo:120,win:1,dens:'all'},hard:{th:'ยาก',en:'Hard',star:'⭐⭐⭐',tempo:144,win:0.78,dens:'all'}};
 const multOf=c=>Math.min(8,1+Math.floor(c/5));
 function scoreReset(){ Object.assign(P,{pts:0,combo:0,maxc:0,mult:1,rpts:[0],rmax:[0],jc:{perf:0,great:0,good:0,miss:0,hold:0},hold:{}}); scoreHud(); }
 function scoreHud(){
@@ -4508,11 +4517,12 @@ function scoreAdd(e,pts){ P.pts+=pts; P.rpts[e.r]=(P.rpts[e.r]||0)+pts; }
 function scoreHit(e,d){
   const j=JUDGE.find(x=>d<=x[0]); P.combo++; const m0=P.mult; P.mult=multOf(P.combo);
   const pts=j[1]*P.mult; scoreAdd(e,pts); P.maxc=Math.max(P.maxc,P.combo); P.rmax[e.r]=Math.max(P.rmax[e.r]||0,P.combo); P.jc[j[2]]++;
-  if(P.game){ ghFx(e.a.i,j[2],'+'+pts,P.mult>m0?P.mult:0); if(e.long){ e.holding=true; P.hold[e.a.i]=e; } }
+  if(P.game){ ghFx(e.a.i,j[2],'+'+pts,P.mult>m0?P.mult:0); if(e.long){ e.holding=true; P.hold[e.a.i]=e; }
+    if(P.mult>m0) sfxPlay('mult',P.mult); else if(P.combo%10===0) sfxPlay('combo'); }
   scoreHud();
 }
-function scoreMiss(e){ P.combo=0; P.mult=1; P.jc.miss++; if(P.game) ghFx(e.a.i,'miss'); scoreHud(); }
-function scoreWrong(a){ if(!P.combo && !P.game) return; P.combo=0; P.mult=1; if(P.game) ghFx(a.i,'wrong'); scoreHud(); }
+function scoreMiss(e){ if(P.game&&P.combo>=10) sfxPlay('break'); P.combo=0; P.mult=1; P.jc.miss++; if(P.game) ghFx(e.a.i,'miss'); scoreHud(); }
+function scoreWrong(a){ if(!P.combo && !P.game) return; if(P.game&&P.combo>=10) sfxPlay('break'); P.combo=0; P.mult=1; if(P.game) ghFx(a.i,'wrong'); scoreHud(); }
 // โน้ตเสียงยาว: ปล่อยนิ้วเมื่อถึงปลายแถบ (หรือค้างจนสุด) ได้โบนัสตามความยาว
 function holdDone(e,ok){ if(!e||!e.holding) return; e.holding=false; delete P.hold[e.a.i];
   if(ok){ const pts=Math.round(30*Math.max(1,e.glen/2))*P.mult; scoreAdd(e,pts); P.jc.hold++; if(P.game) ghFx(e.a.i,'hold','+'+pts); }
@@ -4667,7 +4677,8 @@ ghX.onclick=()=>pStop.onclick();
 ghAgain.onclick=()=>{ if(P.gameMenu){ ghEnd.hidden=true; gameStart(); } else pAgain.onclick(); };
 
 // ---------- เมนูเกม: เลือกเพลง ความยาว ระดับความยาก · อันดับคะแนนสูงสุดของทุกบัญชี ----------
-const GM={lv:store.get('gmLv','normal'),len:store.get('gmLen','16')};
+const GM={lv:store.get('gmLv','normal'),len:store.get('gmLen','16'),rnd:store.get('gmRnd','3'),sfx:store.get('gmSfx',true),cur:1,acc:null};
+const GM_UP=0.15;   // แต่ละรอบเร็วขึ้น 15% ของความเร็วตั้งต้น
 function gmSongObj(){ return SONGS[+gmSong.value]; }
 function gmKey(){ const sg=gmSongObj(); return sg?pair(sg.name).split(' · ')[0]:''; }
 function gmLenName(v){ return v==='all'?L('ทั้งเพลง','Whole song'):L(v+' ห้องแรก','First '+v+' bars'); }
@@ -4677,17 +4688,49 @@ function gmRender(){
   const best=+store.get('ghBest:game|'+gmKey()+'|'+GM.len+'|'+GM.lv,0);
   gmMine.innerHTML=best?`🏅 ${L('สถิติของฉัน (เพลงนี้ ระดับนี้)','My best (this song & level)')}: <b>${best.toLocaleString('en-US')}</b>`:L('ยังไม่มีสถิติของเพลงนี้ ลองเล่นเลย!','No record yet for this song — give it a go!');
 }
-function gameStart(){
+function gameStart(cont){
   const sg=gmSongObj(); if(!sg) return;
+  if(!cont){ GM.cur=1; GM.acc=null; }
+  const RN=Math.max(1,+GM.rnd||1);
   initAudio(); ctx.resume(); closePop(); if(window.PH) PH.on=false;
   const lv=LEVELS[GM.lv]||LEVELS.normal, bx=parseSheet(sg.text), n=bx.length;
   const range=GM.len==='all'||+GM.len>=n?null:[0,+GM.len-1];
-  const ttl='🎮 '+pair(sg.name).split(' · ')[0]+' · '+gmLenName(GM.len);
-  const songKey='game|'+gmKey()+'|'+GM.len+'|'+GM.lv;
-  pracRun({song:sg,tempo:lv.tempo,game:true,level:GM.lv,winK:lv.win,light:false,drum:true,countSound:true,rit:0,range,rounds:1,title:ttl,songKey,
+  const tempo=Math.round(lv.tempo*(1+GM_UP*(GM.cur-1)));
+  const ttl='🎮 '+pair(sg.name).split(' · ')[0]+' · '+gmLenName(GM.len)+(RN>1?' · '+L('รอบ','Round')+' '+GM.cur+'/'+RN+(GM.cur>1?' ⚡'+tempo:''):'');
+  const songKey='game|'+gmKey()+'|'+GM.len+'|'+GM.lv+(RN>1?'|r'+RN:'');
+  pracRun({song:sg,tempo,game:true,level:GM.lv,winK:lv.win,light:false,drum:true,countSound:true,rit:0,range,rounds:1,title:ttl,songKey,
     mineFn:(a,e)=>lv.dens==='all'||!e||e.i%2===1,   // ง่าย: กดเฉพาะจังหวะที่ 2 และ 4 ของห้อง แอปเล่นตัวอื่นให้
     autoFn:(a,e)=>true});
   P.gameMenu=true;
+  if(cont && GM.acc){ const A=GM.acc; Object.assign(P,{pts:A.pts,maxc:A.maxc,combo:A.combo,mult:A.mult,jc:{...A.jc}}); scoreHud(); }
+}
+// จบ 1 รอบ: เก็บคะแนนสะสม (คอมโบต่อเนื่องข้ามรอบได้) แล้วเริ่มรอบถัดไปที่เร็วขึ้น
+function gameNextRound(){
+  const A=GM.acc||{hit:0,total:0};
+  GM.acc={pts:P.pts,maxc:P.maxc,combo:P.combo,mult:P.mult,jc:{...P.jc},hit:A.hit+P.hit,total:A.total+P.total};
+  GM.cur++; const lv=LEVELS[GM.lv]||LEVELS.normal, tempo=Math.round(lv.tempo*(1+GM_UP*(GM.cur-1)));
+  sfxPlay('round');
+  const o=document.createElement('div'); o.className='ghRoundUp';
+  o.innerHTML=`<b>${L('รอบ','Round')} ${GM.cur}/${GM.rnd}</b><span>⚡ ${L('เร็วขึ้น!','Faster!')} ${tempo}</span><small>${L('คะแนนสะสม','Total')} ${Math.round(P.pts).toLocaleString('en-US')} · 🔥 ${P.combo}</small>`;
+  document.body.appendChild(o); setTimeout(()=>o.remove(),1900);
+  clearTimeout(window.__gmPend); window.__gmPend=setTimeout(()=>{ window.__gmPend=0; gameStart(true); },1500);
+}
+// ---------- เสียงเอฟเฟกต์เกม: ตัวคูณเพิ่ม · คอมโบขาด · ขึ้นรอบใหม่ ----------
+function sfxPlay(kind,m){
+  if(!GM.sfx||!ctx) return; try{
+  const t=ctx.currentTime+0.01, out=ctx.createGain(); out.gain.value=0.22; out.connect(master);
+  const tone=(f,at,dur,type='triangle',vol=1,f2)=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type=type; o.frequency.setValueAtTime(f,at); if(f2) o.frequency.exponentialRampToValueAtTime(f2,at+dur);
+    g.gain.setValueAtTime(0.0001,at); g.gain.exponentialRampToValueAtTime(vol,at+0.012); g.gain.exponentialRampToValueAtTime(0.0001,at+dur); o.connect(g); g.connect(out); o.start(at); o.stop(at+dur+0.05); };
+  if(kind==='mult'){   // ตัวคูณขึ้น: อาร์เปจโจขาขึ้น ยิ่งคูณสูงยิ่งเสียงสูง
+    const b=523.25*Math.pow(2,Math.min(7,(m||2)-2)/7); [1,1.25,1.5,2].forEach((r,i)=>{ tone(b*r,t+i*0.055,0.22,'triangle',0.9); tone(b*r*2,t+i*0.055,0.12,'sine',0.25); });
+    if((m||2)>=5) tone(b*4,t+0.24,0.35,'sine',0.35);   // ระดับสูง: ประกายเพิ่ม
+  } else if(kind==='combo'){   // คอมโบครบทุก 10: เสียงกริ๊ง
+    tone(1318.5,t,0.18,'sine',0.6); tone(1975.5,t+0.06,0.25,'sine',0.45);
+  } else if(kind==='break'){   // คอมโบขาด (เคยต่อได้ตั้งแต่ 10)
+    tone(392,t,0.22,'sawtooth',0.35,262); tone(330,t+0.12,0.28,'sawtooth',0.3,196);
+  } else if(kind==='round'){   // ขึ้นรอบใหม่: เสียงกวาดขึ้น + คอร์ด
+    tone(220,t,0.6,'sawtooth',0.25,880); [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,t+0.35+i*0.07,0.5,'triangle',0.6));
+  } } catch(e){}
 }
 // ส่งคะแนนเกมเข้าอันดับรวม (Apps Script แท็บ "คะแนนเกม")
 function gameSubmit(){
@@ -4745,7 +4788,9 @@ gmSong.value=store.get('gmSong',gmSong.options[0]&&gmSong.options[0].value); if(
 gmSong.onchange=()=>{ store.set('gmSong',gmSong.value); gmRender(); if(!gmBoardBox.hidden) gmBoard(); };
 gmLvBox.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; GM.lv=b.dataset.lv; store.set('gmLv',GM.lv); gmRender(); if(!gmBoardBox.hidden&&GM.tab!=='all') gmBoard(); };
 gmLenSel.onchange=()=>{ GM.len=gmLenSel.value; store.set('gmLen',GM.len); gmRender(); };
-gmGo.onclick=gameStart;
+gmRndSel.value=GM.rnd; gmRndSel.onchange=()=>{ GM.rnd=gmRndSel.value; store.set('gmRnd',GM.rnd); };
+gmSfx.checked=GM.sfx; gmSfx.onchange=()=>{ GM.sfx=gmSfx.checked; store.set('gmSfx',GM.sfx); };
+gmGo.onclick=()=>gameStart();
 gmTabs.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; GM.tab=b.dataset.t; gmBoard(); };
 gmShowBoard.onclick=()=>{ gmBoardBox.hidden=!gmBoardBox.hidden; if(!gmBoardBox.hidden) gmBoard(); };
 gmRender();
@@ -4913,8 +4958,9 @@ document.querySelectorAll('.langSw button').forEach(b=>b.addEventListener('click
 
 // ---------- มีอะไรใหม่ (แจ้งเตือนเมื่อแอปอัปเดต) ----------
 // เพิ่มรายการใหม่ไว้บนสุดทุกครั้งที่อัปเดตแอป และเปลี่ยน APP_VER ให้ตรงกับรายการบนสุด
-const APP_VER='2026.12.14c';
+const APP_VER='2026.12.14d';
 const CHANGELOG=[
+  {v:'2026.12.14d',d:['14 ธ.ค. 2569','14 Dec 2026'],th:['เกมเร็วขึ้นทุกระดับ (ง่าย 96 · ปานกลาง 120 · ยาก 144)','เลือกเล่น 1, 3 หรือ 5 รอบ แต่ละรอบเร็วขึ้น 15% คะแนนและคอมโบต่อเนื่องข้ามรอบ','เสียงเอฟเฟกต์คอมโบ: ตัวคูณขึ้น ครบทุก 10 คอมโบ คอมโบขาด และขึ้นรอบใหม่'],en:['Faster game tempos (Easy 96 · Normal 120 · Hard 144)','Play 1, 3 or 5 rounds — 15% faster each round, score and combo carry over','Combo sound effects']},
   {v:'2026.12.14c',d:['14 ธ.ค. 2569','14 Dec 2026'],th:['เพิ่มเพลงสากลที่พ้นลิขสิทธิ์แล้ว 6 เพลง: Twinkle Twinkle Little Star · Mary Had a Little Lamb · London Bridge · Are You Sleeping · Jingle Bells · Auld Lang Syne (ทำนองเพลงสามัคคีชุมนุม) แสดงโน้ตไทยบนเนื้อเพลง'],en:['6 public-domain songs added: Twinkle Twinkle Little Star · Mary Had a Little Lamb · London Bridge · Are You Sleeping · Jingle Bells · Auld Lang Syne, with Thai notes above the lyrics']},
   {v:'2026.12.14b',d:['14 ธ.ค. 2569','14 Dec 2026'],th:['เพลงที่แปลงจากโน้ตสากล (แมงมุมลาย · แฮปปี้เบิร์ธเดย์) แสดงโน้ตไทยบนเนื้อเพลง แทนตาราง 8 ห้อง'],en:['Songs converted from staff notation show Thai notes above the lyrics instead of the 8-box grid']},
   {v:'2026.12.14',d:['14 ธ.ค. 2569','14 Dec 2026'],th:['เพิ่มเพลง แมงมุมลาย (เพลงพื้นบ้าน) และ แฮปปี้เบิร์ธเดย์ แปลงจากโน้ตสากลเป็นโน้ตไทย เล่นได้ในเกมอังกะลุง โหมดฟังเพลง และฝึกเพลง'],en:['New songs: Maeng Mum Lai (folk song) and Happy Birthday, converted from staff notation to Thai notation — in the game, Listen and Practice']},
