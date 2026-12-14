@@ -554,6 +554,15 @@ body.phone.land .prac{--laneh:44px}
 .dbx .dlab{font-style:normal;font-size:.6rem;color:#4f6a85;min-width:1.8em}
 
 /* ---------- โน้ตแบบไทย: บรรทัดละ 8 ห้อง ห้องละ 4 จังหวะ ---------- */
+.mel8.lyr{padding:10px 8px 4px;overflow:visible}
+.mel8.lyr .lyLine{display:flex;flex-wrap:wrap;align-items:flex-end;margin:0 0 12px;row-gap:6px}
+.mel8.lyr .lb{display:inline-flex;border-radius:8px;transition:background .1s}
+.mel8.lyr .lb:empty{display:none}
+.mel8.lyr .lb.now{background:linear-gradient(180deg,#fbe7a0,#f4d35e)}
+.mel8.lyr .s{display:inline-flex;flex-direction:column;align-items:center;min-width:32px;padding:2px 3px;position:relative}
+.mel8.lyr .s .nt{font-size:1.25em;font-weight:800;line-height:1.2}
+.mel8.lyr .s .ly{font-style:normal;font-size:.92em;color:#2b3a4a;white-space:nowrap;line-height:1.3}
+.mel8.lyr .lb.rvBoxBad{outline:2px solid #e8590c;outline-offset:-1px}
 .mel8{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1.5px solid #5b7490;border-radius:10px;background:#fff}
 .mel8 .row{display:grid;grid-template-columns:repeat(8,minmax(62px,1fr));min-width:520px}
 .mel8 .row+.row{border-top:1px solid #c5d2df}
@@ -3582,10 +3591,22 @@ const SONGS=[
 ---รํ | ---ดํ | -ลรํดํ | -ลลล | -รํ-ดํ | -ล-ซ | -ฟ-ล | -ซ-ฟ
 ดํล-ซ | -ฟ-ล | -ซ-ฟ | ---- | -ม-ร | -ด-ซ | -ดรม | -รรร`},
  {cat:'kids', name:'แมงมุมลาย (เพลงพื้นบ้าน) · Maeng Mum Lai (Folk Song)', shift:-7, pat:'song1', text:
-`---ด | ดดรม | -มมร | ดรมด | ---ม | มมฟซ | -ซ-ฟ | มฟซม
+`@แมง มุม ลาย ตัว นั้น ฉัน เห็น
+@มัน ซม ซาน เหลือ ทน
+@วัน หนึ่ง มัน ถูก ฝน ไหล
+@หล่น จาก บน หลัง คา
+@พระ อา ทิตย์ ส่อง แสง ฝน
+@แห้ง เหือด ไป ลับ ตา
+@มัน รีบ ไต่ ขึ้น ฟ้า หัน หลัง
+@มา ทำ ตา ลุก วาว
+---ด | ดดรม | -มมร | ดรมด | ---ม | มมฟซ | -ซ-ฟ | มฟซม
 ---ด | ดดรม | -ม-ร | ดรมด | ---ด | ดดรม | -มมร | ดรมด`},
  {cat:'kids', name:'แฮปปี้เบิร์ธเดย์ · Happy Birthday to You', shift:-7, pat:'song1', text:
-`-ซฺซฺลฺ | -ซฺ-ด | -ทฺ-- | -ซฺซฺลฺ | -ซฺ-ร | -ด-- | -ซฺซฺซ | -ม-ด
+`@Hap- py birth- day to you
+@Hap- py birth- day to you
+@Hap- py birth- day dear my friend
+@Hap- py birth- day to you
+-ซฺซฺลฺ | -ซฺ-ด | -ทฺ-- | -ซฺซฺลฺ | -ซฺ-ร | -ด-- | -ซฺซฺซ | -ม-ด
 -ทฺ-ลฺ | -ฟฟม | -ด-ร | -ด--`}
 ];
 (store.get('mySongs',[])||[]).forEach(x=>{ if(x&&x.id&&x.text) SONGS.push({name:'📥 '+x.name,shift:-7,text:x.text,custom:true,id:x.id}); });
@@ -3596,7 +3617,9 @@ const DYN={pp:0.35,p:0.5,mp:0.68,mf:0.85,f:1,ff:1.15};
 function parseSheet(text){
   const boxes=[];
   let label=null, secLem=false, lo=null, rapLeft=0, rapLeft0=0;   // ( ) = ล้อ (เครื่องนำ เสียงสูง) · ห้องถัดไปจำนวนเท่ากัน = รับ (เสียงต่ำ)
+  const lyr=[];   // บรรทัดที่ขึ้นต้นด้วย @ = เนื้อเพลง 1 วรรค (คำละพยางค์ ตรงกับโน้ตทีละตัว)
   text.replace(/\(:/g,'(').replace(/:\)/g,')').replace(/[–—]/g,'-').split(/\n/).forEach((line,li)=>{
+    if(/^\s*@/.test(line)){ const w=line.replace(/^\s*@/,'').trim().split(/\s+/).filter(Boolean); if(w.length) lyr.push(w); return; }
     if(/^\s*#?\s*\(?\s*กลับต้น\s*\)?\s*$/.test(line)){ boxes.push({back:true,line:li}); return; }
     if(/^\s*#/.test(line)){ label=line.replace(/^\s*#\s*/,'').trim(); secLem=/เลื่อม/.test(label); return; }
     line.split('|').map(x=>x.trim()).filter(x=>x).forEach(raw=>{
@@ -3644,7 +3667,7 @@ function parseSheet(text){
       boxes.push({shown, slots, line:li, open:false, close:false, label, grp, grpLab, vel:1, dyn:null, orn:Object.keys(orn).length?orn:null, tech:Object.keys(tech).length?tech:null, lem:secLem, arcs:arcs.length?arcs:null, disp:arcs.length?disp:null, flat:farcs.length?flat:null, farcs:farcs.length?farcs:null}); label=null;
     });
   });
-  return expandRepeats(boxes);
+  const out=expandRepeats(boxes); if(lyr.length) out.lyr=lyr; return out;
 }
 // เขียนโน้ตที่บรรเลงซ้ำออกมาให้ครบตามแบบแผนไทย (ไม่ใช้เครื่องหมายซ้ำแบบสากล)
 //  ( … ) = บรรเลงซ้ำช่วงนั้น · "กลับต้น" = กลับไปบรรเลงตั้งแต่ต้นท่อน (หรือต้นเพลง) อัตโนมัติ
@@ -3680,7 +3703,23 @@ function noteSpan(st){
   const i=((st%7)+7)%7, oct=Math.floor(st/7), c=NOTES[i];
   return `<span class="nt" style="color:${c.c}">${NN(c)}${oct>0?'<i class="dot hi"></i>':oct<0?'<i class="dot lo"></i>':''}</span>`;
 }
+// เพลงสากล: แสดงโน้ตไทยบนเนื้อเพลง (ไม่แบ่งเป็นห้อง 8 ช่อง) · กล่องของแต่ละห้องยังมีอยู่เพื่อไฮไลต์ตอนเล่นและตรวจจุดผิด
+function renderLyric(boxes,el){
+  const ph=boxes.lyr, els=[]; let pi=0, wi=0, line=null, html='';
+  const lines=[]; const newLine=()=>{ line=[]; lines.push(line); }; newLine();
+  boxes.forEach((b,i)=>{ let part=[];
+    const flush=()=>{ line.push(`<span class="lb" data-i="${i}">${part.join('')}</span>`); part=[]; };
+    b.slots.forEach((st,k)=>{ if(st===null) return;
+      if(pi<ph.length && wi>=ph[pi].length){ pi++; wi=0; if(part.length) flush(); newLine(); }
+      const w=pi<ph.length?ph[pi][wi++]:'';
+      part.push(`<span class="s" data-k="${k}">${noteSpan(st)}<i class="ly">${esc(w)}</i></span>`); });
+    if(part.length||!line.some(x=>x.includes(`data-i="${i}"`))) flush(); });
+  el.className='mel8 lyr'; el.innerHTML=lines.map(l=>`<div class="lyLine">${l.join('')}</div>`).join('');
+  el.querySelectorAll('.lb[data-i]').forEach(d=>{ const i=+d.dataset.i; if(!els[i]) els[i]=d; });
+  return els;
+}
 function renderSheet8(boxes,el){
+  if(boxes.lyr) return renderLyric(boxes,el);
   // รวมห้องตามบรรทัดเดิม แล้วตัดทุก 8 ห้อง
   const rows=[]; let cur=null, lastLine=-1;
   boxes.forEach((b,i)=>{ if(!cur||b.line!==lastLine||cur.length===8){ cur=[]; rows.push(cur); lastLine=b.line; } cur.push(i); });
@@ -4354,6 +4393,7 @@ function rvData(){
 function rvOpen(){
   const D=rvData(); if(!D){ return; }
   const {items}=D, bx=P.order.map(bi=>({...P.boxes[bi]}));
+  if(P.boxes.lyr && P.order.every((bi,k)=>bi===k)) bx.lyr=P.boxes.lyr;   // เพลงสากล: แผ่นโน้ตบนเนื้อเพลง
   let lastLab=''; bx.forEach(b=>{ if(b.label&&b.label===lastLab) b.label=''; else if(b.label) lastLab=b.label; });
   const cnt={ok:0,early:0,late:0,miss:0,wrong:0}; items.forEach(x=>{ cnt[x.k]++; if(x.e.wrongs) cnt.wrong+=x.e.wrongs.length; });
   let ov=document.getElementById('rvOv'); if(ov) ov.remove();
@@ -4370,7 +4410,7 @@ function rvOpen(){
   items.forEach(x=>{ const el=els[x.j]; const b=bx[x.j];
     if(!byBox.has(x.j)) byBox.set(x.j,[]); if(x.k!=='ok'||x.e.wrongs) byBox.get(x.j).push(x);
     if(!el) return;
-    const sp=[...el.querySelectorAll(':scope > .s')], pad=4-Math.min(4,b.slots.length), s=sp.length===4&&!b.flat?sp[pad+x.slot]:null;
+    const sp=[...el.querySelectorAll(':scope > .s')], pad=4-Math.min(4,b.slots.length), s=el.classList.contains('lb')?(el.parentNode.querySelector(`.lb[data-i="${x.j}"] .s[data-k="${x.slot}"]`)):sp.length===4&&!b.flat?sp[pad+x.slot]:null;
     const cls=x.e.wrongs&&x.k!=='miss'?'rv-wrong':'rv-'+x.k;
     if(s){ s.classList.add('rvN',cls); const tag=x.k==='early'?L('เร็ว','early'):x.k==='late'?L('ช้า','late'):x.k==='miss'?L('พลาด','miss'):''; const w=x.e.wrongs?x.e.wrongs.map(a=>lang==='en'?a.e:a.n).join(','):'';
       if(tag||w) s.insertAdjacentHTML('beforeend',`<i class="rvTag">${tag}${w?(tag?' ':'')+L('ผิด:','wrong:')+w:''}</i>`); }
@@ -4822,8 +4862,9 @@ document.querySelectorAll('.langSw button').forEach(b=>b.addEventListener('click
 
 // ---------- มีอะไรใหม่ (แจ้งเตือนเมื่อแอปอัปเดต) ----------
 // เพิ่มรายการใหม่ไว้บนสุดทุกครั้งที่อัปเดตแอป และเปลี่ยน APP_VER ให้ตรงกับรายการบนสุด
-const APP_VER='2026.12.14';
+const APP_VER='2026.12.14b';
 const CHANGELOG=[
+  {v:'2026.12.14b',d:['14 ธ.ค. 2569','14 Dec 2026'],th:['เพลงที่แปลงจากโน้ตสากล (แมงมุมลาย · แฮปปี้เบิร์ธเดย์) แสดงโน้ตไทยบนเนื้อเพลง แทนตาราง 8 ห้อง'],en:['Songs converted from staff notation show Thai notes above the lyrics instead of the 8-box grid']},
   {v:'2026.12.14',d:['14 ธ.ค. 2569','14 Dec 2026'],th:['เพิ่มเพลง แมงมุมลาย (เพลงพื้นบ้าน) และ แฮปปี้เบิร์ธเดย์ แปลงจากโน้ตสากลเป็นโน้ตไทย เล่นได้ในเกมอังกะลุง โหมดฟังเพลง และฝึกเพลง'],en:['New songs: Maeng Mum Lai (folk song) and Happy Birthday, converted from staff notation to Thai notation — in the game, Listen and Practice']},
   {v:'2026.12.04f',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['หน้าแรกมีปุ่มเมนู ☰ ทุกประเภทผู้ใช้ เลือกเกม ฟังเพลง หรือฟังก์ชันอื่นได้ทันทีโดยไม่ต้องเลือกเครื่องมือก่อน','ชื่อการ์ดเครื่องมือครูขึ้นบรรทัดตรงคำ ไม่ตัดกลางคำ'],en:['Home page now has the ☰ menu for every user — jump straight to the game, Listen or any function','Teacher tool card titles wrap between words']},
   {v:'2026.12.04e',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['ปุ่มเลือกระดับเกมบนมือถือจัดใหม่ ดาวอยู่บรรทัดบน ชื่อระดับไม่ตัดคำ'],en:['Game level buttons tidied on phones — stars on top, level names no longer wrap']},
