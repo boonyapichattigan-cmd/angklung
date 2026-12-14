@@ -3580,7 +3580,13 @@ const SONGS=[
 ---- | ลลดํล | -ล-- | -ดํ-รํ | --มํรํ | -ดํ-ฟ | -ฟ-- | -ซ-ล
 ---- | ลร-ล | -ลดํรํ | มํรํดํล | -ลซล | ดํลซฟ | -ฟมฟ | ซฟมร
 ---รํ | ---ดํ | -ลรํดํ | -ลลล | -รํ-ดํ | -ล-ซ | -ฟ-ล | -ซ-ฟ
-ดํล-ซ | -ฟ-ล | -ซ-ฟ | ---- | -ม-ร | -ด-ซ | -ดรม | -รรร`}
+ดํล-ซ | -ฟ-ล | -ซ-ฟ | ---- | -ม-ร | -ด-ซ | -ดรม | -รรร`},
+ {cat:'kids', name:'แมงมุมลาย (เพลงพื้นบ้าน) · Maeng Mum Lai (Folk Song)', shift:-7, pat:'song1', text:
+`---ด | ดดรม | -มมร | ดรมด | ---ม | มมฟซ | -ซ-ฟ | มฟซม
+---ด | ดดรม | -ม-ร | ดรมด | ---ด | ดดรม | -มมร | ดรมด`},
+ {cat:'kids', name:'แฮปปี้เบิร์ธเดย์ · Happy Birthday to You', shift:-7, pat:'song1', text:
+`-ซฺซฺลฺ | -ซฺ-ด | -ทฺ-- | -ซฺซฺลฺ | -ซฺ-ร | -ด-- | -ซฺซฺซ | -ม-ด
+-ทฺ-ลฺ | -ฟฟม | -ด-ร | -ด--`}
 ];
 (store.get('mySongs',[])||[]).forEach(x=>{ if(x&&x.id&&x.text) SONGS.push({name:'📥 '+x.name,shift:-7,text:x.text,custom:true,id:x.id}); });
 const NOTE_CH='ดรมฟซลท';
@@ -4816,8 +4822,9 @@ document.querySelectorAll('.langSw button').forEach(b=>b.addEventListener('click
 
 // ---------- มีอะไรใหม่ (แจ้งเตือนเมื่อแอปอัปเดต) ----------
 // เพิ่มรายการใหม่ไว้บนสุดทุกครั้งที่อัปเดตแอป และเปลี่ยน APP_VER ให้ตรงกับรายการบนสุด
-const APP_VER='2026.12.04f';
+const APP_VER='2026.12.14';
 const CHANGELOG=[
+  {v:'2026.12.14',d:['14 ธ.ค. 2569','14 Dec 2026'],th:['เพิ่มเพลง แมงมุมลาย (เพลงพื้นบ้าน) และ แฮปปี้เบิร์ธเดย์ แปลงจากโน้ตสากลเป็นโน้ตไทย เล่นได้ในเกมอังกะลุง โหมดฟังเพลง และฝึกเพลง'],en:['New songs: Maeng Mum Lai (folk song) and Happy Birthday, converted from staff notation to Thai notation — in the game, Listen and Practice']},
   {v:'2026.12.04f',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['หน้าแรกมีปุ่มเมนู ☰ ทุกประเภทผู้ใช้ เลือกเกม ฟังเพลง หรือฟังก์ชันอื่นได้ทันทีโดยไม่ต้องเลือกเครื่องมือก่อน','ชื่อการ์ดเครื่องมือครูขึ้นบรรทัดตรงคำ ไม่ตัดกลางคำ'],en:['Home page now has the ☰ menu for every user — jump straight to the game, Listen or any function','Teacher tool card titles wrap between words']},
   {v:'2026.12.04e',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['ปุ่มเลือกระดับเกมบนมือถือจัดใหม่ ดาวอยู่บรรทัดบน ชื่อระดับไม่ตัดคำ'],en:['Game level buttons tidied on phones — stars on top, level names no longer wrap']},
   {v:'2026.12.04d',d:['4 ธ.ค. 2569','4 Dec 2026'],th:['🏆 หน้าอันดับคะแนนออกแบบใหม่: แท่นรางวัล 3 อันดับแรก มีมงกุฎและรูปประจำตัว อันดับถัดไปเป็นการ์ดพร้อมแถบคะแนน และไฮไลต์ชื่อของคุณ (ทั้งเกมและห้องวง)'],
